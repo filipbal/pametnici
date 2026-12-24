@@ -148,6 +148,23 @@ th,td{padding:.45rem .6rem;text-align:center;border-top:2px solid var(--bg);font
 .pl small{display:block;font-size:.75rem;font-weight:500;overflow:hidden;text-overflow:ellipsis}
 .two .empty{opacity:.75;font-weight:400;font-style:italic}
 .btn:disabled{background:transparent;color:var(--soft);border-color:var(--line);cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:.5rem}
+.row input{flex:1 1 8rem;min-width:0;width:auto}.row .seg{flex:0 0 auto}.row .seg button{padding:.3rem .55rem;font-size:.95rem}
+.person{gap:.55rem}
+.edit{display:flex;justify-content:space-between}.edit .link{padding:.2rem .1rem}
+.tune{border:3px solid var(--ink);border-radius:1.1rem;background:var(--paper);padding:0 .9rem}
+.tune summary{display:flex;align-items:center;justify-content:space-between;gap:.6rem;min-height:3.2rem;font-weight:600;font-size:1.1rem;cursor:pointer;list-style:none}
+.tune summary::-webkit-details-marker{display:none}
+.tune summary span:before{content:"";display:inline-block;width:.6rem;height:.6rem;border:solid var(--ink);border-width:0 3px 3px 0;margin:0 .7rem .1rem .1rem;transform:rotate(-45deg)}
+.tune[open] summary span:before{transform:rotate(45deg)}
+.tune summary small{color:var(--soft);font-weight:500}
+.tune summary:focus-visible{outline:4px solid var(--sun);border-radius:.6rem}
+.tune>.stack{gap:1.1rem;padding:.3rem 0 .9rem}.tune .note:empty{display:none}.tune .link{align-self:flex-start}
+.chip.pre{text-decoration:none;color:var(--ink);border-color:var(--ink);background:var(--paper)}.chip.pre[aria-pressed=true]{background:var(--sun)}
+.opt.cut{border-style:dashed;color:var(--soft)!important;background:transparent}.opt.cut span:first-child{text-decoration:line-through}
+.seat{display:block;width:100%;text-align:left;border:2px solid var(--c);color:var(--c);background:transparent;border-radius:.6rem;font-weight:600;min-height:2.3rem;padding:.2rem .6rem;margin-top:.3rem}
+.big.word.long{font-size:min(6vh,9vw)}.solo .big.word.long{font-size:min(9vh,10vw)}
+.row{gap:.4rem}.row input{flex-basis:6.4rem;padding:.3rem .6rem;font-size:1.05rem}.row .seg button{font-size:.85rem;padding:.3rem .42rem}
 </style>
 </head>
 <body>
@@ -409,6 +426,244 @@ const REACT=[
 {t:'Klepněte, jen když je číslo VĚTŠÍ NEŽ 50.',w:1,y:E('72 98 51 63 87 55 90 68'),n:E('27 49 15 36 48 12 31 40')},
 {t:'Klepněte, jen když BARVA PÍSMEN SEDÍ se slovem.',w:1,y:E('MODRÁ::#1257B0 ČERVENÁ::#C4231A ČERNÁ::#111 MODRÁ::#1257B0 ČERVENÁ::#C4231A ČERNÁ::#111'),n:E('MODRÁ::#C4231A ČERVENÁ::#1257B0 ČERNÁ::#C4231A MODRÁ::#111 ČERVENÁ::#111 ČERNÁ::#1257B0')},
 ];
+BANK.push(
+{c:0,g:0,q:'Kdo hrál prodavačku Annu v seriálu Žena za pultem?',a:['Jiřina Švorcová','Jana Hlaváčová','Jiřina Bohdalová','Iva Janžurová'],f:'Seriál z roku 1977 se odehrává v samoobsluze, kde měli podezřele plné regály.'},
+{c:0,g:0,q:'Kdo hrál Švejka ve filmu z 50. let?',a:['Rudolf Hrušínský','Jan Werich','Vlasta Burian','Josef Kemr'],f:'Haškova kniha vyšla v desítkách jazyků a Švejka znají po celém světě.'},
+{c:0,g:0,q:'Kdo hrál císaře i pekaře ve filmu Císařův pekař a pekařův císař?',a:['Jan Werich','Vlasta Burian','Oldřich Nový','Hugo Haas'],f:'Film z roku 1951 pátrá po Golemovi na dvoře Rudolfa II.'},
+{c:0,g:0,q:'Ze kterého filmu je písnička Lásko má, já stůňu?',a:['Noc na Karlštejně','Šíleně smutná princezna','Starci na chmelu','Kdyby tisíc klarinetů'],f:'Hudbu k filmu z roku 1973 složil Karel Svoboda.'},
+{c:0,g:0,q:'Jak se jmenuje holčička, které patří Maxipes Fík?',a:['Ája','Líza','Madla','Bětka'],f:'Fíka svým hlubokým hlasem namluvil Josef Dvořák.'},
+{c:0,g:0,q:'Který herec hrál Vinnetoua?',a:['Pierre Brice','Lex Barker','Terence Hill','Alain Delon'],f:'Divoký západ se natáčel hlavně v dnešním Chorvatsku.'},
+{c:0,g:0,q:'Která herečka hrála Angeliku?',a:['Michèle Mercier','Brigitte Bardot','Sophia Loren','Claudia Cardinale'],f:'Na markýzu andělů stály v šedesátých letech fronty i u nás.'},
+{c:0,g:0,q:'Která kapela nahrála písničku Želva?',a:['Olympic','Katapult','Rangers','Spirituál kvintet'],f:'Olympic v čele s Petrem Jandou hraje od šedesátých let.'},
+{c:0,g:1,q:'Jak se jmenuje lev v Letopisech Narnie?',a:['Aslan','Simba','Mufasa','Alex'],f:'Jeho jméno znamená turecky prostě lev.'},
+{c:0,g:1,q:'Jak se jmenují žlutí pomocníci padoucha Gru?',a:['Mimoni','Šmoulové','Trollové','Skřítci'],f:'Mluví směsí mnoha jazyků a zbožňují banány.'},
+{c:0,g:1,q:'Kdo je největší nepřítel Harryho Pottera?',a:['Voldemort','Sauron','Darth Vader','Joker'],f:'Kouzelníci se bojí vyslovit i jeho jméno.'},
+{c:0,g:1,q:'Jakou barvu kůže mají obyvatelé Pandory ve filmu Avatar?',a:['Modrou','Zelenou','Fialovou','Červenou'],f:'První Avatar z roku 2009 patří k nejvýdělečnějším filmům historie.'},
+{c:0,g:1,q:'Jak se jmenuje rybka, kterou v kresleném filmu hledá táta?',a:['Nemo','Dory','Bruce','Flíček'],f:'Nemo znamená latinsky „nikdo“. Rybka je klaun očkatý.'},
+{c:0,g:1,q:'Která zpěvačka nazpívala Shake It Off?',a:['Taylor Swift','Adele','Lady Gaga','Billie Eilish'],f:'Její fanoušci si na koncertech vyměňují náramky přátelství.'},
+{c:0,g:1,q:'Jak se jmenuje závodní hrdina filmu Auta?',a:['Blesk McQueen','Rychlý Karel','Turbo Tom','Burák Max'],f:'Jeho nejlepší kamarád je rezavý odtahový vůz Burák.'},
+{c:0,g:1,q:'Jak se říká příšerkám, mezi které patří Pikachu?',a:['Pokémoni','Digimoni','Gremlini','Mimoni'],f:'Název vznikl z anglických slov „pocket monsters“, tedy kapesní příšerky.'},
+{c:0,g:1,q:'Jak se jmenuje hlavní hrdina Lvího krále?',a:['Simba','Timon','Scar','Pumba'],f:'Simba znamená ve svahilštině lev.'},
+{c:0,q:'Která kapela nazpívala Dancing Queen?',a:['ABBA','Boney M.','Bee Gees','Queen'],f:'Švédská čtveřice vyhrála v roce 1974 Eurovizi s písní Waterloo.'},
+{c:0,q:'Kdo složil operu Rusalka?',a:['Antonín Dvořák','Bedřich Smetana','Leoš Janáček','Josef Suk'],f:'Nejznámější z ní je Měsíčku na nebi hlubokém.'},
+{c:0,q:'Která opera se hrála při otevření Národního divadla?',a:['Libuše','Prodaná nevěsta','Rusalka','Dalibor'],f:'Bedřich Smetana v té době už neslyšel.'},
+{c:0,q:'Kdo složil Českou mši vánoční „Hej mistře“?',a:['Jakub Jan Ryba','Adam Michna','Bedřich Smetana','František Škroup'],f:'Venkovský učitel ji napsal v Rožmitále roku 1796.'},
+{c:0,q:'Kolik strun má běžná kytara?',a:['Šest','Čtyři','Pět','Osm'],f:'Housle mají struny čtyři. Kytary mívají někdy i dvanáct.'},
+
+{c:1,g:0,q:'Co byla Babetta?',a:['Moped','Pračka','Rádio','Vysavač'],f:'Vyráběla se na Slovensku a jezdila s ní půlka vesnice.'},
+{c:1,g:0,q:'Co se prodávalo pod značkou Sunar?',a:['Sušené mléko pro miminka','Opalovací krém','Žárovky','Limonáda'],f:'Odkojil několik generací dětí a prodává se dodnes.'},
+{c:1,g:0,q:'Co je to Melta?',a:['Náhražka kávy','Mast na klouby','Prášek do pečiva','Tavený sýr'],f:'Míchá se z praženého obilí a čekanky. Kofein v ní není.'},
+{c:1,g:0,q:'Kterému autu se říkalo žigulík?',a:['Sovětské ladě','Východoněmeckému trabantu','Rumunské dacii','Polskému fiatu'],f:'Lada vznikla podle italského Fiatu 124.'},
+{c:1,g:0,q:'Ze kterého města pocházejí Lentilky?',a:['Z Holešova','Z Pardubic','Z Olomouce','Z Kolína'],f:'Začali je tam v roce 1907 vyrábět bratři Kneislovi. Název znamená latinsky čočka.'},
+{c:1,g:0,q:'Jak se jmenuje limonáda, kterou pije Limonádový Joe?',a:['Kolaloka','Kofola','Citrokola','Limoneta'],f:'Kdo pil whisky, ten v tom filmu střílel hůř.'},
+{c:1,g:0,q:'Čím se proslavila značka Jawa?',a:['Motorkami','Hodinkami','Lednicemi','Lyžemi'],f:'Název vznikl z firem Janeček a Wanderer.'},
+{c:1,g:0,q:'Co se prodávalo pod značkou Botas?',a:['Sportovní boty','Gumové hračky','Čisticí prášek','Bonbony'],f:'Botasky se šily ve Skutči a říkalo se tak pak skoro všem teniskám.'},
+{c:1,g:1,q:'Za co se platí Netflixu?',a:['Za filmy a seriály','Za jídlo do domu','Za jízdy taxíkem','Za volání'],f:'Firma začínala tím, že posílala lidem filmy na DVD poštou.'},
+{c:1,g:1,q:'Která kavárna má ve znaku zelenou mořskou pannu?',a:['Starbucks','Costa Coffee','McCafé','CrossCafe'],f:'Pojmenovali ji podle námořníka z románu Bílá velryba.'},
+{c:1,g:1,q:'S čím přijede kurýr Wolt?',a:['S jídlem z restaurace','S novinami','S benzinem','S léky na předpis'],f:'Firma pochází z Finska a kurýry poznáte podle modré tašky.'},
+{c:1,g:1,q:'Co znamená platit bezkontaktně?',a:['Přiložit kartu nebo mobil','Zaplatit na dluh','Poslat složenku','Dát peníze do obálky'],f:'Malé částky většinou projdou i bez zadání PINu.'},
+{c:1,g:1,q:'Která firma vyrábí PlayStation?',a:['Sony','Nintendo','Microsoft','Apple'],f:'První PlayStation se v Japonsku začal prodávat v roce 1994.'},
+{c:1,g:1,q:'Která firma vyrábí telefony Galaxy?',a:['Samsung','Nokia','Apple','Xiaomi'],f:'Samsung začínal v Koreji jako obchod s rybami a nudlemi.'},
+{c:1,g:1,q:'Co je to Z-BOX?',a:['Skříň, kde si vyzvednete balík','Herní konzole','Krabička na svačinu','Boxerský klub'],f:'Dvířka se otevřou klepnutím v mobilu, a to i v noci.'},
+{c:1,g:1,q:'Která společnost vlastní YouTube?',a:['Google','Apple','Netflix','Amazon'],f:'Na úplně prvním videu z roku 2005 stojí mladík před slony v zoo.'},
+{c:1,q:'Kdo je na dvousetkorunové bankovce?',a:['Jan Amos Komenský','František Palacký','Karel IV.','Božena Němcová'],f:'Komenskému se říká učitel národů. Psal i první obrázkové učebnice.'},
+{c:1,q:'Kdo je na tisícikorunové bankovce?',a:['František Palacký','Tomáš Garrigue Masaryk','Ema Destinnová','Jan Amos Komenský'],f:'Palacký byl historik a říkalo se mu Otec národa.'},
+{c:1,q:'Které české mince přestaly platit až v roce 2008?',a:['Padesátníky','Desetníky','Koruny','Dvoukoruny'],f:'Desetníky a dvacetníky zmizely už o pět let dřív.'},
+
+{c:2,q:'Darovanému koni…',a:['na zuby nehleď','kup nové sedlo','řekni děkuju','zkontroluj podkovy'],f:'Podle zubů se u koní pozná stáří. U dárku se to nedělá.'},
+{c:2,q:'Čistota…',a:['půl zdraví','věčná dřina','to je pro hosty','jen do pondělí'],f:'Hygienici by podepsali i tu druhou půlku.'},
+{c:2,q:'Kdo chce psa bít…',a:['hůl si vždycky najde','ať se stydí','toho pes pokouše','ten nemá rád kočky'],f:'Kdo chce někomu ublížit, ten si záminku vymyslí.'},
+{c:2,q:'Lepší vrabec v hrsti…',a:['nežli holub na střeše','než slepice na vejcích','než kanár v kleci','než krmítko prázdné'],f:'Raději menší jistota než velká naděje.'},
+{c:2,q:'Mluviti stříbro…',a:['mlčeti zlato','telefon drahý','šeptat bronz','zpívat na pouti'],f:'Přísloví znali už ve starověku.'},
+{c:2,q:'Sejde z očí…',a:['sejde z mysli','najdou se brýle','sejde i ze schodů','zavolá za rok'],f:'Dnes tomu pomáhá aspoň videohovor.'},
+{c:2,q:'Trpělivost…',a:['růže přináší','došla už včera','je u doktora nutná','mají jen rybáři'],f:'Zahrádkáři přidávají, že růže chtějí i hnojivo.'},
+{c:2,q:'Vrána k vráně sedá…',a:['rovný rovného si hledá','a společně krákají','protože je zima','než přiletí kočka'],f:'Lidé si rozumějí s těmi, kdo jsou jim podobní.'},
+{c:2,q:'Kdo mlčí…',a:['ten souhlasí','ten má plnou pusu','ten neslyší','ten usnul'],f:'Po obědě u televize to ovšem platit nemusí.'},
+{c:2,q:'Jablko nepadá…',a:['daleko od stromu','dokud je zelené','sousedovi na hlavu','když nefouká'],f:'Děti bývají po rodičích.'},
+{c:2,q:'Jaký pán…',a:['takový krám','takový klobouk','taková útrata','taková paní'],f:'Podle toho, jak to někde vypadá, se pozná hospodář.'},
+{c:2,q:'Březen…',a:['za kamna vlezem','po horách jezdem','už je po zimě','vytáhnem kolo'],f:'A pokračuje to: duben, ještě tam budem.'},
+{c:2,q:'Medardova kápě…',a:['čtyřicet dní kape','sluší i babičce','visí na věšáku','schne do neděle'],f:'Medard má svátek 8. června a pranostika slibuje deštivé léto.'},
+{c:2,q:'Oko za oko…',a:['zub za zub','ucho za ucho','brýle za brýle','a jsme si kvit'],f:'Pravidlo je tisíce let staré, najdete ho už v Chammurapiho zákoníku.'},
+
+{c:3,g:0,q:'Co se dělalo kopistí?',a:['Míchalo se těsto','Kopaly se brambory','Opisoval se text','Klepal se koberec'],f:'Dlouhou vařečkou se v díži zadělávalo na chleba.'},
+{c:3,g:0,q:'Jak se nosila nůše?',a:['Na zádech','Na hlavě','V ruce','Kolem pasu'],f:'Vešlo se do ní seno, dříví i nákup na trhu.'},
+{c:3,g:0,q:'Co se dělalo s cepem?',a:['Mlátilo se obilí','Lovily se ryby','Řezalo se dřevo','Česala se vlna'],f:'Když mlátilo víc lidí, museli držet rytmus, jinak dostali po hlavě.'},
+{c:3,g:0,q:'K čemu sloužil pohrabáč?',a:['K prohrabávání ohně v kamnech','K hrabání listí','K otevírání lahví','K drbání zad'],f:'V pohádkách se s ním honí čerti, v kuchyni jen uhlíky.'},
+{c:3,g:0,q:'Co se dělalo na kolovratu?',a:['Předla se příze','Mlela se mouka','Brousily se nože','Točila se keramika'],f:'Šípková Růženka se podle pohádky píchla právě při předení.'},
+{c:3,g:0,q:'Co se nalévalo do kalamáře?',a:['Inkoust','Líh','Mléko','Olej'],f:'Ve škole býval zapuštěný v lavici a kaňka byla skoro jistá.'},
+{c:3,g:0,q:'Co je to bakelit?',a:['Tvrdý plast','Druh skla','Lehký kov','Umělá kůže'],f:'Dělaly se z něj telefony, vypínače i kryty rádií.'},
+{c:3,g:0,q:'K čemu byl kotoučový magnetofon?',a:['K nahrávání zvuku','K promítání filmů','K řezání dřeva','K sekání trávy'],f:'Nahrávaly se na něj písničky z rádia a bylo nutné trefit začátek.'},
+{c:3,g:0,q:'K čemu sloužilo logaritmické pravítko?',a:['K počítání','K rýsování kružnic','K měření krejčím','K vážení dopisů'],f:'Inženýři ho používali místo kalkulačky i v době letů na Měsíc.'},
+{c:3,g:0,p:'psaci',q:'Co udělala páčka na boku tohoto stroje?',a:['Posunula papír na další řádek','Vypnula motor','Smazala písmeno','Přepnula na azbuku'],f:'Než řádek skončil, cinklo to. Na překlep byl potřeba bílý lak.'},
+{c:3,g:1,q:'K čemu je flashka?',a:['K přenášení souborů','K focení ve tmě','K nabíjení auta','K měření tepu'],f:'Na jednu malou flashku se vejde víc než na tisíce starých disket.'},
+{c:3,g:1,q:'Co umějí chytré hodinky navíc?',a:['Změřit tep a kroky','Uvařit čaj','Promítat na zeď','Létat'],f:'Některé poznají i pád a samy zavolají o pomoc.'},
+{c:3,g:1,q:'Co dělá 3D tiskárna?',a:['Vyrábí předměty po vrstvách','Tiskne na obě strany','Kopíruje klíče','Tiskne voňavé fotky'],f:'Jedny z nejznámějších na světě vyrábí v Praze firma Josefa Průši.'},
+{c:3,g:1,q:'Jak se odemyká půjčená koloběžka na ulici?',a:['Mobilem','Klíčem od trafiky','Mincí','Heslem do telefonu 112'],f:'Cestu platíte po minutách a koloběžku pak necháte na vyznačeném místě.'},
+{c:3,g:1,q:'K čemu je selfie tyč?',a:['K focení sebe z větší dálky','K opékání buřtů','K chůzi do kopce','K rybaření'],f:'V některých muzeích je zakázaná, aby nikdo nešťouchl do obrazu.'},
+{c:3,g:1,q:'Co dělá router?',a:['Rozvádí internet po domě','Reguluje topení','Míchá koktejly','Hlídá dveře'],f:'Když internet zlobí, často pomůže router vypnout a zase zapnout.'},
+{c:3,g:1,q:'Co ukazují brýle na virtuální realitu?',a:['Počítačový svět všude kolem vás','Lepší vidění na dálku','Čas a teplotu','Titulky k hovoru'],f:'Člověk v nich zapomene, kde je. Proto je dobré odsunout stolek.'},
+{c:3,g:1,q:'Co má chytrá televize navíc?',a:['Je připojená na internet','Sama se utírá od prachu','Má vyšší nohy','Nepotřebuje elektřinu'],f:'Pustíte si na ní třeba pořad, který jste minulý týden zmeškali.'},
+
+{c:4,g:0,q:'Ve kterém roce začala sametová revoluce?',a:['1989','1968','1985','1993'],f:'Začala studentskou demonstrací 17. listopadu a na náměstích cinkaly klíče.'},
+{c:4,g:0,q:'Kdo byl prvním prezidentem Československa?',a:['Tomáš Garrigue Masaryk','Edvard Beneš','Milan Rastislav Štefánik','Emil Hácha'],f:'Zvolili ho v roce 1918, ještě než se vrátil z ciziny domů.'},
+{c:4,g:0,q:'Ve kterém roce vzniklo Československo?',a:['1918','1914','1920','1938'],f:'Proto slavíme 28. říjen.'},
+{c:4,g:0,q:'Kdo se stal prezidentem v prosinci 1989?',a:['Václav Havel','Alexander Dubček','Gustáv Husák','Ludvík Svoboda'],f:'Dramatik se dostal na Hrad necelý rok po posledním uvěznění.'},
+{c:4,g:0,q:'Který náš tenista byl 270 týdnů světovou jedničkou?',a:['Ivan Lendl','Jan Kodeš','Petr Korda','Miloslav Mečíř'],f:'V roce 1980 také pomohl vyhrát Davisův pohár.'},
+{c:4,g:0,q:'Která tři města spojoval cyklistický Závod míru?',a:['Prahu, Berlín a Varšavu','Prahu, Vídeň a Budapešť','Prahu, Moskvu a Kyjev','Brno, Bratislavu a Sofii'],f:'Děti si podél trati půjčovaly mávátka a psaly na silnici jména závodníků.'},
+{c:4,g:0,q:'Kdo byla Lajka?',a:['První pes na oběžné dráze','Ruská gymnastka','Moskevská metrostanice','Sovětská loď'],f:'Letěla v roce 1957 ve Sputniku 2.'},
+{c:4,g:0,q:'Kdo jako první člověk letěl do vesmíru?',a:['Jurij Gagarin','Neil Armstrong','Vladimír Remek','John Glenn'],f:'V dubnu 1961 obletěl Zemi za 108 minut.'},
+{c:4,g:1,q:'V čem byl Usain Bolt nejrychlejší na světě?',a:['V běhu na 100 metrů','V plavání','V cyklistice','V bruslení'],f:'V roce 2009 zaběhl stovku za 9,58 sekundy.'},
+{c:4,g:1,q:'Ve kterém sportu vyhrávala Martina Sáblíková?',a:['Rychlobruslení','Biatlon','Tenis','Snowboard'],f:'Získala tři zlaté olympijské medaile, i když u nás tehdy nebyla rychlobruslařská hala.'},
+{c:4,g:1,q:'Který brankář chytal v ochranné helmě?',a:['Petr Čech','Tomáš Vaclík','Ivo Viktor','Jaromír Blažek'],f:'Nosil ji po vážném úrazu hlavy. S Chelsea vyhrál Ligu mistrů.'},
+{c:4,g:1,q:'Co se stalo v roce 2006 s Plutem?',a:['Přestalo být planetou','Spadl na něj meteorit','Přistáli na něm lidé','Zmizelo z oblohy'],f:'Astronomové to odhlasovali na sjezdu v Praze.'},
+{c:4,g:1,q:'Kdy se začalo v obchodech platit eurem?',a:['2002','1993','1998','2010'],f:'Na Slovensku se jím platí od roku 2009.'},
+{c:4,g:1,q:'Která Češka vyhrála Wimbledon v roce 2024?',a:['Barbora Krejčíková','Petra Kvitová','Karolína Plíšková','Karolína Muchová'],f:'Rok před ní tam vyhrála další Češka, Markéta Vondroušová.'},
+{c:4,q:'Který hokejista nosí číslo 68?',a:['Jaromír Jágr','Dominik Hašek','Patrik Eliáš','David Pastrňák'],f:'Číslo připomíná rok 1968.'},
+{c:4,q:'Kdo doplul v roce 1492 do Ameriky?',a:['Kryštof Kolumbus','Fernão de Magalhães','Vasco da Gama','James Cook'],f:'Do konce života věřil, že doplul do Asie.'},
+{c:4,q:'Kde se v roce 1896 konaly první novodobé olympijské hry?',a:['V Aténách','V Paříži','V Londýně','V Římě'],f:'Vítězové tehdy dostávali stříbrné medaile, zlaté přišly později.'},
+
+{c:5,g:1,q:'Co je to aplikace v mobilu?',a:['Program na určitou činnost','Ochranný obal','Účet za telefon','Druh vyzvánění'],f:'Nové je bezpečné stahovat jen z oficiálního obchodu v telefonu.'},
+{c:5,g:1,q:'Co je to meme (čti „mím“)?',a:['Vtipný obrázek, který koluje internetem','Tajné heslo','Pantomima','Druh počítače'],f:'Dřív se podobné vtipy kreslily na nástěnku v práci.'},
+{c:5,g:1,q:'Co znamená home office?',a:['Práce z domova','Úklidová služba','Domácí úkol','Kancelář realitky'],f:'Nejvíc se rozšířil v roce 2020. Kočky si stěžovaly na nedostatek soukromí.'},
+{c:5,g:1,q:'Co dělá youtuber?',a:['Natáčí videa na internet','Opravuje trubky','Vyrábí televize','Učí na trubku'],f:'Ti nejznámější mají víc diváků než leckterá televize.'},
+{c:5,g:1,q:'Kdo je to gamer?',a:['Hráč počítačových her','Lovec zvěře','Sázkař na koně','Vypravěč vtipů'],f:'V hraní se pořádají i turnaje ve velkých halách.'},
+{c:5,g:1,q:'Co znamená, když někdo druhého „ghostuje“?',a:['Přestane se bez vysvětlení ozývat','Straší ho v noci','Napodobuje ho','Chválí ho'],f:'Anglicky „ghost“ znamená duch. Prostě se vypaří.'},
+{c:5,g:1,q:'Co je to brunch?',a:['Pozdní snídaně s obědem v jednom','Rychlá večeře','Polední spánek','Svačina do práce'],f:'Slovo spojuje anglické „breakfast“ a „lunch“.'},
+{c:5,g:1,q:'Co je to glamping?',a:['Luxusní kempování','Líčení na ples','Noční běh','Lezení po skalách'],f:'Ve stanu je postel, koberec a někdy i kamna.'},
+{c:5,g:1,q:'Co je to deepfake?',a:['Počítačem zfalšované video nebo hlas','Hluboký bazén','Falešné řasy','Tajný účet'],f:'Volá „vnuk“ a chce peníze? Zavěste a zavolejte mu na číslo, které znáte.'},
+{c:5,g:1,q:'Co znamená dvoufázové ověření?',a:['Kromě hesla zadám ještě druhý kód','Napíšu heslo dvakrát','Ověřuje mě soused','Zapnu dvě zásuvky'],f:'Kód z SMS nikdy nikomu nediktujte, ani když tvrdí, že volá z banky.'},
+{c:5,g:1,q:'Co je to carsharing?',a:['Půjčování auta přes mobil','Mytí auta pěnou','Závody na okruhu','Prodej dílů'],f:'Auto najdete na mapě, odemknete telefonem a po jízdě ho necháte ve městě.'},
+{c:5,g:1,q:'Co znamená zkratka AI?',a:['Umělá inteligence','Automatický internet','Anglický jazyk','Adresa instituce'],f:'Česky se někdy píše UI. Umí psát, malovat i překládat, ale občas si vymýšlí.'},
+{c:5,g:1,q:'Co je to playlist?',a:['Seznam písniček','Hrací pole','Rozpis zápasů','Kniha her'],f:'Dřív se nahrával na kazetu a říkalo se mu výběr.'},
+{c:5,g:1,q:'Kdo je to na sociální síti follower?',a:['Ten, kdo někoho sleduje','Správce sítě','Podvodník','Prodavač reklamy'],f:'Česky se říká prostě sledující. Slavní lidé jich mívají miliony.'},
+
+{c:6,q:'Kolik ramen mívá hvězdice?',a:['Pět','Tři','Šest','Osm'],f:'Když o rameno přijde, může jí dorůst.'},
+{c:6,q:'Který jehličnan na zimu opadá?',a:['Modřín','Smrk','Borovice','Jedle'],f:'Na podzim krásně zezlátne a na jaře má jehličí nové.'},
+{c:6,q:'Který pták je největší na světě?',a:['Pštros','Orel','Labuť','Čáp'],f:'Létat neumí, zato běhá rychlostí auta ve městě.'},
+{c:6,q:'Co má velbloud v hrbu?',a:['Tuk','Vodu','Vzduch','Kosti'],f:'Je to zásoba energie. Když velbloud hladoví, hrb splaskne.'},
+{c:6,q:'Kolik krčních obratlů má žirafa?',a:['Sedm jako člověk','Čtrnáct','Dvacet pět','Sto'],f:'Jen má každý z nich asi čtvrt metru.'},
+{c:6,q:'Který ptáček s červeným bříškem přilétá v zimě ke krmítku?',a:['Hýl','Kos','Vrabec','Straka'],f:'Červené bříško má sameček, samička je šedohnědá.'},
+{c:6,q:'Které zvíře staví hráze na potoce?',a:['Bobr','Vydra','Ondatra','Jezevec'],f:'Dokáže pokácet i tlustý strom. Zuby mu dorůstají celý život.'},
+{c:6,q:'Která planeta je nejblíž Slunci?',a:['Merkur','Venuše','Mars','Země'],f:'Rok na něm trvá jen 88 našich dní.'},
+{c:6,q:'V co se promění housenka, než z ní bude motýl?',a:['V kuklu','V larvu','Ve vajíčko','V červa'],f:'Uvnitř se skoro celá přestaví.'},
+{c:6,q:'Co roste na lísce?',a:['Lískové ořechy','Vlašské ořechy','Bukvice','Šípky'],f:'Mají je rády veverky i cukráři.'},
+{c:6,q:'Který had je v české přírodě jedovatý?',a:['Zmije','Užovka','Slepýš','Krajta'],f:'Po uštknutí zůstaňte v klidu a volejte 155. Slepýš není had, ale ještěrka bez nohou.'},
+{c:6,q:'Jak se jmenuje samec ovce?',a:['Beran','Kozel','Býk','Kanec'],f:'Kozel patří ke koze a kanec k praseti.'},
+
+{c:7,q:'Z čeho je bešamel?',a:['Z másla, mouky a mléka','Z vajec a cukru','Z rajčat a cibule','Ze smetany a hub'],f:'Patří do lasagní i na zapečený květák.'},
+{c:7,q:'Z čeho je řecké tzatziki?',a:['Z jogurtu a okurky','Z lilku a rajčat','Z cizrny','Z oliv a fety'],f:'Bez česneku by to nebylo ono.'},
+{c:7,q:'Ze které země pochází pizza?',a:['Z Itálie','Z Řecka','Z USA','Ze Španělska'],f:'Pizza Margherita má barvy italské vlajky: rajčata, mozzarellu a bazalku.'},
+{c:7,q:'Jak se podává španělská polévka gazpacho?',a:['Studená','Vařící','Zapečená','Zmražená na kostky'],f:'Míchá se ze syrových rajčat, okurky a papriky.'},
+{c:7,q:'Z čeho jsou rozinky?',a:['Z hroznů','Ze švestek','Z borůvek','Z třešní'],f:'Ze švestek jsou sušené švestky a z meruněk meruňky. Hrozny mají jméno navíc.'},
+{c:7,q:'Čím se tradičně plní štrúdl?',a:['Jablky','Povidly','Masem','Mákem'],f:'Těsto se má vytáhnout tak tenké, aby se přes něj daly číst noviny.'},
+{c:7,q:'Které vánoční koření má tvar hvězdičky?',a:['Badyán','Hřebíček','Skořice','Anýz'],f:'Voní podobně jako anýz, ale jde o úplně jinou rostlinu.'},
+{c:7,q:'Z jakého mléka je pravá brynza?',a:['Z ovčího','Z kravského','Z kozího','Ze sójového'],f:'Na Slovensku by bez ní nebyly halušky.'},
+{c:7,q:'Co dává vánočce objem?',a:['Droždí','Škrob','Želatina','Jedlá soda'],f:'Hospodyňky při jejím pečení prý skákaly, aby těsto dobře vyběhlo.'},
+{c:7,q:'Z čeho se dělá žemlovka?',a:['Z rohlíků a jablek','Z brambor a zelí','Z rýže a mléka','Z krupice a máku'],f:'Skvělý způsob, jak spotřebovat staré pečivo.'},
+{c:7,q:'Co je to wasabi?',a:['Pálivá zelená pasta k sushi','Japonský čaj','Mořská řasa','Rýžové víno'],f:'V obchodech bývá místo něj obarvený křen, pravé wasabi je drahé.'},
+
+{c:8,q:'Které město proslavil Tomáš Baťa?',a:['Zlín','Brno','Ostrava','Hradec Králové'],f:'Ředitel měl kancelář ve výtahu a jezdil s ní mezi patry.'},
+{c:8,q:'Na kterou horu podle pověsti vystoupil praotec Čech?',a:['Na Říp','Na Blaník','Na Sněžku','Na Milešovku'],f:'Prý odtud viděl zemi oplývající mlékem a strdím.'},
+{c:8,q:'Ve které hoře podle pověsti spí rytíři?',a:['V Blaníku','V Řípu','V Pradědu','V Kleti'],f:'Vyjedou, až bude české zemi nejhůř. Velí jim svatý Václav.'},
+{c:8,q:'Ve kterém městě stojí chrám svaté Barbory?',a:['V Kutné Hoře','V Olomouci','V Plzni','V Litoměřicích'],f:'Svatá Barbora je patronka horníků a těžilo se tu stříbro.'},
+{c:8,q:'Ve kterém městě uvařili v roce 1842 první světlý ležák?',a:['V Plzni','V Českých Budějovicích','V Žatci','Ve Velkých Popovicích'],f:'Podle Plzně se říká „pils“ pivu po celém světě.'},
+{c:8,q:'Kde najdete Pravčickou bránu?',a:['V Českém Švýcarsku','V Českém ráji','Na Šumavě','V Moravském krasu'],f:'Je to největší přírodní skalní most tohoto druhu v Evropě.'},
+{c:8,q:'Které zvíře je ve znaku Čech?',a:['Lev','Orlice','Medvěd','Býk'],f:'Má dva ocasy. Moravě a Slezsku patří orlice.'},
+{c:8,q:'Ve kterém městě stojí hrad Špilberk?',a:['V Brně','V Olomouci','V Opavě','Ve Znojmě'],f:'Býval to obávaný vězeňský hrad. Dnes je v něm muzeum.'},
+{c:8,q:'Na kterém pražském kopci stojí malá Eiffelovka?',a:['Na Petříně','Na Vítkově','Na Letné','Na Vyšehradě'],f:'Špička rozhledny je skoro stejně vysoko nad mořem jako špička té pařížské.'},
+{c:8,q:'Který zámek tvoří dvojici s Lednicí?',a:['Valtice','Mikulov','Buchlovice','Telč'],f:'Lednicko-valtický areál je zapsaný v UNESCO a dá se projet na kole i lodí.'},
+{c:8,q:'Ve kterém městě žijí medvědi v zámeckém příkopu?',a:['V Českém Krumlově','V Telči','V Jindřichově Hradci','V Třeboni'],f:'Chovali je tam už Rožmberkové. Vltava dělá kolem města smyčku.'},
+
+{c:9,q:'Ráno chodí po čtyřech, v poledne po dvou a večer po třech. Kdo je to?',a:['Člověk','Kůň','Opice','Židle'],f:'Na tuhle hádanku se ptala Sfinga. Třetí noha je hůl.'},
+{c:9,q:'Co je přesně uprostřed Prahy?',a:['Písmeno A','Václavské náměstí','Vltava','Karlův most'],f:'P, R, A, H, A. Pět písmen a uprostřed áčko.'},
+{c:9,q:'Bílý domeček bez oken a dveří a uvnitř žluté světýlko. Co je to?',a:['Vejce','Lampion','Maják','Sněhulák'],f:'Dovnitř se dostanete, jedině když domeček rozbijete.'},
+{c:9,q:'Dva otcové a dva synové snědli tři vejce a každý měl jedno. Jak to?',a:['Byl to děda, táta a syn','Jeden jedl dvě','Jeden podváděl','Čtvrté bylo z čokolády'],f:'Táta je zároveň otec i syn.'},
+{c:9,q:'Co se rozbije, jakmile to vyslovíte?',a:['Ticho','Zrcadlo','Hrnek','Slib'],f:'Učitelé o tom vědí své.'},
+{c:9,q:'V závodě předběhnete druhého. Kolikátí jste?',a:['Druzí','První','Třetí','Poslední'],f:'Převzali jste jeho místo. První je pořád před vámi.'},
+{c:9,q:'Sedlák má 17 ovcí. Všechny kromě devíti utečou. Kolik mu jich zbude?',a:['Devět','Osm','Sedmnáct','Žádná'],f:'Slovíčko „kromě“ už napálilo spoustu počtářů.'},
+{c:9,q:'Má listy, ale nikdy nekvete. Co je to?',a:['Kniha','Růže','Zvon','Koště'],f:'A když má uši, pořádně se s ní nezacházelo.'},
+{c:9,q:'Má jen jedno oko, a stejně nevidí. Co je to?',a:['Jehla','Pirát','Lupa','Kladivo'],f:'Navlékat nit je s přibývajícími roky čím dál zábavnější.'},
+{c:9,q:'Které slovo se vždycky píše špatně?',a:['Špatně','Výjimka','Bicykl','Ypsilon'],f:'Kdo hledal chyták v pravopisu, hledal moc daleko.'},
+{c:9,q:'Kolik zvířat vzal Mojžíš na archu?',a:['Žádné, byl to Noe','Dvě od každého','Sto','Jen ta malá'],f:'Mojžíš převedl lid přes Rudé moře, loď nestavěl.'},
+{c:9,q:'Utíká, a nohy nemá. Co je to?',a:['Čas','Zajíc','Stín','Vlak'],f:'U dobré hry utíká nejrychleji.'},
+{c:9,q:'Stojí na střeše a kouří, ale dýmku nemá. Co je to?',a:['Komín','Kominík','Anténa','Kocour'],f:'Kdo potká kominíka, má se chytit za knoflík.'}
+);
+EST.push(
+{q:'Kolik políček má šachovnice?',n:64,u:'políček',f:'Hraje se na ní se 32 figurkami, tak je na začátku přesně polovina políček volná.'},
+{q:'Kolik metrů měří Eiffelova věž i s anténou?',n:330,u:'m',f:'V horku se kov roztáhne a věž o pár centimetrů vyroste.'},
+{q:'Ve kterém roce byl upálen Jan Hus?',n:1415,y:1,f:'Stalo se to 6. července v Kostnici.'},
+{q:'Ve kterém roce začala druhá světová válka?',n:1939,y:1,f:'Začala 1. září přepadením Polska.'},
+{q:'Kolik metrů měří nejvyšší hora světa?',n:8849,u:'m',f:'Mount Everest každý rok o pár milimetrů povyroste.'},
+{q:'Ve kterém roce se narodil Karel Gott?',n:1939,y:1,f:'Zlatý slavík se narodil v Plzni a vyučil se elektromontérem.'},
+{q:'Ve kterém roce vznikla firma LEGO?',n:1932,y:1,f:'Nejdřív vyráběla dřevěné hračky, kostky přišly až později.'},
+{q:'Kolik fotbalistů je na začátku zápasu na hřišti?',n:22,u:'hráčů',f:'Jedenáct proti jedenácti, brankáři se počítají.'},
+{q:'Kolik sekund má jeden den?',n:86400,u:'sekund',f:'24 hodin krát 60 minut krát 60 sekund.'},
+{q:'Kolik strun má velká koncertní harfa?',n:47,u:'strun',f:'Některé jsou barevné, aby se v nich hráč vyznal.'},
+{q:'Kolik procent těla dospělého člověka tvoří zhruba voda?',n:60,u:'%',f:'U miminek je to ještě víc.'},
+{q:'Kolik stupňů Celsia je zhruba na povrchu Slunce?',n:5500,u:'°C',f:'Uvnitř je to dokonce 15 milionů stupňů.'},
+{q:'Kolik schodů vede na Petřínskou rozhlednu?',n:299,u:'schodů',f:'Postavili ji v roce 1891 jako zmenšenou Eiffelovku.'},
+{q:'Kolik kilometrů za hodinu zhruba letí zvuk vzduchem?',n:1235,u:'km/h',f:'Proto hrom slyšíme později, než vidíme blesk. Tři sekundy jsou asi kilometr.'},
+{q:'Ve kterém roce začala vysílat televize Nova?',n:1994,y:1,f:'Byla to první soukromá celoplošná televize u nás.'},
+{q:'Ve kterém roce vznikl YouTube?',n:2005,y:1,f:'Dnes na něj lidé nahrají každou minutu stovky hodin videa.'},
+{q:'Ve kterém roce vyšla v Anglii první kniha o Harrym Potterovi?',n:1997,y:1,f:'Rukopis předtím několik nakladatelství odmítlo.'},
+{q:'Kolik pozemských dní trvá rok na Marsu?',n:687,u:'dní',f:'Narozeniny by tam byly jednou za necelé dva roky.'},
+{q:'Kolik mléčných zubů má dítě?',n:20,u:'zubů',f:'Dospělý jich má i se zuby moudrosti 32.'},
+{q:'Kolik karet se používá na kanastu?',n:108,u:'karet',f:'Jsou to dva balíčky po 52 kartách a čtyři žolíci.'},
+{q:'Kolik kamenů má klasické domino?',n:28,u:'kamenů',f:'Od dvou prázdných políček až po dvě šestky.'},
+{q:'Kolik znaků se vejde do jedné SMS bez háčků a čárek?',n:160,u:'znaků',f:'S háčky a čárkami jen 70, proto se dřív psalo bez nich.'},
+{q:'Kolik hvězd je na vlajce Evropské unie?',n:12,u:'hvězd',f:'S počtem států to nesouvisí, dvanáctka znamená úplnost.'},
+{q:'Ve kterém roce vyšla Babička Boženy Němcové?',n:1855,y:1,f:'Ratibořické údolí se podle ní dodnes jmenuje Babiččino.'}
+);
+TF.push(
+{q:'Miminko má víc kostí než dospělý.',v:1,f:'Některé kosti během růstu srostou dohromady.'},
+{q:'Tygr má pruhy i na kůži pod srstí.',v:1,f:'Kdyby ho někdo oholil, vzor by zůstal vidět.'},
+{q:'Kočka vidí i v úplné tmě.',v:0,f:'Trochu světla potřebuje, jen ho umí využít mnohem líp než my.'},
+{q:'Čokoláda je pro psy nebezpečná.',v:1,f:'Obsahuje látku, kterou pes neumí odbourat. Čím hořčí čokoláda, tím hůř.'},
+{q:'Netopýři jsou slepí.',v:0,f:'Vidí, jen se ve tmě radši řídí ozvěnou.'},
+{q:'Hlemýžď má zuby.',v:1,f:'Má jich na jazyku tisíce, jsou ale maličké.'},
+{q:'Včela po bodnutí člověka většinou uhyne.',v:1,f:'Žihadlo má háčky a zůstane v kůži. Vosa může bodnout opakovaně.'},
+{q:'Sova otočí hlavu úplně dokola.',v:0,f:'Zvládne asi tři čtvrtě kruhu, i to je dost.'},
+{q:'Ananas roste na stromě.',v:0,f:'Roste při zemi uprostřed trsu tuhých listů.'},
+{q:'Okurka je z více než devadesáti procent voda.',v:1,f:'Proto je v létě tak osvěžující.'},
+{q:'V bílé čokoládě je kakaové máslo.',v:1,f:'Chybí jí kakaový prášek, proto není hnědá.'},
+{q:'Med se může dávat i půlročnímu miminku.',v:0,f:'Do jednoho roku se med nedává, může způsobit vážnou otravu.'},
+{q:'Rýže obsahuje lepek.',v:0,f:'Lepek je v pšenici, žitu a ječmeni.'},
+{q:'Slunce je hvězda.',v:1,f:'Je to naše nejbližší hvězda, jinak docela obyčejná.'},
+{q:'Ve vesmíru je slyšet výbuch.',v:0,f:'Zvuk potřebuje vzduch nebo jinou látku. Filmy trochu přehánějí.'},
+{q:'Země oběhne Slunce přesně za 365 dní.',v:0,f:'Trvá to asi o šest hodin déle, a proto máme přestupné roky.'},
+{q:'Stopy astronautů jsou na Měsíci pořád vidět.',v:1,f:'Nefouká tam vítr a neprší, tak je nemá co smazat.'},
+{q:'Saturn je jediná planeta s prstenci.',v:0,f:'Mají je i Jupiter, Uran a Neptun, jen jsou slabší.'},
+{q:'Led je lehčí než voda.',v:1,f:'Proto plave a ryby pod ním přežijí zimu.'},
+{q:'Diamant a tuha v tužce jsou ze stejného prvku.',v:1,f:'Obojí je uhlík, jen jinak poskládaný.'},
+{q:'Lidé se potkávali s dinosaury.',v:0,f:'Dělilo je přes 60 milionů let.'},
+{q:'Vikingové nosili helmy s rohy.',v:0,f:'Vymysleli jim je až divadelníci v 19. století.'},
+{q:'Karel IV. byl čtyřikrát ženatý.',v:1,f:'Čtvrtá manželka, Eliška Pomořanská, prý uměla zlomit podkovu.'},
+{q:'Pražský orloj je starší než 600 let.',v:1,f:'Funguje od roku 1410.'},
+{q:'Slovo pistole má nejspíš český původ.',v:1,f:'Vzniklo z husitské píšťaly.'},
+{q:'Lodní šroub vymyslel Josef Ressel z Chrudimi.',v:1,f:'Patent dostal v roce 1827.'},
+{q:'Prokop Diviš postavil bleskosvod.',v:1,f:'Stál u jeho fary v Příměticích u Znojma už v roce 1754.'},
+{q:'Šachy vznikly v Anglii.',v:0,f:'Předchůdce šachů pochází z Indie.'},
+{q:'Fotbalový poločas trvá 40 minut.',v:0,f:'Trvá 45 minut a k tomu nastavení.'},
+{q:'V tenise se po třicítce počítá čtyřicet.',v:1,f:'Patnáct, třicet, čtyřicet, game.'},
+{q:'Telefon v režimu letadlo přijme běžný hovor.',v:0,f:'Je odpojený od sítě. Budík ale zazvoní.'},
+{q:'Omylem smazaná fotka v mobilu se většinou dá vrátit.',v:1,f:'Bývá ještě asi 30 dní v koši. Hledejte „Nedávno smazané“.'},
+{q:'Heslo 123456 je bezpečné.',v:0,f:'Patří k nejpoužívanějším, a tak ho podvodníci zkusí jako první.'},
+{q:'Výhra v soutěži, kam jste se nepřihlásili, bývá podvod.',v:1,f:'Na odkaz neklikejte a údaje o kartě nikam nepište.'},
+{q:'Zmrazená zelenina nemá žádné vitaminy.',v:0,f:'Mrazí se hned po sklizni a většina vitaminů v ní zůstane.'},
+{q:'Sklo se vyrábí z písku.',v:1,f:'Roztaví se s dalšími přísadami při víc než tisíci stupních.'},
+{q:'Každá zebra má jiné pruhy.',v:1,f:'Je to jako otisk prstu.'},
+{q:'V Austrálii žije víc ovcí než lidí.',v:1,f:'Na každého člověka vycházejí zhruba dvě až tři.'},
+{q:'Hlavní město Austrálie je Sydney.',v:0,f:'Je to Canberra, postavená mezi Sydney a Melbourne.'},
+{q:'Hlavní město Turecka je Istanbul.',v:0,f:'Hlavním městem je Ankara. Istanbul je ale největší.'}
+);
+REACT.push(
+{t:'Klepněte, jen když věc patří DO KUCHYNĚ.',y:E('🍳:pánev 🥄:lžíce 🍽️:talíř ☕:hrnek 🥣:miska 🍴:příbor 🔪:nůž 🧂:slánka'),n:E('🔨:kladivo 🎸:kytara ⚽:míč 🚲:kolo 👟:bota 🧸:medvídek 📚:knihy 🎩:klobouk')},
+{t:'Klepněte, jen když to UMÍ LÉTAT.',y:E('🦅:orel 🦋:motýl 🐝:včela ✈️:letadlo 🚁:vrtulník 🦆:kachna 🦇:netopýr 🚀:raketa'),n:E('🐘:slon 🐢:želva 🚗:auto 🐟:ryba 🐍:had 🚲:kolo 🐷:prase 🏠:dům')},
+{t:'Klepněte, jen když to ŽIJE VE VODĚ.',w:1,y:E('KAPR ŽRALOK ŠTIKA CHOBOTNICE VELRYBA PSTRUH MEDÚZA ÚHOŘ'),n:E('KŮŇ SLEPICE VEVERKA KOČKA ZAJÍC LIŠKA OVCE ČÁP')},
+{t:'Klepněte, jen když je to ŽENSKÉ JMÉNO.',w:1,y:E('MARIE JANA EVA ALENA HANA LENKA VĚRA IVANA'),n:E('PETR KAREL JOSEF PAVEL TOMÁŠ JIŘÍ MILAN HONZA')},
+{t:'Klepněte, jen když je číslo SUDÉ.',w:1,y:E('4 12 28 36 50 64 70 98'),n:E('7 13 21 35 49 57 81 99')},
+{t:'Klepněte, jen když je příklad SPRÁVNĚ.',w:1,y:E('2+3=5 4+4=8 7+2=9 6+5=11 9−3=6 3×3=9 10−4=6 5+5=10'),n:E('2+2=5 3+4=8 8−2=5 6+6=13 2×4=6 9+1=11 7−3=3 5+3=9')}
+);
 const PICS=(()=>{const w=(alt,b)=>({alt,svg:`<svg viewBox="0 0 240 150" role="img" aria-label="${alt}" fill="none" stroke="#12302F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">${b}</svg>`});
 const waves=[...Array(6)].map((_,i)=>`<path d="M88 ${44+i*11}q8 -7 16 0t16 0t16 0t16 0"/>`).join('');
 const holes=[...Array(10)].map((_,i)=>{const t=(-60+i*30)*Math.PI/180;return`<circle cx="${(120+24*Math.cos(t)).toFixed(1)}" cy="${(92+24*Math.sin(t)).toFixed(1)}" r="4.6" fill="#fff" stroke-width="2.5"/>`}).join('');
@@ -422,12 +677,22 @@ gramofon:w('Přístroj s točící se deskou a raménkem',`<rect x="28" y="24" w
 hribek:w('Dřevěný hříbek a ponožka s dírou',`<path d="M30 62c0-28 22-42 48-42s48 14 48 42c0 8-96 8-96 0z" fill="#D99A5B"/><path d="M66 68h24l5 62c0 12-34 12-34 0z" fill="#F0C48E"/><path d="M152 18h40v62l22 22c14 16-6 38-22 26l-34-30c-5-5-6-9-6-16z" fill="#0B5A6B"/><path d="M152 32h40" stroke="#F5B82E" stroke-width="6"/><ellipse cx="196" cy="110" rx="9" ry="7" fill="#fff" stroke-dasharray="4 5" stroke-width="3"/>`),
 bandaska:w('Plechová konvička s víčkem a držadlem',`<path d="M82 62C66 10 174 10 158 62"/><path d="M107 28h26" stroke="#D99A5B" stroke-width="9"/><path d="M96 58h48v14c14 6 20 14 20 24v40a8 8 0 0 1-8 8H84a8 8 0 0 1-8-8V96c0-10 6-18 20-24z" fill="#EAF2F2"/><path d="M90 48h60v11H90z" fill="#0B5A6B"/><path d="M113 41h14v7h-14z" fill="#0B5A6B"/><path d="M76 124h88" stroke="#0B5A6B" stroke-width="6"/>`),
 radio:w('Staré rádio s ladicí stupnicí',`<rect x="30" y="30" width="180" height="104" rx="16" fill="#D99A5B"/><rect x="44" y="44" width="152" height="46" rx="6" fill="#F5E6BE"/><path d="M58 54v26M70 54v26M82 54v26M94 54v26M106 54v26" stroke-width="3"/><path d="M122 60h62M122 74h62" stroke-width="3"/><path d="M164 52v30" stroke="#A12A52"/><circle cx="66" cy="111" r="11" fill="#F5B82E"/><circle cx="174" cy="111" r="11" fill="#F5B82E"/><path d="M96 111h48" stroke-width="8"/>`),
-budik:w('Natahovací budík se zvonky',`<path d="M88 126l-14 16M152 126l14 16"/><path d="M62 46a22 22 0 0 1 38-20zM178 46a22 22 0 0 0-38-20z" fill="#F5B82E"/><path d="M120 26V12M108 12h24"/><circle cx="120" cy="84" r="52" fill="#A12A52"/><circle cx="120" cy="84" r="39" fill="#F5E6BE"/><path d="M120 84V58M120 84l18 12"/><circle cx="120" cy="84" r="4" fill="#12302F"/><path d="M120 50v3M120 115v3M86 84h3M151 84h3" stroke-width="3"/>`)
+budik:w('Natahovací budík se zvonky',`<path d="M88 126l-14 16M152 126l14 16"/><path d="M62 46a22 22 0 0 1 38-20zM178 46a22 22 0 0 0-38-20z" fill="#F5B82E"/><path d="M120 26V12M108 12h24"/><circle cx="120" cy="84" r="52" fill="#A12A52"/><circle cx="120" cy="84" r="39" fill="#F5E6BE"/><path d="M120 84V58M120 84l18 12"/><circle cx="120" cy="84" r="4" fill="#12302F"/><path d="M120 50v3M120 115v3M86 84h3M151 84h3" stroke-width="3"/>`),
+psaci:w('Starý psací stroj s papírem',`<path d="M82 8h76v44H82z" fill="#fff"/><path d="M94 20h52M94 32h36" stroke-width="3"/><rect x="50" y="46" width="140" height="18" rx="9" fill="#C9D6D8"/><path d="M50 55H36M36 55l-8-14" stroke-width="5"/><path d="M66 64h108l18 70a8 8 0 0 1-8 8H56a8 8 0 0 1-8-8z" fill="#0B5A6B"/><g fill="#F5E6BE" stroke-width="2.5"><circle cx="84" cy="92" r="7"/><circle cx="108" cy="92" r="7"/><circle cx="132" cy="92" r="7"/><circle cx="156" cy="92" r="7"/><circle cx="76" cy="112" r="7"/><circle cx="104" cy="112" r="7"/><circle cx="136" cy="112" r="7"/><circle cx="164" cy="112" r="7"/></g><path d="M86 130h68" stroke="#F5E6BE" stroke-width="6"/>`),
+televize:w('Stará televize na nožičkách',`<path d="M116 28 88 4M124 28l28-24"/><path d="M66 128l-8 18M174 128l8 18"/><rect x="40" y="28" width="160" height="100" rx="14" fill="#D99A5B"/><rect x="52" y="40" width="104" height="76" rx="18" fill="#BFE0DC"/><circle cx="179" cy="54" r="9" fill="#F5E6BE"/><circle cx="179" cy="80" r="9" fill="#F5E6BE"/><path d="M170 102h18M170 111h18" stroke-width="3"/>`),
+foto:w('Starý fotoaparát',`<path d="M96 40l8-18h32l8 18" fill="#C9D6D8"/><rect x="42" y="40" width="156" height="92" rx="10" fill="#2F4A49"/><path d="M42 62h156" stroke="#F5E6BE"/><circle cx="120" cy="90" r="34" fill="#C9D6D8"/><circle cx="120" cy="90" r="22" fill="#0B5A6B"/><circle cx="112" cy="82" r="6" fill="#fff" stroke="none"/><rect x="56" y="28" width="24" height="12" rx="3" fill="#A12A52"/><circle cx="180" cy="51" r="5" fill="#F5B82E"/>`),
+kufr:w('Cestovní kufr s nálepkami',`<path d="M96 40V26a8 8 0 0 1 8-8h32a8 8 0 0 1 8 8v14"/><rect x="36" y="40" width="168" height="98" rx="12" fill="#B5713A"/><path d="M66 40v98M174 40v98" stroke="#F5E6BE" stroke-width="6"/><rect x="110" y="34" width="20" height="16" rx="3" fill="#F5B82E"/><circle cx="102" cy="88" r="17" fill="#0B5A6B"/><path d="M130 74h30v24h-30z" fill="#A12A52"/><path d="M96 88l5 6 9-12" stroke="#fff"/>`),
+kaca:w('Barevná dětská káča',`<path d="M120 34V10M106 10h28" stroke-width="8"/><path d="M64 62c0-20 24-28 56-28s56 8 56 28z" fill="#F5B82E"/><path d="M64 62h112c0 18-10 28-20 36H84c-10-8-20-18-20-36z" fill="#A12A52"/><path d="M84 98h72l-36 36z" fill="#0B5A6B"/><path d="M120 134v10"/><path d="M40 118c-10 6-10 16 4 20M200 118c10 6 10 16-4 20" stroke-width="3"/>`),
+konvice:w('Smaltovaná konvice s puntíky',`<path d="M174 66c34-10 40 44 2 50" stroke-width="7"/><path d="M72 84 38 58l-8 6 34 52z" fill="#A12A52"/><path d="M76 52h88l14 72a14 14 0 0 1-14 14H76a14 14 0 0 1-14-14z" fill="#A12A52"/><path d="M82 52c4-18 20-22 38-22s34 4 38 22z" fill="#C5476F"/><circle cx="120" cy="23" r="7" fill="#12302F"/><g fill="#fff" stroke="none"><circle cx="92" cy="78" r="6"/><circle cx="120" cy="94" r="6"/><circle cx="148" cy="78" r="6"/><circle cx="92" cy="114" r="6"/><circle cx="148" cy="114" r="6"/></g>`),
+zehlicka:w('Stará železná žehlička',`<path d="M78 62V42M168 62V42"/><path d="M66 38h114" stroke="#12302F" stroke-width="18"/><path d="M66 38h114" stroke="#D99A5B" stroke-width="10"/><path d="M28 118c10-36 40-56 78-56h90a10 10 0 0 1 10 10v46z" fill="#6E8583"/><path d="M22 118h190v16H22z" fill="#C9D6D8"/><path d="M96 92h84" stroke="#F5B82E" stroke-width="6"/>`),
+destnik:w('Otevřený pruhovaný deštník',`<path d="M120 20V8M120 72v52c0 20 28 20 28 2" stroke-width="6"/><path d="M36 78c4-36 40-58 84-58s80 22 84 58c-10-10-22-10-30 0-8-10-20-10-28 0-7-10-19-10-26 0-7-10-19-10-26 0-8-10-20-10-28 0-8-10-20-10-30 0z" fill="#0B5A6B"/><path d="M94 78c0-28 10-46 26-58 16 12 26 30 26 58-7-10-19-10-26 0-7-10-19-10-26 0z" fill="#F5B82E"/>`),
+kolo:w('Skládací jízdní kolo',`<circle cx="68" cy="104" r="34" fill="#fff"/><circle cx="174" cy="104" r="34" fill="#fff"/><path d="M68 104h40l58-34M108 104 92 44M174 104l-16-68" stroke="#A12A52" stroke-width="8"/><path d="M78 42h30" stroke-width="10"/><path d="M142 34c10-6 20-4 26 4" stroke-width="7"/><circle cx="108" cy="104" r="9" fill="#F5B82E"/><path d="M108 104l12 16M112 121h16"/>`),
+hodiny:w('Nástěnné hodiny s kyvadlem',`<path d="M84 34 120 8l36 26z" fill="#B5713A"/><rect x="84" y="34" width="72" height="102" rx="4" fill="#D99A5B"/><circle cx="120" cy="64" r="25" fill="#F5E6BE"/><path d="M120 64V48M120 64l10 7"/><circle cx="120" cy="64" r="3" fill="#12302F"/><path d="M100 96h40v32h-40z" fill="#12302F"/><path d="M120 96l6 18" stroke="#F5B82E"/><circle cx="127" cy="117" r="7" fill="#F5B82E" stroke="none"/>`)
 }})();
 // pexeso: obrázek, jméno, zajímavost
-const PXS=[['valcha','Valcha','Prádlo se na ní drhlo mýdlem.'],['telefon','Telefon s ciferníkem','Na pevnou linku se kdysi čekalo i roky, a tak se chodilo volat k sousedům.'],['mlynek','Mlýnek na kávu','Semletá káva padala do šuplíčku.'],['petrolejka','Petrolejka','Lidem svítila, než zavedli elektřinu.'],['kazeta','Kazeta','Na jednu se vešla třeba hodina hudby z rádia.'],['gramofon','Gramofon','Desky se dnes zase vracejí do módy.'],['hribek','Hříbek na štupování','Děravé ponožky se kdysi nevyhazovaly.'],['bandaska','Bandaska','Chodilo se s ní pro čerstvé mléko.'],['radio','Rádio','Rodina kolem něj sedávala jako dnes u televize.'],['budik','Budík','Každý večer se musel natáhnout klíčkem.']];
+const PXS=[['valcha','Valcha','Prádlo se na ní drhlo mýdlem.'],['telefon','Telefon s ciferníkem','Na pevnou linku se kdysi čekalo i roky, a tak se chodilo volat k sousedům.'],['mlynek','Mlýnek na kávu','Semletá káva padala do šuplíčku.'],['petrolejka','Petrolejka','Lidem svítila, než zavedli elektřinu.'],['kazeta','Kazeta','Na jednu se vešla třeba hodina hudby z rádia.'],['gramofon','Gramofon','Desky se dnes zase vracejí do módy.'],['hribek','Hříbek na štupování','Děravé ponožky se kdysi nevyhazovaly.'],['bandaska','Bandaska','Chodilo se s ní pro čerstvé mléko.'],['radio','Rádio','Rodina kolem něj sedávala jako dnes u televize.'],['budik','Budík','Každý večer se musel natáhnout klíčkem.'],['psaci','Psací stroj','Překlepy se opravovaly bílým lakem.'],['televize','Televize','Program se přepínal otočením knoflíku.'],['foto','Fotoaparát','Na film se vešlo 36 fotek a pak se čekalo na vyvolání.'],['kufr','Kufr','Kolečka neměl, musel se poctivě nést.'],['kaca','Káča','Kdo zapumpoval víc, tomu se točila déle.'],['konvice','Konvice','Smaltovaná vydržela celé generace, jen občas oprýskala.'],['zehlicka','Žehlička','Ta železná vážila i několik kilo.'],['destnik','Deštník','Deštníkář ho uměl i opravit.'],['kolo','Skládačka','Skládací kolo se vešlo i do kufru auta.'],['hodiny','Kyvadlové hodiny','V tichém bytě bylo slyšet každé tiknutí.']];
 'use strict';
-const app=document.getElementById('app'),VER=3,PRE='pametnici-kviz-cz-';
+const app=document.getElementById('app'),VER=4,PRE='pametnici-kviz-cz-';
 const store={get(k){try{return JSON.parse(localStorage.getItem('pam_'+k))}catch(e){return null}},set(k,v){try{v==null?localStorage.removeItem('pam_'+k):localStorage.setItem('pam_'+k,JSON.stringify(v))}catch(e){}}};
 const NB=t=>t.replace(/(^|[ „(])([kszvouiaKSZVOUIA]) /g,'$1$2\u00a0').replace(/(\d) (\d{3}|bod|Kč)/g,'$1\u00a0$2');
 const h=(tag,p,...kids)=>{const e=document.createElement(tag);for(const k in p||{}){const v=p[k];if(v==null||v===false)continue;if(k.startsWith('on'))e[k]=v;else if(k==='svg')e.innerHTML=v;else e.setAttribute(k,v===true?'':v)}for(const c of kids.flat(3))if(c!=null&&c!==false)e.append(typeof c==='string'?NB(c):c);return e};
@@ -435,24 +700,33 @@ const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math
 const cleanName=(n,d)=>(typeof n==='string'?n.replace(/\s+/g,' ').trim().slice(0,14):'')||d;
 const bit=x=>x===1?1:0;
 
-/* módy: k = pořadí kol (Q kvíz, G kvíz s výměnou generací, E tip, T pravda/lež, R postřeh) */
+/* q = má kvízové otázky, t = počty kol při krátké, běžné a dlouhé hře (v kvízu na jednu stranu) */
 const MODES={
-  mix:{n:'Velký mix',d:'Od každého kousek: kvíz, tipování, pravda i postřeh.',i:'12 kol, asi 10 minut',k:'QQTTERQQTTER',cats:1,time:1},
-  klasika:{n:'Kvíz',d:'Otázky se čtyřmi odpověďmi. Co jeden neví, může druhý ukrást.',i:'10 otázek, bez času',k:'QQQQQQQQQQ',cats:1},
-  generace:{n:'Souboj generací',d:'Starší dostává otázky z dneška, mladší z dob minulých.',i:'10 otázek, bez času',k:'GGGGGGGGGG'},
-  tipni:{n:'Tipni si',d:'Oba tipujete číslo. Body bere ten, kdo je blíž.',i:'8 tipů, bez času',k:'EEEEEEEE'},
-  pravda:{n:'Pravda, nebo lež',d:'Rychlá tvrzení. Odpovídáte oba najednou.',i:'12 tvrzení, na čas',k:'TTTTTTTTTTTT',time:1},
-  postreh:{n:'Postřeh',d:'Klepněte na správný obrázek dřív než soupeř.',i:'5 kol, na čas',k:'RRRRR',time:1},
-  pexeso:{n:'Pexeso',d:'Hledejte dvojice starých věcí. Kdo najde, hraje dál.',i:'10 dvojic, bez času',k:''},
+  mix:{n:'Velký mix',d:'Od každého kousek: kvíz, tipování, pravda i postřeh.',w:['kolo','kola','kol'],q:1,time:1},
+  klasika:{n:'Kvíz',d:'Vyberte správnou odpověď. Co jeden neví, může druhý ukrást.',w:['otázka','otázky','otázek'],k:'Q',t:[3,5,10],tt:[3,6,12],q:1},
+  generace:{n:'Souboj generací',d:'Starší dostává otázky z dneška, mladší z dob minulých.',w:['otázka','otázky','otázek'],k:'G',t:[3,5,10],tt:[3,6,12],q:1},
+  tipni:{n:'Tipni si',d:'Všichni tipují číslo. Body bere ten, kdo je blíž.',w:['tip','tipy','tipů'],k:'E',t:[4,8,16]},
+  pravda:{n:'Pravda, nebo lež',d:'Rychlá tvrzení. Odpovídá se najednou.',w:['tvrzení','tvrzení','tvrzení'],k:'T',t:[6,12,24],time:1},
+  postreh:{n:'Postřeh',d:'Klepněte na správný obrázek dřív než soupeř.',w:['kolo','kola','kol'],k:'R',t:[3,6,10],time:1},
+  pexeso:{n:'Pexeso',d:'Hledejte dvojice starých věcí. Kdo najde, hraje dál.',w:['dvojice','dvojice','dvojic'],t:[6,10,14]},
 };
-const TK={klasika:'QQQQQQQQQQQQ',generace:'GGGGGGGGGGGG',postreh:'RRRRRR'}; // v týmech vychází na každého stejně
-const seqOf=(m,team)=>team&&TK[m]||MODES[m].k;
+/* nastavení: běžná hra = OPT0 */
+const OPT0={len:1,era:0,ans:4,steal:1,hint:1,speed:1,calm:1,dbl:1,lead:0,mix:'QTER'};
+const okOpt=o=>!!o&&[[o.len,0,2],[o.era,0,2],[o.ans,3,4],[o.steal,0,1],[o.hint,0,1],[o.speed,0,2],[o.calm,0,1],[o.dbl,0,1],[o.lead,0,2]].every(([x,a,b])=>Number.isInteger(x)&&x>=a&&x<=b)&&typeof o.mix==='string'&&/^(?!.*(.).*\1)[QTER]{2,4}$/.test(o.mix);
+const LEAD=3,MAXTEAM=3;
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+function buildSeq(m,o,sizes){ // pořadí her tak, aby v týmu přišli na řadu všichni stejně často
+  const M=MODES[m],L=sizes[0]*sizes[1]/gcd(sizes[0],sizes[1]),team=L>1||sizes[0]+sizes[1]>2,fit=t=>Math.max(1,Math.round(t/L))*L;
+  if(m==='mix'){const b=[...'QTER'].filter(k=>o.mix.includes(k)),n=[6,12,24][o.len];let s='';for(let i=0;s.length<n;i++){const k=b[i%b.length];s+=k==='Q'||k==='T'?k+k:k}return s}
+  if(M.k==='Q'||M.k==='G')return M.k.repeat(2*fit((team?M.tt:M.t)[o.len]));
+  return M.k.repeat(fit(M.t[o.len]));
+}
 const TEAMS=['Modří','Červení'];
 const KIND={Q:'Kvíz',G:'Souboj generací',E:'Tipni si',T:'Pravda, nebo lež',R:'Postřeh'};
 const ITEMS=10,SHOW=[2300,1500],GAP=550,HEAD=180,TFTIME=[18,10];
 
 let mode=null,me=null,mem=-1,S=null,screen='home',lastKey='',live=null;
-let my={name:'',gen:0,tempo:0},cfg={mode:'mix',cats:null,team:0,phones:2};
+let my={name:'',gen:0,tempo:0},cfg={mode:'mix',cats:null,team:0,phones:2,opt:Object.assign({},OPT0)};
 
 function choose(key,ids,used,tests){ // tests od nejlepší podmínky po nejvolnější
   const seen=new Set(store.get(key)||[]);const free=ids.filter(i=>!used.has(i));let pick=[];
@@ -460,21 +734,25 @@ function choose(key,ids,used,tests){ // tests od nejlepší podmínky po nejvoln
   const i=pick[Math.floor(Math.random()*pick.length)];used.add(i);seen.add(i);store.set(key,[...seen]);return i;
 }
 const allIds=a=>a.map((_,i)=>i);
-function teamNames(t){const g=t.map(x=>x[0].gen===x[1].gen?x[0].gen:-1);return g[0]>=0&&g[1]>=0&&g[0]!==g[1]?g.map(x=>x?'Mladší':'Starší'):TEAMS}
-function newGame(c,sd,starter){ // sd = [hráč, hráč], nebo v týmech [[a,b],[c,d]]
-  const team=Array.isArray(sd[0])?sd.map(t=>t.map(p=>({name:p.name,gen:bit(p.gen),tempo:bit(p.tempo)}))):null,one=x=>team?0:bit(x);
-  const s={v:VER,id:Math.floor(Math.random()*1e9),mode:c.mode,cats:c.cats,team,away:[],names:team?teamNames(team):sd.map(p=>p.name),gen:sd.map(p=>one(p.gen)),tempo:sd.map(p=>one(p.tempo)),starter,r:0,phase:'',out:[],help:0,ans:[null,null],score:[0,0],hist:[],dbl:-1,det:null,rounds:[],px:null};
-  if(c.mode==='pexeso'){s.phase='px';s.px={deck:shuffle([...allIds(PXS),...allIds(PXS)]),own:Array(PXS.length*2).fill(-1),open:[],turn:starter,m:[0,0]};return s}
+function teamNames(t){ // samotný hráč hraje pod svým jménem
+  const g=t.map(x=>x.every(p=>p.gen===x[0].gen)?x[0].gen:-1),n=g[0]>=0&&g[1]>=0&&g[0]!==g[1]?g.map(x=>x?'Mladší':'Starší'):TEAMS;return t.map((x,i)=>x.length===1?x[0].name:n[i]);
+}
+function newGame(c,sd,starter){ // sd = [hráč, hráč], nebo v týmech [[a,b,…],[c,d,…]]
+  const o=Object.assign({},OPT0,c.opt),tmp=g=>o.calm?bit(g):1;
+  if(Array.isArray(sd[0])&&sd[0].length===1&&sd[1].length===1)sd=[sd[0][0],sd[1][0]];
+  const team=Array.isArray(sd[0])?sd.map(t=>t.map(p=>({name:p.name,gen:bit(p.gen),tempo:tmp(p.gen)}))):null,sz=team?team.map(t=>t.length):[1,1];
+  const s={v:VER,id:Math.floor(Math.random()*1e9),mode:c.mode,cats:c.cats,opt:o,team,away:[],names:team?teamNames(team):sd.map(p=>p.name),gen:sd.map(p=>team?0:bit(p.gen)),tempo:sd.map(p=>team?0:tmp(p.gen)),starter,r:0,phase:'',out:[],cut:[],help:0,ans:[null,null],score:[o.lead===1?LEAD:0,o.lead===2?LEAD:0],hist:[],dbl:-1,det:null,rounds:[],px:null};
+  if(c.mode==='pexeso'){const n=MODES.pexeso.t[o.len],d=shuffle(allIds(PXS)).slice(0,n);s.phase='px';s.px={deck:shuffle([...d,...d]),own:Array(n*2).fill(-1),open:[],turn:starter,m:[0,0]};return s}
   const used=new Set(),ue=new Set(),ut=new Set(),cats=shuffle(c.cats&&c.cats.length>1?c.cats:allIds(CATS)),rules=shuffle(allIds(REACT)),cnt={};let nq=0,nr=0;
-  // ve smíšených týmech proti sobě v rychlých hrách nastupuje stejná generace
-  const cross=team&&team.every(t=>t[0].gen!==t[1].gen)&&team[0][0].gen!==team[1][0].gen?1:0;
-  for(const k of seqOf(c.mode,team)){
-    const n=cnt[k]=(cnt[k]||0)+1,m=team?[(n-1)%2,(n-1+cross)%2]:[0,0];
+  // v rychlých hrách proti sobě co nejčastěji nastupuje stejná generace
+  let off=0,best=-1;if(team)for(let x=0;x<sz[1];x++){let k=0;for(let n=0;n<sz[0]*sz[1];n++)if(team[0][n%sz[0]].gen===team[1][(n+x)%sz[1]].gen)k++;if(k>best){best=k;off=x}}
+  for(const k of buildSeq(c.mode,o,sz)){
+    const n=cnt[k]=(cnt[k]||0)+1,m=[(n-1)%sz[0],(n-1+off)%sz[1]];
     if(k==='Q'||k==='G'){
-      const p=(starter+nq)%2,cat=cats[(nq>>1)%cats.length];if(team)m[p]=(nq>>1)%2;const g=team?team[p][m[p]].gen:s.gen[p];nq++;
-      const q=k==='Q'?choose('sq',allIds(BANK),used,[i=>BANK[i].c===cat&&(BANK[i].g==null||BANK[i].g===g),i=>BANK[i].c===cat,()=>true])
-        :choose('sq',allIds(BANK),used,[i=>BANK[i].g===1-g,()=>true]);
-      s.rounds.push({k,q,p,m,o:shuffle([0,1,2,3])});
+      const p=(starter+nq)%2,cat=cats[(nq>>1)%cats.length];m[p]=(nq>>1)%sz[p];const g=team?team[p][m[p]].gen:s.gen[p];nq++;
+      const inC=i=>BANK[i].c===cat,own=i=>BANK[i].g==null||BANK[i].g===g;
+      const q=choose('sq',allIds(BANK),used,k==='G'?[i=>BANK[i].g===1-g,()=>true]:o.era===2?[i=>inC(i)&&BANK[i].g===1-g,inC,()=>true]:o.era===1?[inC,()=>true]:[i=>inC(i)&&own(i),inC,()=>true]);
+      s.rounds.push({k,q,p,m,o:shuffle([0,...shuffle([1,2,3]).slice(0,o.ans-1)])});
     }else if(k==='E')s.rounds.push({k,m,q:choose('se',allIds(EST),ue,[()=>true])});
     else if(k==='T'){const want=Math.random()<.5?1:0;s.rounds.push({k,m,q:choose('st',allIds(TF),ut,[i=>TF[i].v===want,()=>true])})}
     else{const q=rules[nr++%rules.length],R=REACT[q],y=4+Math.floor(Math.random()*3);
@@ -483,8 +761,8 @@ function newGame(c,sd,starter){ // sd = [hráč, hráč], nebo v týmech [[a,b],
   startRound(s);return s;
 }
 function startRound(s){
-  const k=s.rounds[s.r].k;s.out=[];s.help=0;s.ans=[null,null];s.det=null;
-  s.dbl=s.r===s.rounds.length-1&&Math.abs(s.score[0]-s.score[1])>=3?(s.score[0]<s.score[1]?0:1):-1;
+  const k=s.rounds[s.r].k;s.out=[];s.cut=[];s.help=0;s.ans=[null,null];s.det=null;
+  s.dbl=s.opt.dbl&&s.r===s.rounds.length-1&&Math.abs(s.score[0]-s.score[1])>=3?(s.score[0]<s.score[1]?0:1):-1;
   s.phase=k!=='R'&&s.rounds.findIndex(x=>x.k===k)===s.r?'intro':begin(k);
 }
 const begin=k=>k==='Q'||k==='G'?'answer':'both';
@@ -500,8 +778,14 @@ const actor=p=>S.team?S.team[p][onMem(S,p)]:{name:S.names[p],gen:S.gen[p],tempo:
 function turnOk(side,mm,p){ // smí zařízení (strana, člen; -1 = oba) hrát za stranu p?
   if(side!==p)return false;if(!S.team||mm<0)return true;
   if(S.phase==='steal'||(S.phase==='answer'&&S.help))return true;
-  const m=onMem(S,p);return mm===m||S.away.includes(p*2+m);
+  const m=onMem(S,p);return mm===m||S.away.includes(p*4+m);
 }
+/* jaká pomoc je po ruce: 1 = parťák, který otázce může rozumět, 2 = škrtnout špatné odpovědi, 0 = žádná */
+function helpKind(){
+  if(!S.opt.hint||S.phase!=='answer'||S.help)return 0;const R=S.rounds[S.r],g=BANK[R.q].g;
+  return S.team&&S.team[R.p].some((x,i)=>i!==R.m[R.p]&&(g==null||x.gen===g))?1:2;
+}
+const speed=()=>[1.4,1,.75][S.opt.speed];
 const canAct=p=>mode==='local'||turnOk(me,mem,p);
 
 function act(p,a,mm=-1){ // jediné místo, kde se mění stav; volá ho jen hostitel nebo místní hra
@@ -521,14 +805,15 @@ function act(p,a,mm=-1){ // jediné místo, kde se mění stav; volá ho jen hos
     S.ans[p]=v;if(S.ans[0]!==null&&S.ans[1]!==null)resolve(R);return changed();
   }
   if((S.phase!=='answer'&&S.phase!=='steal')||p!==active(S)||!turnOk(p,mm,p))return;
-  if(a.t==='help'){if(S.team&&S.phase==='answer'&&!S.help){S.help=1;changed()}return}
+  if(a.t==='help'){const k=helpKind();if(k){S.help=k;if(k===2)S.cut=shuffle(R.o.filter(i=>i)).slice(0,R.o.length-2);changed()}return}
   if(a.t==='pass'||a.t==='pick'){
     if(a.t==='pick'){
-      if(![0,1,2,3].includes(a.i)||S.out.includes(a.i))return;
+      if(!R.o.includes(a.i)||S.out.includes(a.i)||S.cut.includes(a.i))return;
       if(a.i===0){const pts=[0,0];pts[p]=S.phase==='answer'&&!S.help?2:1;award(pts,{s:S.phase==='steal'?1:0});return changed()}
       S.out.push(a.i);
     }
-    if(S.phase==='answer')S.phase='steal';else award([0,0]);
+    // po škrtnutí zbývají dvě možnosti, vedlejší by si soupeř bral zadarmo
+    if(S.phase==='answer'&&S.opt.steal&&!(S.help===2&&a.t==='pick'))S.phase='steal';else award([0,0]);
     changed();
   }
 }
@@ -554,13 +839,13 @@ function flip(p,a){
   if(x.open.length===2){
     const[i,j]=x.open;
     if(x.deck[i]===x.deck[j]){x.own[i]=x.own[j]=p;S.score[p]++;x.open=[];S.det={hit:x.deck[i],p};if(x.own.every(o=>o>=0))S.phase='end'}
-    else{x.m[p]=1-x.m[p];x.turn=1-p;S.det={miss:1}}
+    else{x.m[p]=(x.m[p]+1)%(S.team?S.team[p].length:1);x.turn=1-p;S.det={miss:1}}
   }else S.det=null;
   changed();
 }
 function send(a,p){a.r=S.r;a.id=S.id;if(mode==='guest')tx({t:'act',a});else if(mode==='local')act(p==null?0:p,a);else act(me,a,mem)}
 function changed(){
-  if(mode==='local')store.set('local3',S.phase==='end'?null:S);
+  if(mode==='local')store.set('local4',S.phase==='end'?null:S);
   if(mode==='host'){saveHost();sendState()}
   render();
 }
@@ -568,12 +853,14 @@ function stateFor(side){ // odpověď druhé strany se pošle až při vyhodnoce
   if(S.phase!=='both')return S;return Object.assign({},S,{ans:S.ans.map((x,i)=>x!==null&&i!==side?-9:x)});
 }
 function validState(s){
-  const int=(x,a,b)=>Number.isInteger(x)&&x>=a&&x<=b,arr=(x,n,f)=>Array.isArray(x)&&x.length===n&&x.every(f),b01=x=>int(x,0,1);
-  if(!s||s.v!==VER||!int(s.id,0,1e9)||!MODES.hasOwnProperty(s.mode)||!Array.isArray(s.away)||!s.away.every(x=>int(x,0,3))||!(s.team===null||arr(s.team,2,t=>arr(t,2,p=>p&&typeof p.name==='string'&&p.name.length<=20&&b01(p.gen)&&b01(p.tempo))))||!arr(s.names,2,n=>typeof n==='string'&&n.length<=20)||!arr(s.gen,2,b01)||!arr(s.tempo,2,b01)||!b01(s.starter)||!arr(s.score,2,x=>int(x,0,999))||!int(s.dbl,-1,1)||!Array.isArray(s.hist)||!Array.isArray(s.rounds)||!arr(s.ans,2,x=>x===null||int(x,-9,9999999)||arr(x,ITEMS,y=>y===null||int(y,0,6000))))return false;
-  if(s.mode==='pexeso'){const x=s.px,n=PXS.length*2;return(s.phase==='px'||s.phase==='end')&&s.r===0&&!!x&&arr(x.deck,n,c=>int(c,0,PXS.length-1))&&arr(x.own,n,o=>int(o,-1,1))&&Array.isArray(x.open)&&x.open.length<3&&x.open.every(i=>int(i,0,n-1))&&b01(x.turn)&&arr(x.m,2,b01)&&(!s.det||s.det.miss===1||(int(s.det.hit,0,PXS.length-1)&&b01(s.det.p)))}
-  const k=seqOf(s.mode,s.team);
-  return['intro','answer','steal','both','reveal','end'].includes(s.phase)&&int(s.r,0,k.length-1)&&Array.isArray(s.out)&&s.out.every(i=>int(i,1,3))&&s.hist.length<=k.length&&s.hist.length>=s.r+(s.phase==='reveal'||s.phase==='end'?1:0)&&s.hist.every(x=>x&&int(x.w,-1,2)&&arr(x.pts,2,y=>int(y,0,9)))
-    &&arr(s.rounds,k.length,x=>x&&KIND[x.k]&&arr(x.m,2,b01))&&s.rounds.every((x,i)=>x.k===k[i]&&(x.k==='E'?int(x.q,0,EST.length-1):x.k==='T'?int(x.q,0,TF.length-1):x.k==='R'?int(x.q,0,REACT.length-1)&&arr(x.seq,ITEMS,n=>(n>=100?REACT[x.q].n:REACT[x.q].y)[n%100]!==undefined&&int(n,0,199)):int(x.q,0,BANK.length-1)&&b01(x.p)&&arr(x.o,4,o=>int(o,0,3))&&new Set(x.o).size===4))
+  const int=(x,a,b)=>Number.isInteger(x)&&x>=a&&x<=b,all=(x,a,b,f)=>Array.isArray(x)&&x.length>=a&&x.length<=b&&x.every(f),arr=(x,n,f)=>all(x,n,n,f),b01=x=>int(x,0,1),nm=n=>typeof n==='string'&&n.length<=20;
+  if(!s||s.v!==VER||!int(s.id,0,1e9)||!MODES.hasOwnProperty(s.mode)||!okOpt(s.opt)||!all(s.away,0,6,x=>int(x,0,6))||!(s.team===null||arr(s.team,2,t=>all(t,1,MAXTEAM,p=>p&&nm(p.name)&&b01(p.gen)&&b01(p.tempo))))||!arr(s.names,2,nm)||!arr(s.gen,2,b01)||!arr(s.tempo,2,b01)||!b01(s.starter)||!arr(s.score,2,x=>int(x,0,999))||!int(s.dbl,-1,1)||!arr(s.ans,2,x=>x===null||int(x,-9,9999999)||arr(x,ITEMS,y=>y===null||int(y,0,6000))))return false;
+  const mm=m=>Array.isArray(m)&&m.length===2&&m.every((x,p)=>int(x,0,(s.team?s.team[p].length:1)-1));
+  if(s.away.some(x=>!s.team||!s.team[x>>2]||!s.team[x>>2][x&3]))return false;
+  if(s.mode==='pexeso'){const x=s.px,n=x&&Array.isArray(x.deck)?x.deck.length:0;return(s.phase==='px'||s.phase==='end')&&s.r===0&&n>1&&n<=PXS.length*2&&arr(s.rounds,0,x=>x)&&arr(x.deck,n,c=>int(c,0,PXS.length-1))&&arr(x.own,n,o=>int(o,-1,1))&&all(x.open,0,2,i=>int(i,0,n-1))&&b01(x.turn)&&mm(x.m)&&(!s.det||s.det.miss===1||(int(s.det.hit,0,PXS.length-1)&&b01(s.det.p)))}
+  const wr=x=>int(x,1,3);
+  return['intro','answer','steal','both','reveal','end'].includes(s.phase)&&int(s.help,0,2)&&all(s.out,0,3,wr)&&all(s.cut,0,2,wr)&&all(s.rounds,1,40,x=>x&&KIND.hasOwnProperty(x.k)&&mm(x.m)&&(x.k==='E'?int(x.q,0,EST.length-1):x.k==='T'?int(x.q,0,TF.length-1):x.k==='R'?int(x.q,0,REACT.length-1)&&arr(x.seq,ITEMS,n=>int(n,0,199)&&(n>=100?REACT[x.q].n:REACT[x.q].y)[n%100]!==undefined):int(x.q,0,BANK.length-1)&&b01(x.p)&&all(x.o,3,4,o=>int(o,0,3))&&x.o.includes(0)&&new Set(x.o).size===x.o.length))
+    &&int(s.r,0,s.rounds.length-1)&&all(s.hist,s.r+(s.phase==='reveal'||s.phase==='end'?1:0),s.rounds.length,x=>x&&int(x.w,-1,2)&&arr(x.pts,2,y=>int(y,0,9)))
     &&(s.phase!=='reveal'||s.rounds[s.r].k!=='R'||arr(s.det,2,d=>d&&['h','e','ms','f'].every(q=>int(d[q],0,6000))));
 }
 /* ---------- spojení ---------- */
@@ -583,24 +870,28 @@ const rnd=()=>Math.random().toString(36).slice(2)+Date.now().toString(36);
 // první číslice čísla hry říká, jak se hraje: 1-3 jeden na jednoho, 4-6 týmy po jednom telefonu, 7-9 každý svůj telefon
 const fmtOf=c=>+c[0]<=3?1:+c[0]<=6?2:4;
 const newCode=f=>String((f===1?1:f===2?4:7)*1e5+Math.floor(Math.random()*3e5));
-const newSlots=f=>(f===4?[[0,1],[1,0],[1,1]]:[[1,-1]]).map(([side,mm])=>({side,mem:mm,token:null,pl:null,conn:null,seen:0,ok:false}));
+const newSlots=f=>(f===4?[[0,1],[0,2],[1,0],[1,1],[1,2]]:[[1,-1]]).map(([side,mm])=>({side,mem:mm,token:null,pl:null,conn:null,seen:0,ok:false}));
 const four=()=>net.code&&fmtOf(net.code)===4;
 const put=(c,m)=>{if(c&&c.open)try{c.send(m)}catch(e){}};
 function tx(m){if(mode==='host')net.slots.forEach(s=>put(s.conn,m));else put(net.conn,m)}
 function sendState(){net.slots.forEach(s=>{if(s.ok)put(s.conn,{t:'state',s:stateFor(s.side),side:s.side,mem:s.mem})})}
-const seats=()=>{const t=[[my.name,''],['','']];net.slots.forEach(s=>{if(s.ok&&s.pl)t[s.side][s.mem]=s.pl[0].name});return t};
+const seats=()=>{const t=[[my.name,'',''],['','','']];net.slots.forEach(s=>{if(s.ok&&s.pl)t[s.side][s.mem]=s.pl[0].name});return t};
+function moveSeat(side,mm){ // zakladatel přehodí hráče do druhého týmu
+  const a=net.slots.find(s=>s.side===side&&s.mem===mm&&s.ok),b=net.slots.find(s=>s.side!==side&&!s.ok);if(!a||!b||S)return;
+  for(const k of['token','pl','conn','seen','ok']){const x=a[k];a[k]=b[k];b[k]=x}slotsChanged();
+}
 function slotsChanged(){ // hostitel: někdo přišel nebo odešel
-  net.ok=four()?net.slots.some(s=>s.ok):net.slots.every(s=>s.ok);
-  if(S){S.away=four()?net.slots.filter(s=>!s.ok).map(s=>s.side*2+s.mem):[];changed()}
+  net.ok=four()&&(!S||S.team)?net.slots.some(s=>s.ok):net.slots.every(s=>s.ok);
+  if(S){S.away=four()&&S.team?net.slots.filter(s=>!s.ok).map(s=>s.side*4+s.mem):[];changed()}
   else{if(four())tx({t:'lobby',seats:seats()});render()}
 }
 function stopNet(){net.gen++;net.slots.forEach(s=>{s.conn=null;s.ok=false});const p=net.peer;net.peer=net.conn=null;net.ok=net.ready=false;net.msg='';net.fails=0;net.dead=false;if(p)try{p.destroy()}catch(e){}}
 const later=(ms,f)=>{const g=net.gen;setTimeout(()=>{if(g===net.gen)f()},ms)};
 const setMsg=m=>{if(net.msg!==m){net.msg=m;render()}};
-function saveHost(){store.set('host3',{code:net.code,my,cfg,S,slots:net.slots.map(s=>({side:s.side,mem:s.mem,token:s.token,pl:s.pl})),at:Date.now()})}
+function saveHost(){store.set('host4',{code:net.code,my,cfg,S,slots:net.slots.map(s=>({side:s.side,mem:s.mem,token:s.token,pl:s.pl})),at:Date.now()})}
 
 function hostStart(code,resumed){
-  const f=cfg.team?(cfg.phones===4?4:2):1;stopNet();mode='host';me=0;mem=f===4?0:-1;net.code=code||newCode(f);if(net.slots.length!==newSlots(f).length||!resumed)net.slots=newSlots(f);
+  const f=cfg.team?(cfg.phones===4?4:2):1;stopNet();mode='host';me=0;mem=f===4?0:-1;net.code=code||newCode(f);if(!resumed||!net.slots.length)net.slots=newSlots(f);
   const g=net.gen,p=net.peer=new peerjs.Peer(PRE+net.code,opts()),mine=()=>g===net.gen;
   p.on('open',()=>{if(!mine())return;net.ready=true;net.msg='';saveHost();render()});
   p.on('connection',c=>{
@@ -613,11 +904,11 @@ function hostStart(code,resumed){
         const t=net.slots.find(s=>s.token===token)||free.find(s=>!s.token&&s.side===m.side)||free.find(s=>!s.token)||free[0];
         if(!t){c.send({t:'full'});setTimeout(()=>c.close(),500);return}
         const o=t.conn;t.conn=c;if(o&&o!==c)o.close();
-        const n=fmtOf(net.code)===2?2:1,src=Array.isArray(m.pl)?m.pl:[];
-        t.pl=Array.from({length:n},(_,i)=>{const p=src[i]||{};return{name:cleanName(p.name,'Hráč'),gen:bit(p.gen),tempo:bit(p.tempo)}});
+        const src=Array.isArray(m.pl)?m.pl:[],n=fmtOf(net.code)===2?Math.min(MAXTEAM,Math.max(1,src.length)):1;
+        t.pl=Array.from({length:n},(_,i)=>{const p=src[i]||{};return{name:cleanName(p.name,'Hráč'),gen:bit(p.gen)}});
         t.token=token;t.seen=Date.now();t.ok=true;net.ok=true;
         if(!S&&!four()){startOnline();return}
-        if(S&&!S.team){const n=t.pl[0].name;S.names[1]=n===S.names[0]?n.slice(0,12)+' 2':n}
+        if(S&&!S.team&&!four()){const n=t.pl[0].name;S.names[1]=n===S.names[0]?n.slice(0,12)+' 2':n}
         if(S&&!['modes','setup'].includes(screen))screen='game';
         slotsChanged();return;
       }
@@ -638,12 +929,12 @@ function hostStart(code,resumed){
 function startOnline(){
   const f=fmtOf(net.code),b=net.slots[0].pl,uniq=l=>{const u=new Set();l.forEach(p=>{if(u.has(p.name))p.name=p.name.slice(0,12)+' '+(u.size+1);u.add(p.name)})};let sd;
   const me0=Array.isArray(my)?my:[my];
-  if(f===1)sd=[me0[0],b[0]];else if(f===2)sd=[me0,b];else{sd=[[me0[0],null],[null,null]];net.slots.forEach(s=>sd[s.side][s.mem]=s.pl[0])}
+  if(f===1)sd=[me0[0],b[0]];else if(f===2)sd=[me0,b];else{sd=[[me0[0]],[]];net.slots=net.slots.filter(s=>s.ok).sort((a,b)=>a.side-b.side||a.mem-b.mem);if(!net.slots.some(s=>s.side===1))return;net.slots.forEach(s=>{s.mem=sd[s.side].length;sd[s.side].push(s.pl[0])})}
   sd=JSON.parse(JSON.stringify(sd));uniq(sd.flat());S=newGame(cfg,sd,Math.random()<.5?0:1);screen='game';slotsChanged();
 }
 function guestStart(code){
   const fails=net.fails;stopNet();net.fails=fails;mode='guest';net.code=code;if(me==null){me=1;mem=-1}
-  net.token=net.token||rnd();store.set('guest3',{code,my,token:net.token,at:Date.now()});
+  net.token=net.token||rnd();store.set('guest4',{code,my,token:net.token,at:Date.now()});
   const g=net.gen,p=net.peer=new peerjs.Peer(opts()),mine=()=>g===net.gen;
   const retry=(msg,ms=3000)=>{if(!mine())return;net.ok=false;net.fails++;net.gen++;const g2=net.gen;try{p.destroy()}catch(e){}net.msg=msg;render();setTimeout(()=>{if(g2===net.gen)guestStart(code)},ms)};
   const timer=setTimeout(()=>retry(net.fails>=2?'Zařízení se nedaří spojit. Zkuste vypnout nebo zapnout Wi-Fi.':'Spojuji se, chvilku strpení…',500),13000);
@@ -652,10 +943,10 @@ function guestStart(code){
     c.on('open',()=>{if(mine())c.send({t:'hello',v:VER,pl:Array.isArray(my)?my:[my],side:net.side,token:net.token})});
     c.on('data',m=>{
       if(!mine()||!m||typeof m!=='object')return;net.seen=Date.now();
-      if(m.t==='lobby'&&Array.isArray(m.seats)){clearTimeout(timer);net.ok=true;net.fails=0;net.msg='';net.lobby=[0,1].map(i=>[0,1].map(j=>{const x=(m.seats[i]||[])[j];return typeof x==='string'?x.slice(0,20):''}));render()}
-      if(m.t==='state'&&validState(m.s)&&(m.side===0||m.side===1)&&[-1,0,1].includes(m.mem)){clearTimeout(timer);me=m.side;mem=m.mem;const was=net.ok;net.ok=true;net.fails=0;net.msg='';S=m.s;screen='game';render(!was)}
+      if(m.t==='lobby'&&Array.isArray(m.seats)){clearTimeout(timer);net.ok=true;net.fails=0;net.msg='';net.lobby=[0,1].map(i=>[0,1,2].map(j=>{const x=(m.seats[i]||[])[j];return typeof x==='string'?x.slice(0,20):''}));render()}
+      if(m.t==='state'&&validState(m.s)&&(m.side===0||m.side===1)&&[-1,0,1,2].includes(m.mem)){clearTimeout(timer);me=m.side;mem=m.mem;const was=net.ok;net.ok=true;net.fails=0;net.msg='';S=m.s;screen='game';render(!was)}
       if(m.t==='full'||m.t==='old'){clearTimeout(timer);net.gen++;p.destroy();net.ok=false;net.dead=true;setMsg(m.t==='full'?'Tahle hra už je plná.':'Hra má novější verzi. Obnovte prosím stránku.');}
-      if(m.t==='bye'){clearTimeout(timer);store.set('guest3',null);net.gen++;p.destroy();net.ok=false;net.dead=true;setMsg(four()?'Zakladatel hru ukončil.':'Soupeř hru ukončil.')}
+      if(m.t==='bye'){clearTimeout(timer);store.set('guest4',null);net.gen++;p.destroy();net.ok=false;net.dead=true;setMsg(four()?'Zakladatel hru ukončil.':'Soupeř hru ukončil.')}
     });
     c.on('close',()=>{clearTimeout(timer);retry('Spojení vypadlo. Připojuji se znovu…',1500)});
   });
@@ -691,12 +982,14 @@ const num=n=>n.toLocaleString('cs-CZ');
 const val=id=>document.getElementById(id).value;
 const other=()=>S.names[1-me];
 /* popisky: v týmech množné číslo a jméno hráče, který je zrovna na řadě */
-const lbl=p=>S.team?actor(p).name+' ('+S.names[p]+')':S.names[p];
-const gets=p=>S.names[p]+(S.team?' získávají ':' získává ');
+const plur=p=>!!S.team&&S.team[p].length>1; // strana je tým, ne jednotlivec
+const lbl=p=>plur(p)?actor(p).name+' ('+S.names[p]+')':S.names[p];
+const gets=p=>S.names[p]+(plur(p)?' získávají ':' získává ');
+const pl3=(n,w)=>n+' '+(n===1?w[0]:n>=2&&n<=4?w[1]:w[2]);
 const list2=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' a '+a[a.length-1];
 function leave(){
   if(S&&S.phase!=='end'&&!confirm('Opravdu chcete hru ukončit?'))return;
-  tx({t:'bye'});if(mode==='host')store.set('host3',null);if(mode==='guest')store.set('guest3',null);if(mode==='local')store.set('local3',null);
+  tx({t:'bye'});if(mode==='host')store.set('host4',null);if(mode==='guest')store.set('guest4',null);if(mode==='local')store.set('local4',null);
   const n=net.gen;setTimeout(()=>{if(n===net.gen)stopNet()},150);mode=null;me=null;mem=-1;S=null;net.token=null;net.lobby=null;net.ok=false;clearHash();stopSpeech();go('home');
 }
 function field(id,label,v,x){return h('div',{},h('label',{for:id},label),h('input',Object.assign({id,value:v||'',maxlength:14,autocomplete:'off',autocapitalize:'words',enterkeyhint:'done'},x||{})))}
@@ -714,29 +1007,55 @@ const setLive=(key,stop)=>{live={key,stop}};
 const stateKey=()=>screen+(S?[S.id,S.r,S.phase,S.help].join():'');
 
 /* ---------- příprava hry ---------- */
-const ALL=()=>CATS.map((_,i)=>i);
-function person(id,title,p,c,timed,sub){
-  let touched=p.tempo!==p.gen;
-  const tempo=timed&&seg('Tempo ve hrách na čas',[['Klidné',0],['Rychlé',1]],p.tempo,x=>{p.tempo=x;touched=true});
-  return h(sub?'div':'fieldset',{class:sub?'member':'person '+c},title&&!sub&&h('legend',{},title),field(id,sub||'Jméno',p.name,{placeholder:'Jméno'}),
-    seg('Generace',[['Starší',0],['Mladší',1]],p.gen,x=>{p.gen=x;if(!touched){p.tempo=x;if(tempo)tempo.set(x)}}),tempo);
+const ALL=()=>CATS.map((_,i)=>i),M=()=>MODES[cfg.mode];
+const FREE=[[0,0],[1,1]].map(t=>t.map(gen=>({name:'',gen})));
+const clean=(a,def)=>{a=Array.isArray(a)&&a.length?a:def;return a.slice(0,MAXTEAM).map(p=>({name:cleanName(p&&p.name,''),gen:bit(p&&p.gen)}))};
+const getTeams=()=>{const t=store.get('tms')||[];return FREE.map((d,i)=>clean(t[i],d))};
+const sizesNow=()=>S?(S.team?S.team.map(t=>t.length):[1,1]):cfg.team?(mode==='local'?getTeams().map(t=>t.length):[2,2]):[1,1];
+const countOf=k=>MODES[k].k||k==='mix'?buildSeq(k,cfg.opt,sizesNow()).length:MODES[k].t[cfg.opt.len];
+const infoOf=k=>pl3(countOf(k),MODES[k].w)+(MODES[k].time?', na čas':', bez času');
+const descOf=(k,team)=>team&&k==='generace'?'Každý dostává otázky z cizí doby. Poradit může parťák, ukrást soupeři.':MODES[k].d;
+let groups=[],jcode='',tuneOpen=false;
+/* jeden hráč = jméno a generace na jednom řádku */
+function row(id,p,ph){
+  const bs=['Starší','Mladší'].map((t,g)=>h('button',{type:'button','aria-pressed':String(p.gen===g),onclick(){p.gen=g;bs.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===g)))}},t));
+  return h('div',{class:'row'},h('input',{id,value:p.name,placeholder:ph,'aria-label':'Jméno hráče',maxlength:14,autocomplete:'off',autocapitalize:'words',enterkeyhint:'done'}),h('div',{class:'seg',role:'group','aria-label':'Generace'},bs));
 }
-function catPicker(){
-  const sel=new Set(cfg.cats||ALL()),info=h('p',{class:'note',role:'status'}),chips=CATS.map((c,i)=>h('button',{type:'button',class:'chip',onclick(){if(sel.has(i)){if(sel.size===2){info.textContent='Nechte aspoň dvě kategorie.';return}sel.delete(i)}else sel.add(i);upd()}},c));
-  const upd=()=>{info.textContent='';chips.forEach((b,i)=>b.setAttribute('aria-pressed',String(sel.has(i))));cfg.cats=sel.size===CATS.length?null:[...sel];store.set('cats',cfg.cats)};upd();
-  return h('div',{},h('div',{class:'lab'},'Kategorie kvízu'),h('p',{class:'note'},'Klepnutím kategorii vypnete nebo zapnete.'),h('div',{class:'chips'},chips),info);
+function box(g,title,c,edit,again){
+  const t=groups[g];
+  return h('fieldset',{class:'person '+c},title&&h('legend',{},title),t.map((p,i)=>row('n'+g+i,p,'Jméno')),
+    edit&&h('div',{class:'edit'},t.length<MAXTEAM?link('Přidat hráče',()=>{t.push({name:'',gen:t[t.length-1].gen});again()}):h('span'),t.length>1&&link('Odebrat hráče',()=>{readNames();t.pop();again(true)})));
 }
-const teamBox=(t,ps,at)=>h('fieldset',{class:'person c'+t},h('legend',{},TEAMS[t]),ps.map((p,i)=>person('n'+(at+i),'',p,'',false,(i?'Druhý':'První')+' člen týmu')));
-const M=()=>MODES[cfg.mode];
-const descOf=(k,team)=>team&&k==='generace'?'Každý dostává otázky z cizí doby. Poradit může parťák, ukrást soupeři.':team&&k==='pexeso'?'Týmy hledají dvojice starých věcí. Radit se smí.':MODES[k].d;
-const infoOf=(k,team)=>team&&k==='klasika'||team&&k==='generace'?'12 otázek, bez času':team&&k==='postreh'?'6 kol, na čas':MODES[k].i;
-let pl=null,jcode='';
-/* načte jména z formuláře; tempo v týmech jde podle generace */
-function readNames(n,team){for(let i=0;i<n;i++){const e=document.getElementById('n'+i);if(e)pl[i].name=cleanName(e.value,'');if(team)pl[i].tempo=pl[i].gen}}
-function nameAll(def){const u=new Set();pl.forEach((p,i)=>{p.name=p.name||def(i);if(u.has(p.name))p.name=p.name.slice(0,12)+' '+(i+1);u.add(p.name)})}
+function readNames(){groups.forEach((t,g)=>t.forEach((p,i)=>{const e=document.getElementById('n'+g+i);if(e)p.name=cleanName(e.value,'')}))}
+function nameAll(from=0){const u=new Set();groups.flat().forEach((p,i)=>{p.name=p.name||'Hráč '+(i+1+from);if(u.has(p.name))p.name=p.name.slice(0,12)+' '+(i+1);u.add(p.name)})}
+function chips(label,note,items,on,flip){
+  const info=h('p',{class:'note',role:'status'},note||''),bs=items.map(([t,k])=>h('button',{type:'button',class:'chip',onclick(){const e=flip(k);info.textContent=e||note||'';upd()}},t));
+  const upd=()=>bs.forEach((b,i)=>b.setAttribute('aria-pressed',String(on(items[i][1]))));upd();
+  return h('div',{},h('div',{class:'lab'},label),h('div',{class:'chips'},bs),info);
+}
+/* podrobné nastavení: zavřené, dokud ho někdo nechce */
+function tune(again){
+  const o=cfg.opt,k=cfg.mode,m=M(),mixq=k==='mix'||k==='klasika',st=h('small'),cnt=h('p',{class:'note'}),loc=mode==='local';
+  const sum=()=>{st.textContent=Object.keys(OPT0).some(x=>o[x]!==OPT0[x])||cfg.cats?'upravené':'běžné';cnt.textContent=NB(infoOf(k))};
+  const set=(x,v)=>{o[x]=v;store.set('opt',o);sum()},sg=(t,x,opts)=>seg(t,opts,o[x],v=>set(x,v));
+  const cats=()=>new Set(cfg.cats||ALL()),rules=[m.q&&['Krádež otázek','steal'],m.q&&['Nápověda','hint'],k!=='pexeso'&&['Dvojité finále','dbl'],m.time&&['Klidnější tempo pro starší','calm']].filter(Boolean);
+  const sides=cfg.team?TEAMS:loc?['První hráč','Druhý hráč']:['Já','Soupeř'];
+  const e=h('details',{class:'tune',open:tuneOpen,ontoggle(){tuneOpen=e.open}},h('summary',{},h('span',{},'Upravit hru'),st),h('div',{class:'stack'},
+    h('div',{},sg('Délka hry','len',[['Krátká',0],['Běžná',1],['Dlouhá',2]]),cnt),
+    k==='mix'&&chips('Co se v mixu hraje','',[['Kvíz','Q'],['Tipni si','E'],['Pravda, nebo lež','T'],['Postřeh','R']],x=>o.mix.includes(x),x=>{const s=o.mix.includes(x)?o.mix.replace(x,''):[...'QTER'].filter(y=>y===x||o.mix.includes(y)).join('');if(s.length<2)return'Nechte aspoň dvě hry.';set('mix',s)}),
+    mixq&&chips('Kategorie kvízu','',CATS.map((c,i)=>[c,i]),i=>cats().has(i),i=>{const c=cats();if(c.has(i)){if(c.size===2)return'Nechte aspoň dvě kategorie.';c.delete(i)}else c.add(i);cfg.cats=c.size===CATS.length?null:[...c];store.set('cats',cfg.cats);sum()}),
+    mixq&&sg('Z jaké doby jsou otázky','era',[['Z vlastní',0],['Ze všech',1],['Z cizí',2]]),
+    m.q&&sg('Kolik odpovědí na výběr','ans',[['Tři',3],['Čtyři',4]]),
+    m.time&&sg('Rychlost her na čas','speed',[['Pohodová',0],['Běžná',1],['Svižná',2]]),
+    rules.length>0&&chips('Pravidla','Klepnutím zapnete nebo vypnete.',rules,x=>!!o[x],x=>{set(x,o[x]?0:1)}),
+    sg('Náskok 3 body na začátek','lead',[[sides[0],1],['Nikdo',0],[sides[1],2]]),
+    link('Vrátit běžné nastavení',()=>{cfg.opt=Object.assign({},OPT0);cfg.cats=null;store.set('opt',null);store.set('cats',null);again()})));
+  sum();return e;
+}
+const PRESETS=[['2 starší × 2 mladší',[[0,0],[1,1]]],['1 starší × 3 mladší',[[0],[1,1,1]]],['Starší s mladším × 2 mladší',[[0,1],[1,1]]],['Smíšené × smíšené',[[0,1],[0,1]]]];
 const V={
 home(){
-  const hs=store.get('host3'),lg=store.get('local3'),fresh=hs&&hs.S&&validState(hs.S)&&hs.S.phase!=='end'&&Date.now()-hs.at<6*36e5;
+  const hs=store.get('host4'),lg=store.get('local4'),fresh=hs&&hs.S&&validState(hs.S)&&hs.S.phase!=='end'&&Date.now()-hs.at<6*36e5;
   return[tools(),
   h('div',{class:'tv'},h('div',{svg:'<svg class="ant" viewBox="0 0 180 66" fill="none" stroke="#12302F" stroke-width="4" stroke-linecap="round"><path d="M88 64 34 10M92 64l54-54"/><circle cx="32" cy="8" r="6" fill="#F5B82E"/><circle cx="148" cy="8" r="6" fill="#F5B82E"/></svg>'}),
     h('div',{class:'screen'},h('h1',{tabindex:-1},'Pamětníci'),h('p',{},'Hra pro dvě generace')),h('div',{class:'knobs','aria-hidden':'true'},h('i'),h('i'),h('b'))),
@@ -747,59 +1066,55 @@ home(){
     btn('Hrát přes internet',()=>{mode=null;go('online')}),
     btn('Jak se hraje',()=>go('rules')))]},
 rules(){return[tools(back()),h('div',{class:'stack'},head('Jak se hraje'),
-  h('p',{},'Hrají dva proti sobě, nebo dva týmy po dvou. Vyberete si program jako na televizi a každý hráč zvolí svou generaci. Podle ní dostává otázky.'),
+  h('p',{},'Hrají dva proti sobě, nebo dva týmy o jednom až třech hráčích. Týmy nemusí být stejně velké. Vyberete si program jako na televizi a každý zvolí svou generaci. Podle ní dostává otázky.'),
   h('dl',{},Object.values(MODES).map(m=>[h('dt',{},m.n),h('dd',{},m.d)])),
-  h('p',{},'V týmech se členové střídají. Kdo si v kvízu neví rady, přizve parťáka. Společná odpověď je pak za 1 bod místo dvou.'),
-  h('p',{},'Kdo zvolí klidné tempo, má ve hrách na čas víc času a v Postřehu malý náskok. Kdo před posledním kolem prohrává o 3 body a víc, hraje v něm o dvojnásobek.'),
+  h('p',{},'V týmech se členové střídají. Kdo si v kvízu neví rady, přizve parťáka. Kdo nemá koho přizvat, nechá si škrtnout špatné odpovědi. S pomocí je otázka za 1 bod místo dvou.'),
+  h('p',{},'Starší mají ve hrách na čas víc času a v Postřehu malý náskok. Kdo před posledním kolem prohrává o 3 body a víc, hraje v něm o dvojnásobek. Délku, kategorie i pravidla změníte před hrou pod tlačítkem Upravit hru.'),
   btn('Rozumím',()=>go('home'),'main'))]},
 online(){return[tools(back()),h('div',{class:'stack'},head('Hra přes internet'),
   btn('Založit hru a pozvat soupeře',()=>{mode='host';S=null;go('modes')},'main'),btn('Mám číslo hry od soupeře',()=>go('join')))]},
 modes(){
   const change=!!S,team=change?!!S.team:!!cfg.team,keys=Object.keys(MODES);if(team)keys.sort((a,b)=>(b==='generace')-(a==='generace'));
   return[tools(change?link('Zpět',()=>go('game')):link('Zpět',()=>{const t=mode==='host'?'online':'home';mode=null;go(t)})),change&&netBanner(),h('div',{class:'stack'},head('Vyberte program'),
-  !change&&seg('Kolik vás hraje?',[['1 na 1',0],['Týmy 2 na 2',1]],cfg.team,x=>{cfg.team=x;store.set('team',x);const y=scrollY;render(true);scrollTo(0,y)}),
+  !change&&seg('Kolik vás hraje?',[['1 na 1',0],['Týmy, 3 až 6 hráčů',1]],cfg.team,x=>{cfg.team=x;store.set('team',x);const y=scrollY;render(true);scrollTo(0,y)}),
   keys.map((k,i)=>h('button',{class:'prog',type:'button',onclick(){cfg.mode=k;
       if(change){if(!can())return;S=newGame(cfg,players(),1-S.starter);screen='game';slotsOrLocal()}else go('setup')}},
-    h('i',{'aria-hidden':'true'},String(i+1)),h('span',{},h('b',{},MODES[k].n),h('span',{},descOf(k,team)),h('small',{},infoOf(k,team))))))]},
+    h('i',{'aria-hidden':'true'},String(i+1)),h('span',{},h('b',{},MODES[k].n),h('span',{},descOf(k,team)),h('small',{},infoOf(k))))))]},
 setup(){
-  const loc=mode==='local',team=!!cfg.team,f=team&&!loc?cfg.phones:0,n=team?(loc?4:f===4?1:2):loc?2:1,key=team&&n>1?'tm':'pl';
-  const sv=n===1?[store.get('my')]:store.get(key)||[],mk=(p,g)=>({name:cleanName(p&&p.name,''),gen:p?bit(p.gen):g,tempo:p?bit(p.tempo):g});
-  pl=Array.from({length:n},(_,i)=>mk(sv[i],n===4?i>>1:n===2&&!team?i:0));
-  const keepPl=()=>{if(n===1){my=pl[0];store.set('my',my)}else{const o=store.get(key)||[];store.set(key,pl.concat(o.slice(n)))}};
-  const forms=!team?(loc?[person('n0','První hráč',pl[0],'c0',M().time),person('n1','Druhý hráč',pl[1],'c1',M().time)]:person('n0','',pl[0],'c0',M().time))
-    :n===4?[teamBox(0,pl.slice(0,2),0),teamBox(1,pl.slice(2),2)]:n===2?teamBox(0,pl,0):person('n0','Vy ('+TEAMS[0]+')',pl[0],'c0',false);
-  return[tools(back('modes')),h('form',{class:'stack',onsubmit(e){e.preventDefault();readNames(n,team);
-    nameAll(i=>n===4?'Hráč '+(i+1):loc?(i?'Druhý hráč':'První hráč'):'Hráč '+(i+1));keepPl();
-    if(loc){S=newGame(cfg,team?[pl.slice(0,2),pl.slice(2)]:pl,Math.random()<.5?0:1);screen='game';changed()}
-    else{my=n===1?pl[0]:pl;S=null;screen='lobby';hostStart();render(true)}}},
+  const loc=mode==='local',team=!!cfg.team,f=team&&!loc?cfg.phones:0,solo=!loc&&f!==2,edit=team&&!solo;
+  groups=!team&&loc?clean(store.get('duo'),[{gen:0},{gen:1}]).slice(0,2).map(p=>[p]):solo?[clean([store.get('my')],[{}])]:loc?getTeams():[getTeams()[0]];
+  const save=()=>{if(solo)store.set('my',groups[0][0]);else if(!team)store.set('duo',groups.flat());else{const t=getTeams();store.set('tms',loc?groups:[groups[0],t[1]])}};
+  const again=(read)=>{if(!read)readNames();save();const y=scrollY;go('setup');scrollTo(0,y)};
+  const titles=team?(f===4?['Vy ('+TEAMS[0]+')']:TEAMS):loc?['První hráč','Druhý hráč']:[''];
+  return[tools(back('modes')),h('form',{class:'stack',onsubmit(e){e.preventDefault();readNames();save();nameAll();
+    if(loc){S=newGame(cfg,team?groups:groups.flat(),Math.random()<.5?0:1);screen='game';changed()}
+    else{my=solo?groups[0][0]:groups[0];S=null;screen='lobby';hostStart();render(true)}}},
    head(M().n),h('p',{},descOf(cfg.mode,team)),
-   f>0&&seg('Kolik máte telefonů?',[['Jeden na tým',2],['Každý svůj',4]],cfg.phones,x=>{readNames(n,team);keepPl();if(x===4)store.set('my',pl[0]);else store.set('tm',[pl[0],...(store.get('tm')||[]).slice(1)]);cfg.phones=x;go('setup')}),
-   forms,team&&n===4&&h('p',{class:'note'},cfg.mode==='generace'?'Zkuste i smíšené týmy, třeba babičku s vnukem proti dědovi s vnučkou. Parťák z druhé generace umí poradit.':'Každý dostává otázky podle své generace.'),
-   team&&M().time&&h('p',{class:'note'},'Ve hrách na čas má starší generace klidnější tempo.'),
-   loc&&M().time&&seg('Jak sedíte při hrách na čas?',[['Naproti sobě',1],['Vedle sebe',0]],store.get('face')===0?0:1,x=>store.set('face',x)),
-   M().cats&&catPicker(),h('button',{class:'btn main'},loc?'Začít hrát':'Založit hru'))]},
+   f>0&&seg('Kolik máte telefonů?',[['Jeden na tým',2],['Každý svůj',4]],cfg.phones,x=>{readNames();save();const p=groups[0][0];if(x===4)store.set('my',p);else{const t=getTeams();t[0][0]=p;store.set('tms',t)}cfg.phones=x;go('setup')}),
+   team&&loc&&h('div',{},h('div',{class:'lab'},'Rychlá sestava'),h('div',{class:'chips'},PRESETS.map(([t,g])=>h('button',{type:'button',class:'chip pre','aria-pressed':String(JSON.stringify(groups.map(a=>a.map(p=>p.gen)))===JSON.stringify(g)),onclick(){readNames();const n=groups.flat().map(p=>p.name);groups=g.map(a=>a.map(gen=>({name:n.shift()||'',gen})));again(true)}},t)))),
+   groups.map((_,g)=>box(g,titles[g],'c'+g,edit,again)),
+   tune(()=>again()),h('button',{class:'btn main'},loc?'Začít hrát':'Založit hru'))]},
 join(){
   const c=hashCode()||jcode;
   if(!c)return[tools(back()),h('form',{class:'stack',onsubmit(e){e.preventDefault();const x=val('code').replace(/\D/g,'');if(!/^[1-9]\d{5}$/.test(x)){document.getElementById('e').textContent='Číslo hry má šest číslic.';return}jcode=x;go('join')}},
     head('Připojit se ke hře'),field('code','Číslo hry','',{inputmode:'numeric',maxlength:7,placeholder:'6 číslic'}),h('p',{class:'err',id:'e',role:'alert'}),h('button',{class:'btn main'},'Pokračovat'))];
-  const f=fmtOf(c),n=f===2?2:1,sv=n===2?store.get('tm')||[]:[store.get('my')];let side=1;
-  pl=Array.from({length:n},(_,i)=>{const p=sv[i]||{};return{name:cleanName(p.name,''),gen:bit(p.gen),tempo:bit(p.tempo)}});
-  return[tools(link('Zpět',()=>{jcode='';clearHash();go('home')})),h('form',{class:'stack',onsubmit(e){e.preventDefault();readNames(n,f>1);nameAll(i=>'Hráč '+(f===1?2:f===2?i+3:Math.floor(Math.random()*90)+10));
-    if(n===1)store.set('my',pl[0]);else store.set('tm',pl.concat((store.get('tm')||[]).slice(2)));
-    my=n===1?pl[0]:pl;const g=store.get('guest3');net.token=g&&g.code===c?g.token:null;net.side=side;me=null;S=null;net.lobby=null;net.fails=0;screen='wait';guestStart(c);render(true)}},
-  head(f===1?'Soupeř vás zve ke hře':'Pozvánka do hry 2 na 2'),f===2&&h('p',{},'Na tomhle telefonu hraje celý váš tým.'),
+  const f=fmtOf(c);let side=1;groups=[f===2?getTeams()[1]:clean([store.get('my')],[{}])];
+  const save=()=>{if(f===2)store.set('tms',[getTeams()[0],groups[0]]);else store.set('my',groups[0][0])},again=read=>{if(!read)readNames();save();go('join')};
+  return[tools(link('Zpět',()=>{jcode='';clearHash();go('home')})),h('form',{class:'stack',onsubmit(e){e.preventDefault();readNames();save();nameAll(f===1?1:f===2?3:Math.floor(Math.random()*90)+9);
+    my=f===2?groups[0]:groups[0][0];const g=store.get('guest4');net.token=g&&g.code===c?g.token:null;net.side=side;me=null;S=null;net.lobby=null;net.fails=0;screen='wait';guestStart(c);render(true)}},
+  head(f===1?'Soupeř vás zve ke hře':'Pozvánka do týmové hry'),f===2&&h('p',{},'Na tomhle telefonu hraje celý váš tým.'),
   f===4&&seg('Ke komu se přidáte?',[[TEAMS[0]+' (zakladatel)',0],[TEAMS[1],1]],side,x=>side=x),
-  f===2?teamBox(1,pl,0):person('n0','',pl[0],f===4?'cx':'c1',f===1),h('button',{class:'btn main'},'Připojit se'))]},
+  box(0,f===2?TEAMS[1]:'',f===4?'cx':'c1',f===2,again),h('button',{class:'btn main'},'Připojit se'))]},
 wait(){return[tools(link('Zrušit',leave)),h('div',{class:'stack',role:'status'},head(net.dead?'Nejde to':net.ok&&net.lobby?'Jste ve hře':'Připojuji se…'),net.ok&&net.lobby?[teamsList(net.lobby),h('p',{class:'note'},'Hru spustí zakladatel, až budou všichni.')]:h('p',{},net.msg||'Hned to bude.'))]},
 lobby(){
   const web=/^https?:$/.test(location.protocol),url=location.href.split('#')[0]+'#hra='+net.code,txt='Zahrajeme si Pamětníky? Klepněte na odkaz:';
-  const f=net.code?fmtOf(net.code):1,full=net.slots.every(s=>s.ok);
-  return[tools(link('Zrušit',leave)),h('div',{class:'stack'},head(!net.ready?'Zakládám hru…':f===4?'Pozvěte další tři':f===2?'Pozvěte druhý tým':'Pozvěte soupeře'),
+  const f=net.code?fmtOf(net.code):1,full=net.slots.some(s=>s.side===1&&s.ok);
+  return[tools(link('Zrušit',leave)),h('div',{class:'stack'},head(!net.ready?'Zakládám hru…':f===4?'Pozvěte ostatní':f===2?'Pozvěte druhý tým':'Pozvěte soupeře'),
   net.msg&&h('p',{class:'err',role:'alert'},net.msg),
   net.ready?[web&&navigator.share&&btn('Poslat odkaz',()=>navigator.share({title:'Pamětníci',text:txt,url}).catch(()=>{}),'main'),
     web&&btn('Zkopírovat odkaz',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(url);b.textContent='Odkaz zkopírován'}catch(x){prompt('Zkopírujte odkaz:',url)}},navigator.share?'':'main'),
     h('p',{},web?(f===4?'Nebo ostatním nadiktujte číslo hry:':'Nebo soupeři nadiktujte číslo hry:'):'Soupeř si otevře stejnou hru a zadá toto číslo:'),h('div',{class:'code'},net.code.slice(0,3)+' '+net.code.slice(3)),
-    f===4&&teamsList(seats()),f===4&&btn(full?'Začít hru':'Čekáme na všechny hráče',startOnline,'main',{disabled:!full}),
+    f===4&&teamsList(seats(),moveSeat),f===4&&net.slots.some(s=>s.ok)&&h('p',{class:'note'},'Klepnutím na jméno hráče přesunete do druhého týmu.'),f===4&&btn(full?'Začít hru':'Čekáme na soupeře',startOnline,'main',{disabled:!full}),
     h('p',{class:'note',role:'status'},f===4?'Po odeslání odkazu se vraťte sem a stránku nezavírejte.':'Čekáme na soupeře. Po odeslání se vraťte sem a stránku nezavírejte. Hra začne sama.')]:null)]},
 
 /* ---------- hra ---------- */
@@ -815,7 +1130,7 @@ game(){
 },
 px(){
   const x=S.px,mine=canAct(x.turn),d=S.det,on=mode!=='local',nm=lbl(x.turn),our=on&&me===x.turn;
-  const turn=on?(mine?(S.team&&mem<0?'Na tahu: '+nm:'Jste na tahu'):'Hraje '+nm+(our?'. Můžete napovídat.':'')):'Na tahu: '+nm;
+  const turn=on?(mine?(plur(x.turn)&&mem<0?'Na tahu: '+nm:'Jste na tahu'):'Hraje '+nm+(our?'. Můžete napovídat.':'')):'Na tahu: '+nm;
   const say=d&&d.miss?'Tohle nebyla dvojice.':d?PXS[d.hit][1]+'. '+PXS[d.hit][2]:'Otočte dvě kartičky.';
   return[tools(link('Ukončit',leave)),netBanner(),score(x.turn),h('p',{class:'turn c'+x.turn,role:'status',style:'margin-top:.6rem'},turn),
   h('div',{class:'px'},x.deck.map((c,i)=>{const own=x.own[i],up=own>=0||x.open.includes(i);
@@ -832,19 +1147,19 @@ end(){
 };
 function netBanner(){
   if(mode==='local')return null;
-  if(net.ok&&S.away.length){const n=list2(S.away.map(x=>S.team[x>>1][x&1].name));return h('div',{class:'banner',role:'alert'},'Spojení ztrácí '+n+'. Zatím může hrát spoluhráč.')}
+  if(net.ok&&S.away.length){const n=list2(S.away.map(x=>S.team[x>>2][x&3].name)),mate=S.away.every(x=>S.team[x>>2].some((_,i)=>!S.away.includes((x>>2)*4+i)));return h('div',{class:'banner',role:'alert'},'Spojení ztrácí '+n+'. '+(mate?'Zatím může hrát spoluhráč.':'Čekáme na návrat…'))}
   if(net.ok)return null;
   return h('div',{class:'banner',role:'alert'},net.msg||(mode==='host'?(S.team?'Spojení vypadlo. Čekáme, až se vrátí ostatní…':'Spojení vypadlo. Čekáme, až se vrátí '+S.names[1]+'…'):'Připojuji se znovu…'));
 }
 const slotsOrLocal=()=>mode==='host'?slotsChanged():changed();
-const teamsList=t=>h('div',{class:'two'},[0,1].map(i=>h('div',{class:'c'+i},h('b',{},TEAMS[i]),t[i].map(n=>h('span',{class:n?'':'empty'},n||'volné místo')))));
-const score=on=>h('div',{class:'score'},[0,1].map(p=>h('div',{class:`pl c${p} ${on===p||on===2?'on':''}`},h('span',{},S.names[p],S.team&&h('small',{},S.team[p].map(x=>x.name).join(', '))),h('b',{'aria-label':pts(S.score[p])},String(S.score[p])))));
+const teamsList=(t,move)=>h('div',{class:'two'},[0,1].map(i=>{const free=t[i].some(n=>!n);return h('div',{class:'c'+i},h('b',{},TEAMS[i]),t[i].map((n,j)=>!n?null:move&&(i||j)?h('button',{type:'button',class:'seat',onclick:()=>move(i,j)},n):h('span',{},n)),free&&h('span',{class:'empty'},'volné místo'))}));
+const score=on=>h('div',{class:'score'},[0,1].map(p=>h('div',{class:`pl c${p} ${on===p||on===2?'on':''}`},h('span',{},S.names[p],plur(p)&&h('small',{},S.team[p].map(x=>x.name).join(', '))),h('b',{'aria-label':pts(S.score[p])},String(S.score[p])))));
 function hdr(on,cat){
   const n=S.rounds.length;
   return[tools(link('Ukončit',leave)),netBanner(),score(on),
   h('div',{class:'pips','aria-hidden':'true'},S.rounds.map((_,i)=>h('i',{class:S.hist[i]?(S.hist[i].w<0?'n':'w'+S.hist[i].w):i===S.r?'cur':''}))),
   h('div',{class:'meta'},h('span',{},cat),h('span',{},`Kolo ${S.r+1} z ${n}`)),
-  S.dbl>=0&&S.phase!=='reveal'&&h('p',{class:'dbl'},'Poslední kolo: '+S.names[S.dbl]+(S.team?' hrají':' hraje')+' o dvojnásobek!')];
+  S.dbl>=0&&S.phase!=='reveal'&&h('p',{class:'dbl'},'Poslední kolo: '+S.names[S.dbl]+(plur(S.dbl)?' hrají':' hraje')+' o dvojnásobek!')];
 }
 const can=()=>mode==='local'||net.ok;
 const idle=(p,t)=>h('p',{class:'waitline',role:'status'},t);
@@ -854,30 +1169,27 @@ function verdict(fact,extra){
   return[h('div',{class:'res c'+(l.w<0||l.w===2?'x':l.w),role:'status'},h('strong',{},t),extra,fact&&h('p',{},fact)),
     btn(S.r===S.rounds.length-1?'Zobrazit výsledek':'Další kolo',()=>send({t:'next'}),'main',{disabled:!can()})];
 }
-const INTRO={
-  Q:['V otázkách se střídáte. Správná odpověď je za 2 body.','Kdo neví, předá otázku soupeři. Ten může získat 1 bod.','Čas neběží.'],
-  G:['Starší dostává otázky z dneška, mladší z dob minulých.','Správná odpověď je za 2 body.','Co jeden neví, může druhý ukrást za 1 bod. A pak to vysvětlit.'],
-  E:['Oba tajně tipnete číslo.','Kdo je blíž, získá 2 body.','Za úplně přesný tip je bod navíc. Čas neběží.'],
-  T:['Přečtete si tvrzení a rozhodnete, jestli je to pravda.','Odpovídáte oba, každý sám za sebe.','Za správnou odpověď je 1 bod. Tady už běží čas.'],
-};
-const TINTRO={
-  Q:['Týmy se střídají a v týmu se střídají hráči.','Kdo odpoví sám, získá 2 body. S pomocí parťáka je to 1 bod.','Když tým neuspěje, soupeři můžou ukrást 1 bod.'],
-  G:['Starší dostává otázky z dneška, mladší z dob minulých.','Kdo odpoví sám, získá 2 body. S pomocí parťáka je to 1 bod.','Když tým neuspěje, soupeři můžou ukrást 1 bod.'],
-  E:['Tým se poradí a tipne číslo. Potichu, ať soupeři neslyší.','Kdo je blíž, získá 2 body.','Za úplně přesný tip je bod navíc. Čas neběží.'],
-  T:['Za každý tým odpovídá jeden hráč, střídáte se.','Rozhodnete, jestli je tvrzení pravda. Parťák neradí.','Za správnou odpověď je 1 bod. Tady už běží čas.'],
-};
-function intro(R){const L=S.team?TINTRO:INTRO;return[...hdr(2,KIND[R.k]),h('div',{class:'card',style:'margin:.6rem 0 1rem'},h('h2',{tabindex:-1,class:'disp'},KIND[R.k]),h('ul',{},L[R.k].map(t=>h('li',{},t)))),btn('Jdeme na to',()=>send({t:'next'}),'main',{disabled:!can()})]}
+/* pravidla se skládají podle nastavení, ať nikdo nečte, co neplatí */
+function introText(k){
+  const o=S.opt,t=!!S.team;
+  if(k==='Q'||k==='G')return[k==='G'?'Starší dostává otázky z dneška, mladší z dob minulých.':t?'Strany se střídají a v týmu se střídají hráči.':'V otázkách se střídáte.','Správná odpověď je za 2 body.'+(o.hint?(t?' S pomocí parťáka nebo nápovědy za 1 bod.':' S nápovědou za 1 bod.'):''),o.steal&&'Když jedna strana neuspěje, druhá může ukrást 1 bod.'];
+  if(k==='E')return[t?'Každá strana se poradí a tipne číslo. Potichu, ať soupeři neslyší.':'Oba tajně tipnete číslo.','Kdo je blíž, získá 2 body.','Za úplně přesný tip je bod navíc. Čas neběží.'];
+  return[t?'Za každou stranu odpovídá jeden hráč, v týmu se střídáte. Neradí se.':'Odpovídáte oba, každý sám za sebe.','Rozhodnete, jestli je tvrzení pravda. Správně je 1 bod.','Tady už běží čas.'];
+}
+function intro(R){return[...hdr(2,KIND[R.k]),h('div',{class:'card',style:'margin:.6rem 0 1rem'},h('h2',{tabindex:-1,class:'disp'},KIND[R.k]),h('ul',{},introText(R.k).filter(Boolean).map(t=>h('li',{},t)))),btn('Jdeme na to',()=>send({t:'next'}),'main',{disabled:!can()})]}
 
 function quiz(R,rev){
   const q=BANK[R.q],a=active(S),on=mode!=='local',mine=canAct(a),steal=S.phase==='steal';
-  const list=rev?R.o.filter(i=>i===0||S.out.includes(i)):R.o,l=S.hist[S.r];
-  const turn=steal?(on?(mine?'Můžete otázku ukrást za 1 bod!':S.names[a]+(S.team?' teď můžou':' teď může')+' otázku ukrást.'):S.team?'Šanci na 1 bod mají '+S.names[a]+'. Poraďte se.':'Šanci na 1 bod má '+S.names[a]):S.help?(!on||me===a?'Raďte se! Odpověď je za 1 bod.':S.names[a]+' se radí…'):(on?(mine&&!(S.team&&mem<0)?'Jste na tahu':mine?'Na tahu: '+lbl(a):'Přemýšlí '+lbl(a)+'…'):'Na tahu: '+lbl(a));
+  const list=rev?R.o.filter(i=>i===0||S.out.includes(i)):R.o,l=S.hist[S.r],hk=!rev&&mine?helpKind():0,opp=plur(1-a)?'soupeři':'soupeř',we=plur(a)&&(steal||S.help);
+  const turn=steal?(on?(mine?'Můžete otázku ukrást za 1 bod!':S.names[a]+(plur(a)?' teď můžou':' teď může')+' otázku ukrást.'):plur(a)?'Šanci na 1 bod mají '+S.names[a]+'. Poraďte se.':'Šanci na 1 bod má '+S.names[a])
+    :S.help?(on&&me!==a?lbl(a)+' hraje s pomocí…':(S.help===2?'Zbývají dvě možnosti':'Raďte se!')+(S.help===2&&plur(a)?', můžete se i poradit.':S.help===2?'.':'')+' Odpověď je za 1 bod.')
+    :on?(mine&&!(plur(a)&&mem<0)?'Jste na tahu':mine?'Na tahu: '+lbl(a):'Přemýšlí '+lbl(a)+'…'):'Na tahu: '+lbl(a);
   return[...hdr(rev?l.w:a,CATS[q.c]),!rev&&h('p',{class:'turn c'+a,role:'status'},turn),
   h('div',{class:'card',style:rev?'margin-top:.5rem':null},q.p&&h('div',{class:'pic',svg:PICS[q.p].svg}),head(q.q)),
-  h('div',{class:'opts'},list.map(i=>{const no=S.out.includes(i),yes=rev&&i===0;return h('button',{class:'opt '+(no?'no':yes?'yes':''),type:'button',disabled:rev||no||!mine||!can(),onclick:()=>send({t:'pick',i},a)},h('span',{},q.a[i]),no?h('small',{},'Špatně'):yes?h('small',{},'Správně'):null)})),
-  !rev&&S.team&&S.phase==='answer'&&!S.help&&mine?btn('Přizvat parťáka (za 1 bod)',()=>send({t:'help'},a),'sun',{disabled:!can(),style:'margin-bottom:.5rem'}):null,
-  rev?verdict(q.f):mine?btn(S.team?(steal?'Také nevíme':S.help?'Nevíme, ať to zkusí soupeři':'Nevím, ať to zkusí soupeři'):steal?'Také nevím':'Nevím, ať to zkusí soupeř',()=>send({t:'pass'},a),'pass',{disabled:!can()}):null,
-  talk(rev?q.a[0]+'. '+q.f:q.q+' '+R.o.filter(i=>!S.out.includes(i)).map(i=>q.a[i]).join('. '))];
+  h('div',{class:'opts'},list.map(i=>{const no=S.out.includes(i),yes=rev&&i===0,cut=!no&&S.cut.includes(i);return h('button',{class:'opt '+(no?'no':yes?'yes':cut?'cut':''),type:'button',disabled:rev||no||cut||!mine||!can(),onclick:()=>send({t:'pick',i},a)},h('span',{},q.a[i]),no?h('small',{},'Špatně'):yes?h('small',{},'Správně'):cut?h('small',{},'Škrtnuto'):null)})),
+  hk?btn(hk===1?'Přizvat parťáka (za 1 bod)':'Škrtnout špatné (za 1 bod)',()=>send({t:'help'},a),'sun',{disabled:!can(),style:'margin-bottom:.5rem'}):null,
+  rev?verdict(q.f):mine?btn(steal?(we?'Také nevíme':'Také nevím'):(we?'Nevíme':'Nevím')+(S.opt.steal?', ať to zkusí '+opp:''),()=>send({t:'pass'},a),'pass',{disabled:!can()}):null,
+  talk(rev?q.a[0]+'. '+q.f:q.q+' '+R.o.filter(i=>!S.out.includes(i)&&!S.cut.includes(i)).map(i=>q.a[i]).join('. '))];
 }
 /* tipovačka */
 const who=()=>mode==='local'?(S.ans[S.starter]===null?S.starter:1-S.starter):me;
@@ -885,7 +1197,7 @@ const fmt=(e,n)=>e.y?String(n):num(n)+(e.u?' '+e.u:'');
 function waiting(){return h('p',{class:'waitline',role:'status'},S.team?'Hotovo. Teď ještě odpovídají soupeři…':'Máte hotovo. Teď ještě odpovídá '+other()+'…')}
 function playE(R){
   const e=EST[R.q],p=who(),done=mode!=='local'&&S.ans[p]!==null,second=mode==='local'&&S.ans[S.starter]!==null;
-  return[...hdr(p,KIND.E),h('p',{class:'turn c'+p,role:'status'},mode==='local'?(second?'První tip je schovaný. ':'')+(S.team?'Radí se '+S.names[p]+', tip zapíše '+actor(p).name:(second?'Teď tipuje ':'Tipuje ')+S.names[p]):S.team?'Poraďte se. Tip zapisuje '+actor(p).name+'.':'Tipujete oba najednou'),
+  return[...hdr(p,KIND.E),h('p',{class:'turn c'+p,role:'status'},mode==='local'?(second?'První tip je schovaný. ':'')+(plur(p)?'Radí se '+S.names[p]+', tip zapíše '+actor(p).name:(second?'Teď tipuje ':'Tipuje ')+S.names[p]):plur(p)?'Poraďte se. Tip zapisuje '+actor(p).name+'.':'Obě strany tipují najednou'),
   h('div',{class:'card'},head(e.q)),
   done?waiting():!canAct(p)?idle(p,'Tip za váš tým zapisuje '+actor(p).name+'.'):h('form',{class:'stack',style:'margin-top:.8rem',onsubmit(ev){ev.preventDefault();const t=val('tip').replace(/\D/g,'');if(!t){document.getElementById('e').textContent='Napište číslo. I odhad se počítá.';return}send({t:'ans',v:Math.min(+t,9999999)},p)}},
     h('div',{},h('label',{for:'tip'},e.y?'Váš tip (rok)':'Váš tip ('+e.u+')'),h('input',{id:'tip',class:'tip',inputmode:'numeric',maxlength:9,autocomplete:'off',enterkeyhint:'done'})),
@@ -901,7 +1213,7 @@ function revealE(R){
 function playT(R){
   const q=TF[R.q],loc=mode==='local',key=stateKey(),timers=[];
   const seat=(p,box)=>{ // ovládání jednoho hráče včetně jeho času
-    const T=TFTIME[actor(p).tempo],end=performance.now()+T*1000,left=h('b',{},String(T)),fill=h('i');let done=S.ans[p]!==null;
+    const T=Math.round(TFTIME[actor(p).tempo]*speed()),end=performance.now()+T*1000,left=h('b',{},String(T)),fill=h('i');let done=S.ans[p]!==null;
     const fin=v=>{if(done)return;done=true;clearInterval(iv);box.querySelectorAll('button').forEach(b=>b.disabled=true);note.textContent=v<0?'Čas vypršel':'Zapsáno';if(!loc)live=null;send({t:'ans',v},p)};
     const note=h('p',{class:'said',role:'status'},done?'Zapsáno':'');
     const iv=done?0:setInterval(()=>{const s=(end-performance.now())/1000;left.textContent=String(Math.max(0,Math.ceil(s)));fill.style.width=Math.max(0,s/T*100)+'%';if(s<=0)fin(-1)},100);timers.push(iv);
@@ -914,7 +1226,7 @@ function playT(R){
   }
   if(S.ans[me]!==null)return[...hdr(1-me,KIND.T),h('div',{class:'card',style:'margin-top:.5rem'},head(q.q)),waiting()];
   if(!canAct(me))return[...hdr(me,KIND.T),h('div',{class:'card',style:'margin-top:.5rem'},head(q.q)),idle(me,'Za váš tým odpovídá '+actor(me).name+'. Držte palce!')];
-  const b=h('div',{style:'margin-top:.8rem'});if(S.team&&mem<0)b.append(h('p',{class:'turn c'+me},'Odpovídá '+actor(me).name));seat(me,b);setLive(key,stop);
+  const b=h('div',{style:'margin-top:.8rem'});if(plur(me)&&mem<0)b.append(h('p',{class:'turn c'+me},'Odpovídá '+actor(me).name));seat(me,b);setLive(key,stop);
   return[...hdr(me,KIND.T),h('div',{class:'card',style:'margin-top:.5rem'},head(q.q)),b];
 }
 function revealT(R){
@@ -925,7 +1237,7 @@ function revealT(R){
 }
 function duel(halves){
   const face=store.get('face')!==0;if(face)halves[0].classList.add('flip');
-  return h('div',{class:'duel'},halves[0],h('div',{class:'mid2'},link('Ukončit',leave)),halves[1]);
+  return h('div',{class:'duel'},halves[0],h('div',{class:'mid2'},link('Ukončit',leave),link('Otočit horní půlku',()=>store.set('face',halves[0].classList.toggle('flip')?1:0))),halves[1]);
 }
 /* postřeh */
 function playR(R){
@@ -933,12 +1245,12 @@ function playR(R){
   const start=practice=>runR(r,practice?demo(r):R.seq,practice,practice||S.id+','+S.r);
   return[...hdr(2,KIND.R),h('div',{class:'card',style:'margin:.5rem 0 .8rem'},head(r.t),h('ul',{},
     h('li',{},loc?'Každý klepe na svou půlku displeje.':'Klepejte kamkoli do barevné plochy.'),h('li',{},'Rozhoduje, kdo klepne dřív. Chyba je minus bod.'),h('li',{},'Vítěz kola získá 2 body.'))),
-  S.team&&!done&&!spec&&h('p',{class:'turn cx'},loc?'Hrají: '+actor(0).name+' a '+actor(1).name:mem<0?'Hraje '+actor(me).name:'Hrajete vy'),
+  S.team&&!done&&!spec&&h('p',{class:'turn cx'},loc?'Hrají: '+actor(0).name+' a '+actor(1).name:mem<0&&plur(me)?'Hraje '+actor(me).name:'Hrajete vy'),
   done?waiting():spec?idle(me,'Za váš tým hraje '+actor(me).name+'. Držte palce!'):h('div',{class:'stack'},btn('Začít kolo',()=>start(false),'main',{disabled:!can()}),btn('Vyzkoušet nanečisto',()=>start(true),'',{disabled:!can()})),!done&&!spec&&talk(r.t)];
 }
 const demo=r=>shuffle([...shuffle(r.y.map((_,i)=>i)).slice(0,2),...shuffle(r.n.map((_,i)=>100+i)).slice(0,2)]);
 function runR(r,seq,practice){
-  const loc=mode==='local',ps=loc?[0,1]:[me],show=SHOW[loc?Math.min(actor(0).tempo,actor(1).tempo):actor(me).tempo],res=ps.map(()=>seq.map(()=>null));
+  const loc=mode==='local',ps=loc?[0,1]:[me],show=SHOW[loc?Math.min(actor(0).tempo,actor(1).tempo):actor(me).tempo]*speed(),res=ps.map(()=>seq.map(()=>null));
   let i=-1,t0=0,open=false,tm=0;const cnt=ps.map(()=>0);
   const hs=ps.map((p,k)=>{
     const pic=h('div',{class:'big'}),lab=h('div',{class:'biglab'}),fb=h('span',{class:'fb',role:'status'});
@@ -946,7 +1258,7 @@ function runR(r,seq,practice){
     return Object.assign(e,{pic,lab,fb});
   });
   const hit=k=>{if(!open||res[k][i]!==null)return;res[k][i]=Math.min(6000,Math.round(performance.now()-t0));const ok=seq[i]<100;if(ok)cnt[k]++;hs[k].fb.textContent=ok?'Trefa!':'Chyba!';hs[k].classList.add(ok?'good':'bad');if(!ok&&navigator.vibrate)navigator.vibrate(80)};
-  const set=(a,b,c)=>hs.forEach(e=>{e.pic.textContent=a;e.lab.textContent=b||'';e.pic.style.color=c||'';e.pic.className='big'+(r.w&&open?' word':'')});
+  const set=(a,b,c)=>hs.forEach(e=>{e.pic.textContent=a;e.lab.textContent=b||'';e.pic.style.color=c||'';e.pic.className='big'+(r.w&&open?' word'+(a.length>8?' long':''):'')});
   const wait=(ms,f)=>{tm=setTimeout(f,ms)};
   const key=ev=>{const k=loc?({a:0,l:1})[ev.key.toLowerCase()]:ev.key===' '||ev.key==='Enter'?0:null;if(k!=null&&!ev.repeat){ev.preventDefault();hit(k)}};
   const stop=()=>{clearTimeout(tm);removeEventListener('keydown',key)};
@@ -985,9 +1297,9 @@ function render(focus){
 function hashCode(){const m=/^#hra=(\d{6})$/.exec(location.hash);return m?m[1]:''}
 function boot(){
   root.dataset.size=store.get('size')||0;
-  const c=hashCode(),g=store.get('guest3'),ct=store.get('cats');
+  const c=hashCode(),g=store.get('guest4'),ct=store.get('cats');
   if(Array.isArray(ct)&&ct.length>1&&ct.every(i=>i in CATS))cfg.cats=ct;
-  cfg.team=bit(store.get('team'));
+  cfg.team=bit(store.get('team'));const op=Object.assign({},OPT0,store.get('opt'));if(okOpt(op))cfg.opt=op;
   if(c&&g&&g.my&&g.code===c&&Date.now()-g.at<6*36e5){my=g.my;net.token=g.token;screen='wait';guestStart(c);render(true)}
   else{screen=c?'join':'home';render(true)}
 }
