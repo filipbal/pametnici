@@ -635,7 +635,7 @@ TF.push(
 {q:'Čokoláda je pro psy nebezpečná.',v:1,f:'Obsahuje látku, kterou pes neumí odbourat. Čím hořčí čokoláda, tím hůř.'},
 {q:'Netopýři jsou slepí.',v:0,f:'Vidí, jen se ve tmě radši řídí ozvěnou.'},
 {q:'Hlemýžď má zuby.',v:1,f:'Má jich na jazyku tisíce, jsou ale maličké.'},
-{q:'Včela po bodnutí člověka většinou uhyne.',v:1,f:'Žihadlo má háčky a zůstane v kůži. Vosa může bodnout opakovaně.'},
+{q:'Každá včela po bodnutí uhyne.',v:0,f:'Většina druhů včel bodnutí přežije. Hůř dopadá včela medonosná.'},
 {q:'Sova otočí hlavu úplně dokola.',v:0,f:'Zvládne asi tři čtvrtě kruhu, i to je dost.'},
 {q:'Ananas roste na stromě.',v:0,f:'Roste při zemi uprostřed trsu tuhých listů.'},
 {q:'Okurka je z více než devadesáti procent voda.',v:1,f:'Proto je v létě tak osvěžující.'},
@@ -678,6 +678,288 @@ REACT.push(
 {t:'Klepněte, jen když je číslo SUDÉ.',w:1,y:E('4 12 28 36 50 64 70 98'),n:E('7 13 21 35 49 57 81 99')},
 {t:'Klepněte, jen když je příklad SPRÁVNĚ.',w:1,y:E('2+3=5 4+4=8 7+2=9 6+5=11 9−3=6 3×3=9 10−4=6 5+5=10'),n:E('2+2=5 3+4=8 8−2=5 6+6=13 2×4=6 9+1=11 7−3=3 5+3=9')}
 );
+
+BANK.push(
+{s:'F',c:0,g:0,q:'Kdo hrál prince v pohádce Tři oříšky pro Popelku?',a:['Pavel Trávníček','Jan Hrušínský','Jan Čenský','Vladimír Ráž'],f:'Premiéra byla v listopadu 1973 v pražském kině Blaník.'},
+{s:'F',c:0,g:0,q:'U kterého německého zámku se točila Popelka?',a:['Moritzburg','Neuschwanstein','Sanssouci','Zwinger'],f:'Statek naopak představoval český vodní hrad Švihov.'},
+{s:'F',c:0,g:0,q:'Kdo zpívá v Popelce písničku Kdepak ty ptáčku hnízdo máš?',a:['Karel Gott','Waldemar Matuška','Karel Černoch','Václav Neckář'],f:'Hudbu k pohádce složil Karel Svoboda.'},
+{s:'F',c:0,g:0,q:'Která komedie vyhrála v roce 1998 anketu o komedii století?',a:['S tebou mě baví svět','Vrchní, prchni!','Marečku, podejte mi pero!','Slunce, seno, jahody'],f:'Do kin přišla v roce 1982.'},
+{s:'F',c:0,g:0,q:'Kdo natočil komedii Jak vytrhnout velrybě stoličku?',a:['Marie Poledňáková','Věra Chytilová','Jiří Menzel','Zdeněk Troška'],f:'Inspirovaly ji vlastní zážitky.'},
+{s:'F',c:0,g:0,q:'Jak se jmenuje pracovitá dívka v pohádce Mrazík?',a:['Nastěnka','Marfuša','Máša','Varvara'],f:'Statečný a trochu namyšlený Ivan se kvůli ní musí polepšit.'},
+{s:'F',c:0,g:0,q:'Kam odjeli filmaři Mrazíka, když u Moskvy nebyl sníh?',a:['Za polární kruh','Do Tater','Do Alp','Do ateliéru'],f:'Sníh našli na poloostrově Kola.'},
+{s:'R',c:0,g:0,q:'Za který film dostal Miloš Forman druhého Oscara za režii?',a:['Amadeus','Vlasy','Ragtime','Valmont'],f:'Prvního měl za Přelet nad kukaččím hnízdem.'},
+{s:'R',c:0,g:0,q:'Který náš film získal jako první Oscara za cizojazyčný film?',a:['Obchod na korze','Ostře sledované vlaky','Lásky jedné plavovlásky','Hoří, má panenko'],f:'Ostře sledované vlaky ho získaly o dva roky později.'},
+{s:'R',c:0,g:0,q:'Kdo hrál hlavní roli v Přeletu nad kukaččím hnízdem?',a:['Jack Nicholson','Robert De Niro','Dustin Hoffman','Al Pacino'],f:'Dostal za ni Oscara a sošku si odnesl i režisér Miloš Forman.'},
+{s:'R',c:0,q:'Kolik Oscarů za hlavní roli získala Katharine Hepburnová?',a:['Čtyři','Jednoho','Dva','Sedm'],f:'Prvního na začátku 30. let, posledního za film Na Zlatém jezeře.'},
+{s:'R',c:0,q:'Kdo složil hudbu ke Hvězdným válkám a dostal za ni Oscara?',a:['John Williams','Hans Zimmer','Ennio Morricone','Howard Shore'],f:'Oscara má i za hudbu k Čelistem a k E. T. Mimozemšťanovi.'},
+{s:'R',c:0,q:'Který film s Tomem Hanksem získal Oscara za nejlepší film?',a:['Forrest Gump','Zelená míle','Trosečník','Terminál'],f:'Hanks za něj dostal Oscara taky, už druhého za sebou.'},
+{s:'R',c:0,g:1,q:'Za který film získal Leonardo DiCaprio Oscara?',a:['Revenant','Titanic','Počátek','Vlk z Wall Street'],f:'Titanic získal sošek spoustu, ale herec za něj žádnou.'},
+{s:'R',c:0,g:1,q:'Který film získal prvního Oscara pro celovečerní animák?',a:['Shrek','Hledá se Nemo','Lví král','Auta'],f:'Kategorii vyhlásili poprvé za rok 2001.'},
+{s:'R',c:0,g:1,q:'Který animovaný film o kuchyni získal Oscara?',a:['Ratatouille','Úžasňákovi','Vzhůru do oblak','V hlavě'],f:'Bylo to za rok 2007.'},
+{s:'R',c:0,g:1,q:'Která písnička z Ledového království získala Oscara?',a:['Let It Go','Hakuna Matata','City of Stars','Shallow'],f:'Oscara získal i celý film.'},
+{s:'R',c:0,g:1,q:'Kdo dostal Oscara za roli Freddieho Mercuryho?',a:['Rami Malek','Taron Egerton','Austin Butler','Timothée Chalamet'],f:'Film Bohemian Rhapsody si odnesl čtyři sošky.'},
+{s:'R',c:0,g:1,q:'Který film Christophera Nolana získal Oscara za nejlepší film?',a:['Oppenheimer','Interstellar','Počátek','Dunkerk'],f:'Oscara dostal i herec Cillian Murphy.'},
+{s:'R',c:0,g:1,q:'Který korejský film získal Oscara za nejlepší film roku?',a:['Parazit','Oldboy','Vlak do Pusanu','Mateřský instinkt'],f:'Bylo to za rok 2019 a vyhrál i režisér Pong Džun-ho.'},
+{s:'R',c:0,g:1,q:'Která Češka získala Oscara za písničku?',a:['Markéta Irglová','Aneta Langerová','Lucie Bílá','Radůza'],f:'Bylo to s Glenem Hansardem za Falling Slowly z filmu Once.'},
+{s:'R',c:0,g:1,q:'Která zpěvačka získala Oscara za písničku k filmu Barbie?',a:['Billie Eilish','Dua Lipa','Taylor Swift','Ariana Grande'],f:'Složila ji se svým bratrem Finneasem.'},
+
+{s:'P',c:1,g:0,q:'Kolik stál v roce 1989 litr benzinu?',a:['8 Kčs','2 Kčs','15 Kčs','25 Kčs'],f:'Nafta byla ještě o padesát haléřů levnější.'},
+{s:'P',c:1,g:0,q:'Kolik stál v roce 1989 kilogram chleba?',a:['4,40 Kčs','1 Kčs','9 Kčs','12 Kčs'],f:'Za průměrnou mzdu se ho dalo koupit asi 720 kilogramů.'},
+{s:'P',c:1,g:0,q:'Kolik stálo v roce 1989 kilo kuřete?',a:['30 Kčs','8 Kčs','14 Kčs','75 Kčs'],f:'Litr mléka přitom vyšel na dvě koruny.'},
+{s:'P',c:1,g:0,q:'Kolik stál za socialismu lístek do kina?',a:['10 Kčs','1 Kčs','35 Kčs','50 Kčs'],f:'Barevná televize domů stála kolem 10 tisíc.'},
+{s:'P',c:1,g:0,q:'Kolik stála v roce 1989 tabulka čokolády?',a:['13 Kčs','2 Kčs','5 Kčs','40 Kčs'],f:'Vzhledem k tehdejším platům to byla docela drahá dobrota.'},
+{s:'P',c:1,g:0,q:'Kolik stála v roce 1989 nová Škoda Favorit?',a:['84 600 Kčs','19 900 Kčs','42 000 Kčs','190 000 Kčs'],f:'Průměrný člověk na ni vydělával skoro tři roky.'},
+{s:'P',c:1,g:0,q:'Kolik stál za socialismu kazetový přehrávač?',a:['2 500 Kčs','150 Kčs','600 Kčs','9 000 Kčs'],f:'Skoro celá měsíční výplata.'},
+{s:'A',c:1,g:1,q:'Která firma ukázala v roce 1973 první mobilní telefon?',a:['Motorola','Nokia','Siemens','Apple'],f:'Na první iPhone se pak čekalo ještě 34 let.'},
+{s:'W',c:1,q:'Čím se platí v Maďarsku?',a:['Forintem','Eurem','Zlotým','Lei'],f:'Podobně jako my si Maďaři nechali vlastní měnu.'},
+{s:'W',c:1,q:'Čím se platí v Polsku?',a:['Zlotým','Eurem','Korunou','Rublem'],f:'Polsko sousedí se sedmi státy a jen v části z nich se platí eurem.'},
+{s:'W',c:1,q:'Čím se dnes platí v Chorvatsku?',a:['Eurem','Kunou','Dinárem','Tolarem'],f:'Staré kuny z dovolené už můžou jen do sbírky.'},
+{s:'W',c:1,q:'Čím se platí ve Švýcarsku?',a:['Frankem','Eurem','Markou','Šilinkem'],f:'Stejnou měnu používá i malé Lichtenštejnsko.'},
+{s:'W',c:1,q:'Čím se platí v Japonsku?',a:['Jenem','Wonem','Dolarem','Rupií'],f:'Wonem se platí v Koreji a rupií v Indii.'},
+{s:'W',c:1,q:'Čím se platí ve Švédsku?',a:['Korunou','Eurem','Markou','Librou'],f:'Vlastní korunu mají i Norsko, Dánsko a Island.'},
+
+{s:'X',c:2,q:'Komu není rady…',a:['tomu není pomoci','ten zavolá na radnici','ať se zeptá souseda','ten to zkusí znovu'],f:'Říkává se to s povzdechem a založenýma rukama.'},
+{s:'X',c:2,q:'S poctivostí…',a:['nejdál dojdeš','moc nenajezdíš','dojdeš až na poštu','ušetříš za vlak'],f:'Někdy pomaleji, ale s klidným spaním.'},
+{s:'X',c:2,q:'Jiný kraj…',a:['jiný mrav','jiné pivo','dražší nocleh','stejné knedlíky'],f:'Hodí se na dovolené i na návštěvě u tchyně.'},
+{s:'X',c:2,q:'Všude dobře…',a:['doma nejlépe','ale draho','kde vaří babička','a nikde nikdo'],f:'Nejvíc to platí po dlouhé cestě ve vlastní posteli.'},
+{s:'X',c:2,q:'Pes, který štěká…',a:['nekouše','budí sousedy','má hlad','hlídá dobře'],f:'Kdo nadělá nejvíc řečí, bývá nejméně nebezpečný. U cizích psů na to nespoléhejte.'},
+{s:'X',c:2,q:'Kdo pozdě chodí…',a:['sám sobě škodí','ten stojí ve frontě','ten jí studené','ten nesnídá'],f:'Na poslední knedlík to platí doslova.'},
+{s:'X',c:2,q:'Strach má…',a:['velké oči','malé boty','studené nohy','dlouhou noc'],f:'Ve tmě i kabát na věšáku vypadá podezřele.'},
+{s:'X',c:2,q:'Práce kvapná…',a:['málo platná','je do večera hotová','je pro mladé','potřebuje kafe'],f:'Co se uspěchá, to se většinou dělá dvakrát.'},
+{s:'X',c:2,q:'Za dobrotu…',a:['na žebrotu','dostaneš bonbon','se neplatí daň','ti poděkují zítra'],f:'Naštěstí to tak není vždycky.'},
+{s:'X',c:2,q:'Co na srdci…',a:['to na jazyku','to v notýsku','to v rodinném albu','to do dopisu'],f:'Platí o lidech, kteří řeknou rovnou, co si myslí.'},
+{s:'X',c:2,q:'Lež má…',a:['krátké nohy','dlouhý nos','rychlé boty','sedm životů'],f:'Dlouhý nos měl Pinocchio. Lež ale daleko nedojde.'},
+{s:'X',c:2,q:'Když se dva perou…',a:['třetí se směje','volá se strážník','padají talíře','vyhraje silnější'],f:'Výhodu má ten, kdo se do hádky neplete.'},
+{s:'X',c:2,q:'Na svatého Martina…',a:['kouřívá se z komína','peče se kapr','kvete šeřík','končí prázdniny'],f:'Martin má svátek 11. listopadu a někdy přijede i na bílém koni.'},
+{s:'X',c:2,q:'Když kocour není doma…',a:['myši mají pré','psi mají klid','nikdo nepřede','mléko vydrží'],f:'Zná to každá třída, když učitel odejde na chodbu.'},
+
+{s:'A',c:3,q:'Ve které zemi se ve 13. století objevily první brýle?',a:['V Itálii','V Anglii','V Číně','V Egyptě'],f:'Jméno vynálezce nikdo nezná.'},
+{s:'A',c:3,q:'Kdo je podepsaný pod vynálezem telefonu z roku 1876?',a:['Alexander Graham Bell','Thomas Edison','Nikola Tesla','James Watt'],f:'Narodil se ve Skotsku.'},
+{s:'A',c:3,q:'Čí žárovka se v roce 1879 proslavila?',a:['Edisonova','Teslova','Bellova','Siemensova'],f:'Do té doby svítily hlavně svíčky, lampy a plyn.'},
+{s:'M',c:3,g:1,q:'Ze které země byl vynálezce suchého zipu?',a:['Ze Švýcarska','Z USA','Z Německa','Z Japonska'],f:'Jmenoval se George de Mestral. Že ho vymysleli v NASA, je jen fáma.'},
+{s:'D',c:3,g:0,q:'Co je to verzatilka?',a:['Mechanická tužka','Kuchyňský robot','Druh bruslí','Kapesní lampička'],f:'Je to český vynález.'},
+{s:'A',c:3,q:'Co vymyslel Rudolf Diesel?',a:['Motor','Lednici','Gramofon','Dalekohled'],f:'Jeho jméno dodnes čteme na čerpacích stanicích.'},
+{s:'A',c:3,q:'Čím se proslavili bratři Montgolfierové?',a:['Horkovzdušným balonem','Ponorkou','Parním vlakem','Padákem'],f:'Vznesl se v roce 1783 ve Francii.'},
+{s:'A',c:3,q:'Co vynalezl Alfred Nobel?',a:['Dynamit','Střelný prach','Rentgen','Penicilin'],f:'Jeho jméno dnes nese nejslavnější vědecká cena.'},
+{s:'M',c:3,q:'Z čeho je tuha v tužce?',a:['Z grafitu','Z olova','Z cínu','Z železa'],f:'Olovo v dřevěných tužkách nikdy nebylo, i když se to říká.'},
+{s:'A',c:3,q:'Ve které zemi poprvé platili papírovými penězi?',a:['V Číně','V Itálii','V Anglii','V Řecku'],f:'Už za dynastie Tchang.'},
+{s:'A',c:3,q:'Ve které zemi vznikla sekačka na trávu?',a:['V Anglii','V USA','V Německu','V Holandsku'],f:'V roce 1830 ji představil Edwin Budding.'},
+{s:'A',c:3,q:'Ze které země pocházejí bezpečné zápalky?',a:['Ze Švédska','Z Ruska','Z Rakouska','Z Francie'],f:'Vymyslel je Gustaf Erik Pasch v roce 1844.'},
+{s:'A',c:3,q:'Kdo v roce 1903 poprvé úspěšně letěl letadlem?',a:['Bratři Wrightové','Bratři Montgolfierové','Louis Blériot','Jan Kašpar'],f:'Stalo se to 17. prosince.'},
+{s:'D',c:3,g:0,q:'Kam jel v roce 1898 Sviták automobilem z Kopřivnice?',a:['Do Vídně','Do Prahy','Do Berlína','Do Krakova'],f:'Na 328 kilometrů potřeboval přes 14 hodin.'},
+{s:'D',c:3,g:0,q:'Kdo stojí za silonovými punčochami i měkkými kontaktními čočkami?',a:['Otto Wichterle','Jaroslav Heyrovský','František Křižík','Antonín Holý'],f:'Silonky se staly v 50. letech velkým hitem.'},
+{s:'D',c:3,g:0,q:'Co výrazně zdokonalil František Křižík?',a:['Obloukovou lampu','Šicí stroj','Parní válec','Psací stroj'],f:'Podílel se i na elektrických tramvajích.'},
+{s:'D',c:3,g:0,q:'Co vynalezl brněnský profesor Viktor Kaplan?',a:['Turbínu','Mikrofon','Žárovku','Kalkulačku'],f:'Vznikla na začátku 20. století a dodnes nese jeho jméno.'},
+{s:'D',c:3,g:0,q:'Co vymysleli Veverkové?',a:['Ruchadlo','Mlátičku','Kombajn','Trakař'],f:'Rolníci o něj stáli, ale vynálezci na něm nezbohatli.'},
+
+{s:'O',c:4,q:'Kde se v roce 1924 konala první zimní olympiáda?',a:['V Chamonix','V Innsbrucku','V Oslu','V Garmischi'],f:'Naši sportovci byli hned u toho.'},
+{s:'O',c:4,g:0,q:'Čím házela Dana Zátopková?',a:['Oštěpem','Diskem','Kladivem','Koulí'],f:'Zlato vyhrála na stejné olympiádě v Helsinkách jako její muž Emil.'},
+{s:'O',c:4,g:0,q:'Ve kterém městě se narodil Emil Zátopek?',a:['V Kopřivnici','V Ostravě','Ve Zlíně','V Pardubicích'],f:'Jeho manželka Dana se narodila přesně ve stejný den jako on.'},
+{s:'O',c:4,g:1,q:'Kolikrát vyhrála Barbora Špotáková olympiádu?',a:['Dvakrát','Jednou','Třikrát','Nikdy'],f:'Hodem oštěpem v Pekingu a pak v Londýně.'},
+{s:'O',c:4,g:1,q:'Ve kterém sportu vyhrála olympiádu Eva Samková?',a:['Snowboarding','Biatlon','Sjezd na lyžích','Krasobruslení'],f:'Bylo to v Soči v roce 2014.'},
+{s:'O',c:4,q:'V čem vyhrála olympijské zlato Kateřina Neumannová?',a:['V běhu na lyžích','V biatlonu','V rychlobruslení','Ve slalomu'],f:'V cíli třicítky v Turíně k ní přiběhla malá dcera Lucie.'},
+{s:'O',c:4,g:1,q:'Kde získala Martina Sáblíková první olympijská zlata?',a:['Ve Vancouveru','V Soči','V Turíně','V Pekingu'],f:'Vyhrála tam hned dvakrát a přidala bronz.'},
+{s:'D',c:4,q:'Kolik krevních skupin popsal český lékař Jan Janský?',a:['Čtyři','Dvě','Tři','Šest'],f:'Karl Landsteiner před ním popsal jen tři.'},
+{s:'D',c:4,q:'Ve kterém městě bádal zakladatel genetiky Mendel?',a:['V Brně','V Praze','V Olomouci','V Liberci'],f:'Na svůj výzkum byl tehdy úplně sám.'},
+{s:'D',c:4,q:'Kterou nemoc pomohl vymýtit český lékař Karel Raška?',a:['Pravé neštovice','Chřipku','Spalničky','Tuberkulózu'],f:'Na celém světě.'},
+{s:'D',c:4,q:'Co stavěli husité z bojových vozů?',a:['Vozovou hradbu','Mosty','Obléhací věže','Stodoly'],f:'Právě k tomu vozy během husitských válek hlavně sloužily.'},
+{s:'N',c:4,q:'Kdy má svátek Josef?',a:['19. března','1. května','4. listopadu','23. ledna'],f:'Prvního května podle kalendáře nemá svátek nikdo, je to státní svátek.'},
+{s:'N',c:4,q:'Kdo má svátek na Štědrý den?',a:['Adam a Eva','Štěpán','Mikuláš','Marie'],f:'Štěpán přijde na řadu o dva dny později.'},
+{s:'N',c:4,q:'Kdo má svátek 26. prosince?',a:['Štěpán','David','Silvestr','Adam'],f:'David slaví 30. prosince a Silvestr hned den po něm.'},
+{s:'N',c:4,q:'Kdy má svátek Václav?',a:['28. září','28. října','5. července','17. listopadu'],f:'Ludmila slaví ve stejném měsíci, 16. září.'},
+{s:'N',c:4,q:'Kdo má svátek ve stejný den jako Pavel?',a:['Petr','Jan','Jakub','Karel'],f:'Slaví společně 29. června.'},
+{s:'N',c:4,q:'Kdy má svátek Anna?',a:['26. července','24. května','15. srpna','4. prosince'],f:'Patnáctého srpna slaví Hana a čtvrtého prosince Barbora.'},
+
+{s:'G',c:5,g:1,q:'Co je na internetu cookie (čti „kuky“)?',a:['Údaj, který si web uloží u vás v prohlížeči','Počítačový virus','Tajné heslo','Sladká reklama'],f:'Pamatuje si třeba vaše nastavení. V prohlížeči ji můžete odmítnout nebo smazat.'},
+{s:'G',c:5,g:1,q:'Co znamená, když adresa webu začíná https?',a:['Spojení je šifrované','Web je zdarma','Web je v angličtině','Stránka je nová'],f:'Hodí se hlavně u banky. Šifrování ale neříká, že je majitel stránky poctivý.'},
+{s:'G',c:5,g:1,q:'K čemu je internetový prohlížeč?',a:['K zobrazení webových stránek','K prohlížení fotek v albu','K hledání virů','K dobíjení mobilu'],f:'Patří mezi ně třeba Chrome nebo Safari.'},
+{s:'G',c:5,g:1,q:'Co dělá firewall?',a:['Hlídá, co smí do sítě a ze sítě','Hasí požár v počítači','Zrychluje internet','Nabíjí baterii'],f:'Podle pravidel provoz buď pustí, nebo zablokuje.'},
+{s:'G',c:5,g:1,q:'Co umí obrázek typu GIF?',a:['Hýbat se','Mluvit','Vonět','Měnit velikost telefonu'],f:'Používá nejvýš 256 barev, a tak bývá trochu zrnitý.'},
+{s:'G',c:5,g:1,q:'Co je to URL?',a:['Adresa na internetu','Typ baterie','Zkratka pro hudbu','Druh písma'],f:'Najdete ji nahoře v prohlížeči.'},
+{s:'G',c:5,g:1,q:'Co je to algoritmus?',a:['Přesný postup krok za krokem','Taneční rytmus','Druh počítače','Matematická chyba'],f:'Vlastně i recept na bábovku je takový algoritmus.'},
+{s:'G',c:5,g:1,q:'Co je to server?',a:['Počítač, který slouží ostatním','Číšník v kavárně','Tenisové podání','Nabíjecí stanice'],f:'Výkonné servery stojí pohromadě v datových centrech.'},
+{s:'E',c:5,g:1,q:'Co podle oficiálního názvu znamená 😂?',a:['Obličej se slzami radosti','Plačící obličej','Unavený obličej','Obličej v dešti'],f:'Takže soustrast s ním raději neposílejte.'},
+{s:'E',c:5,g:1,q:'Jaký oficiální název má 🙏?',a:['Sepjaté ruce','Plácnutí si','Potlesk','Pozdrav'],f:'Oficiální jména mají všechny obrázky, a je jich přes devatenáct set.'},
+{s:'E',c:5,g:1,q:'Co dělá člověk na obrázku 🤷?',a:['Krčí rameny','Tančí','Mává','Nese krabici'],f:'Hodí se místo odpovědi „já nevím“.'},
+{s:'E',c:5,g:1,q:'Co dělá člověk na obrázku 🤦?',a:['Plácá se do čela','Salutuje','Kýchá','Spí'],f:'Česky by se řeklo „no to snad ne“.'},
+{s:'E',c:5,g:1,q:'Co podle oficiálního názvu dělá opice 🙈?',a:['Nevidí nic zlého','Hraje na schovávanou','Má bolavé oči','Spinká'],f:'Má dvě kamarádky, jedna neslyší a druhá nemluví.'},
+{s:'H',c:5,g:1,q:'Jaké číslo má Pikachu v seznamu pokémonů?',a:['25','1','100','151'],f:'Jedničku má Bulbasaur a všech je dnes přes tisíc.'},
+
+{s:'M',c:6,q:'Kudy se pes hlavně potí?',a:['Polštářky tlapek','Jazykem','Ušima','Ocasem'],f:'Ochlazuje se hlavně rychlým dýcháním.'},
+{s:'M',c:6,q:'Proč vlci vyjí?',a:['Svolávají smečku','Zdraví Měsíc','Mají hlad','Bojí se tmy'],f:'Také tím varují a domlouvají se na dálku. Měsíc s tím nemá nic společného.'},
+{s:'M',c:6,q:'K čemu je hrochovi červený „pot“?',a:['Chrání ho před sluncem','Láká samičky','Zahání ryby','Barví vodu'],f:'Je to přírodní opalovací krém.'},
+{s:'M',c:6,q:'Komu jsou houby nejblíž příbuzné?',a:['Zvířatům','Mechům','Stromům','Řasám'],f:'Rostliny to nejsou, i když rostou v lese.'},
+{s:'M',c:6,q:'Komu jsou blízce příbuzní termiti?',a:['Švábům','Mravencům','Včelám','Pavoukům'],f:'Mravencům se jen podobají.'},
+{s:'M',c:6,q:'Proč je obloha modrá?',a:['Vzduch rozptyluje modré světlo','Odráží se v ní moře','Vesmír je modrý','Ozon je modrý'],f:'Ze stejného důvodu bývá západ slunce oranžový.'},
+{s:'M',c:6,q:'Ve kterém měsíci je Země nejblíž Slunci?',a:['V lednu','V březnu','V červenci','V září'],f:'Zima je kvůli sklonu zemské osy, ne kvůli vzdálenosti.'},
+{s:'S',c:6,q:'Která planeta sluneční soustavy je největší?',a:['Jupiter','Saturn','Neptun','Země'],f:'Je víc než třistakrát těžší než Země.'},
+{s:'S',c:6,q:'Kolik planet obíhá kolem Slunce?',a:['Osm','Sedm','Devět','Deset'],f:'Pluto patří mezi trpasličí planety.'},
+{s:'S',c:6,q:'Která planeta je proslulá svými prstenci?',a:['Saturn','Mars','Venuše','Merkur'],f:'Kolem Slunce oběhne jednou za 29 let.'},
+{s:'Z',c:6,q:'Který z těchto ptáků je nejrychlejší střemhlav?',a:['Sokol','Vlaštovka','Holub','Čáp'],f:'Přes 300 kilometrů za hodinu zvládne střemhlav i orel skalní.'},
+{s:'Z',c:6,q:'Který savec je nejpomalejší?',a:['Lenochod','Koala','Ježek','Slon'],f:'Jeho jméno napovídá víc než dost.'},
+{s:'Z',c:6,q:'Která opice je pověstná hlasitým řevem?',a:['Vřešťan','Makak','Lemur','Kosman'],f:'Patří k nejhlučnějším savcům vůbec.'},
+{s:'Z',c:6,q:'Kolik zhruba váží pštrosí vejce?',a:['1,4 kilogramu','200 gramů','5 kilogramů','10 kilogramů'],f:'Žádný jiný žijící pták nesnáší větší.'},
+{s:'Z',c:6,q:'Které zvíře je největší na světě?',a:['Plejtvák obrovský','Slon africký','Žralok bílý','Kosatka'],f:'Samice měří i přes třicet metrů a jsou větší než samci.'},
+{s:'H',c:6,q:'Jakou chemickou značku má zlato?',a:['Au','Zl','Ag','Go'],f:'Ag je stříbro. Obě jména jsou z latiny.'},
+{s:'H',c:6,q:'Který kov je při pokojové teplotě tekutý?',a:['Rtuť','Olovo','Cín','Hliník'],f:'Dřív býval v teploměrech. Rozbitý teploměr patří do sběru, ne do koše.'},
+{s:'H',c:6,q:'Který prvek je nejlehčí?',a:['Vodík','Kyslík','Helium','Dusík'],f:'Druhé je helium, kterým se plní pouťové balonky.'},
+
+{s:'T',c:7,q:'Který alkohol patří do mojita?',a:['Bílý rum','Vodka','Gin','Whisky'],f:'Dál limetka, cukr, soda a máta.'},
+{s:'T',c:7,q:'Která šťáva je základem koktejlu Bloody Mary?',a:['Rajčatová','Pomerančová','Malinová','Z červené řepy'],f:'Dochucuje se tabaskem, celerovou solí a pepřem.'},
+{s:'T',c:7,q:'Co je v koktejlu piña colada kromě rumu a ananasu?',a:['Kokosové mléko','Kola','Máta','Smetana s kakaem'],f:'Chutná jako dovolená u moře.'},
+{s:'T',c:7,q:'Z čeho se míchá koktejl Cuba Libre?',a:['Z rumu a koly','Z vodky a džusu','Z ginu a toniku','Z tequily a limonády'],f:'A nakonec kapka limetkové šťávy.'},
+{s:'T',c:7,q:'Který alkohol je v irské kávě?',a:['Whiskey','Rum','Vaječný likér','Koňak'],f:'Nahoru patří smetana.'},
+{s:'T',c:7,q:'Co se mísí s proseccem v koktejlu Bellini?',a:['Broskvové pyré','Pomerančový džus','Jahodový sirup','Citronová šťáva'],f:'Pomerančový džus se šampaňským je Mimosa.'},
+
+{s:'K',c:8,q:'Která hora je nejvyšší na Moravě?',a:['Praděd','Lysá hora','Radhošť','Kralický Sněžník'],f:'Měří 1 491 metrů a na vrcholu má vysílač s rozhlednou.'},
+{s:'C',c:8,q:'U které obce je nejnižší místo Česka?',a:['U Hřenska','U Mělníka','U Břeclavi','U Hodonína'],f:'Labe tam teče jen 115 metrů nad mořem.'},
+{s:'C',c:8,q:'Která propast je v Česku nejhlubší?',a:['Hranická','Macocha','Býčí skála','Koněpruská'],f:'Je zatopená vodou a změřili v ní přes 470 metrů.'},
+{s:'K',c:8,q:'Ve kterém městě stojí nejvyšší kostelní věž v Česku?',a:['V Plzni','V Praze','V Olomouci','V Brně'],f:'Věž svatého Bartoloměje má přes 102 metrů, olomoucká je jen o kousek nižší.'},
+{s:'K',c:8,q:'Který zámek má nejvyšší věž v Česku?',a:['Tovačov','Hluboká','Lednice','Konopiště'],f:'Měří 96 metrů.'},
+{s:'K',c:8,q:'Jak se jmenuje největší český zvon?',a:['Zikmund','Václav','Prokop','Vojtěch'],f:'Váží přes šestnáct tun.'},
+{s:'K',c:8,q:'Na kterém kopci stojí nejstarší kamenná rozhledna v Česku?',a:['Na Kleti','Na Ještědu','Na Petříně','Na Milešovce'],f:'Slouží od roku 1825.'},
+{s:'C',c:8,q:'Který národní park je v Česku největší?',a:['Šumava','Krkonoše','Podyjí','České Švýcarsko'],f:'Má kolem 680 kilometrů čtverečních.'},
+{s:'C',c:8,q:'Ve kterém městě tryská horké Vřídlo?',a:['V Karlových Varech','V Teplicích','V Luhačovicích','V Poděbradech'],f:'Voda má 72 stupňů, nejvíc ze všech minerálních pramenů u nás.'},
+{s:'C',c:8,q:'Které přírodní jezero je v Česku největší?',a:['Černé jezero','Čertovo jezero','Plešné jezero','Prášilské jezero'],f:'Leží na Šumavě a je skoro 40 metrů hluboké.'},
+{s:'C',c:8,q:'Která přehrada má u nás největší plochu?',a:['Lipno','Orlík','Slapy','Vranov'],f:'Skoro 50 kilometrů čtverečních.'},
+{s:'K',c:8,q:'Která přehrada má nejvyšší hráz v Česku?',a:['Dalešice','Lipno','Orlík','Nechranice'],f:'Měří rovných sto metrů.'},
+{s:'U',c:8,q:'Která jihočeská vesnice je v UNESCO díky selskému baroku?',a:['Holašovice','Hoštice','Kratochvíle','Pištín'],f:'Leží kousek od Českých Budějovic.'},
+{s:'U',c:8,q:'Ve kterém městě stojí slavná vila Tugendhat?',a:['V Brně','V Praze','Ve Zlíně','V Plzni'],f:'Patří na seznam světového dědictví UNESCO.'},
+{s:'U',c:8,q:'Které město má v UNESCO židovskou čtvrť a baziliku svatého Prokopa?',a:['Třebíč','Mikulov','Kolín','Znojmo'],f:'Na seznam se dostalo v roce 2003.'},
+{s:'U',c:8,q:'Ve kterém městě stojí sloup Nejsvětější Trojice z UNESCO?',a:['V Olomouci','V Telči','V Litomyšli','V Kroměříži'],f:'Zapsali ho v roce 2000.'},
+{s:'U',c:8,q:'Kterému světci patří kostel na Zelené hoře u Žďáru?',a:['Janu Nepomuckému','Václavovi','Vojtěchovi','Prokopovi'],f:'Opakuje se v něm pětka, světec má totiž ve svatozáři pět hvězd.'},
+{s:'U',c:8,q:'Které město se do UNESCO dostalo díky chmelu?',a:['Žatec','Plzeň','Rakovník','Louny'],f:'Chráněná je i chmelařská krajina kolem.'},
+{s:'W',c:8,q:'Jaké je hlavní město Kanady?',a:['Ottawa','Toronto','Montreal','Vancouver'],f:'Úředně se v Kanadě mluví anglicky i francouzsky.'},
+{s:'W',c:8,q:'Jaké je hlavní město Švýcarska?',a:['Bern','Curych','Ženeva','Basilej'],f:'Ve Švýcarsku se mluví čtyřmi jazyky.'},
+{s:'W',c:8,q:'Jaké je hlavní město Brazílie?',a:['Brasília','Rio de Janeiro','São Paulo','Salvador'],f:'Brazílie sousedí s deseti státy a územími.'},
+{s:'W',c:8,q:'Jaké je hlavní město Nového Zélandu?',a:['Wellington','Auckland','Sydney','Christchurch'],f:'Úřední řečí je tam i maorština a znakový jazyk.'},
+{s:'W',c:8,q:'Jaké je hlavní město Maroka?',a:['Rabat','Marrákeš','Casablanca','Tunis'],f:'Mluví se tam arabsky a berbersky.'},
+{s:'W',c:8,q:'Jaké je hlavní město Islandu?',a:['Reykjavík','Oslo','Helsinky','Dublin'],f:'Island nemá žádného pozemního souseda.'},
+{s:'W',c:8,q:'Která země je rozlohou největší na světě?',a:['Rusko','Kanada','Čína','USA'],f:'Druhá je Kanada.'},
+{s:'W',c:8,q:'Který stát je rozlohou nejmenší na světě?',a:['Vatikán','Monako','San Marino','Malta'],f:'Nemá ani půl kilometru čtverečního.'},
+{s:'W',c:8,q:'Jakým jazykem se mluví v Brazílii?',a:['Portugalsky','Španělsky','Brazilsky','Italsky'],f:'V sousední Argentině se mluví španělsky.'},
+{s:'W',c:8,q:'Který z těchto států nemá moře?',a:['Maďarsko','Polsko','Chorvatsko','Rumunsko'],f:'Bez moře jsou i Rakousko, Slovensko, Švýcarsko a my.'},
+{s:'M',c:8,q:'Který mys je nejjižnějším bodem Afriky?',a:['Střelkový','Dobré naděje','Zelený','Bílý'],f:'Mys Dobré naděje je slavnější, ale leží o něco severněji.'},
+
+{s:'X',c:9,q:'Čtvercovému stolu uříznete jeden roh. Kolik jich bude mít?',a:['Pět','Tři','Čtyři','Dva'],f:'Místo jednoho rohu vzniknou dva nové.'},
+{s:'X',c:9,q:'Je lehký jako pírko, a stejně ho nikdo dlouho neudrží. Co je to?',a:['Dech','Balonek','Motýl','Kapesník'],f:'Klidně se teď zhluboka nadechněte.'},
+{s:'X',c:9,q:'Čím víc jí je, tím míň vidíte. Co je to?',a:['Tma','Polévka','Kočka','Tráva'],f:'Přijde každý večer a nikdo ji nezve.'},
+{s:'X',c:9,q:'Dvě ruce mají deset prstů. Kolik jich má deset rukou?',a:['Padesát','Sto','Dvacet','Deset'],f:'Kdo řekl sto, spletl si ruce s lidmi.'},
+{s:'X',c:9,q:'Má města, řeky i hory, ale nikdo v ní nebydlí. Co je to?',a:['Mapa','Pohádka','Televize','Vesnice'],f:'A nikdo ji neumí poskládat zpátky.'},
+{s:'X',c:9,q:'Vedou nahoru i dolů, a přitom stojí. Co je to?',a:['Schody','Výtah','Ptáci','Hodiny'],f:'Výtah jezdí. Když zrovna nemá poruchu.'},
+{s:'X',c:9,q:'Co můžete chytit pravou rukou, ale nikdy levou?',a:['Levý loket','Pravé ucho','Nos','Koleno'],f:'Vidíme vás, jak to zkoušíte.'},
+{s:'X',c:9,q:'Když ho máte, neřeknete ho. Když ho řeknete, už ho nemáte. Co je to?',a:['Tajemství','Slovo','Peníze','Vtip'],f:'V některých rodinách vydrží až pět minut.'},
+{s:'X',c:9,q:'Máte tři bonbony a každou půlhodinu sníte jeden. Za jak dlouho budou pryč?',a:['Za hodinu','Za hodinu a půl','Za půl hodiny','Za tři hodiny'],f:'První sníte hned, druhý za půl hodiny a třetí za hodinu.'},
+{s:'X',c:9,q:'Které písmeno je v červnu i červenci, ale v srpnu ne?',a:['V','R','E','N'],f:'Slova červen a červenec ho mají, srpen ne.'},
+{s:'X',c:9,q:'Pět strojů vyrobí pět hraček za pět minut. Za jak dlouho vyrobí sto strojů sto hraček?',a:['Za pět minut','Za sto minut','Za hodinu','Za jednu minutu'],f:'Každý stroj dělá svou hračku pět minut.'},
+{s:'X',c:9,q:'Jak daleko může pes zaběhnout do lesa?',a:['Do půlky, pak už běží ven','Až na kraj','Kam ho pustíte','Kilometr'],f:'Za polovinou se už každý k okraji zase přibližuje.'},
+{s:'X',c:9,q:'Modrý dům je z modrých cihel a žlutý ze žlutých. Z čeho je skleník?',a:['Ze skla','Ze zelených cihel','Z rajčat','Ze dřeva'],f:'Vaše hlava už se rozjela po cihlách, že?'},
+{s:'X',c:9,q:'Vejdete do tmavé místnosti se svíčkou, lampou a kamny. Co zapálíte první?',a:['Zápalku','Svíčku','Lampu','Kamna'],f:'Bez zápalky by to nešlo.'}
+);
+EST.push(
+{s:'K',q:'Kolik metrů měří Praděd?',n:1491,u:'m',f:'Je nejvyšší na Moravě.'},
+{s:'C',q:'Kolik metrů nad mořem je nejnižší místo Česka?',n:115,u:'m',f:'Je to hladina Labe u Hřenska.'},
+{s:'K',q:'Kolik metrů je dlouhá katedrála svatého Víta?',n:124,u:'m',f:'Je největší v Česku, široká je 60 metrů.'},
+{s:'K',q:'Kolik metrů hluboký byl náš nejhlubší důl u Příbrami?',n:1838,u:'m',f:'Těžil se tam uran.'},
+{s:'K',q:'Kolik kilometrů je od nejzápadnějšího k nejvýchodnějšímu místu Česka?',n:493,u:'km',f:'Měří se vzdušnou čarou.'},
+{s:'K',q:'Kolik kilometrů je od nejsevernějšího k nejjižnějšímu místu Česka?',n:278,u:'km',f:'Od západu na východ je to skoro dvakrát dál.'},
+{s:'D',q:'Kolik kilometrů je z nejjižnějšího místa Česka k nejbližšímu moři?',n:313,u:'km',f:'Tím mořem je Jaderské, přesněji Terstský záliv.'},
+{s:'K',q:'Ve kterém roce byl založen Břevnovský klášter?',n:993,y:1,f:'Je to nejstarší dosud fungující klášter u nás.'},
+{s:'K',q:'Ve kterém roce začala sloužit rozhledna na Kleti?',n:1825,y:1,f:'Je z kamene a měří 18 metrů.'},
+{s:'C',q:'Kolik stupňů má voda ve Vřídle v Karlových Varech?',n:72,u:'°C',f:'Proto se z lázeňského pohárku jen usrkává.'},
+{s:'U',q:'Kolik hmotných památek má Česko na seznamu UNESCO?',n:17,u:'památek',f:'První přibyly v roce 1992: Praha, Český Krumlov a Telč.'},
+{s:'K',q:'Kolik metrů měří zámecká věž v Tovačově?',n:96,u:'m',f:'Je nejvyšší ze všech zámeckých věží v Česku.'},
+{s:'M',q:'Kolikrát za rok zhruba udeří blesk do Empire State Building?',n:23,u:'krát',f:'Takže blesk klidně udeří dvakrát do stejného místa.'},
+{s:'M',q:'Kolik žeber má člověk?',n:24,u:'žeber',f:'Muži i ženy jich mají stejně.'},
+{s:'M',q:'Před kolika miliony let vymřeli dinosauři?',n:66,u:'milionů let',f:'S lidmi se nikdy nepotkali.'},
+{s:'M',q:'Ve kterém roce se poprvé vyfotila odvrácená strana Měsíce?',n:1959,y:1,f:'Podařilo se to sovětské sondě Luna 3.'},
+{s:'A',q:'Ve kterém roce představil Bell telefon?',n:1876,y:1,f:'Mobil do ruky přišel až za 97 let.'},
+{s:'A',q:'Ve kterém roce přišel Edison se svou žárovkou?',n:1879,y:1,f:'Bylo to tři roky po telefonu.'},
+{s:'A',q:'Ve kterém roce předvedl Skot Baird televizi?',n:1926,y:1,f:'U nás se začalo vysílat až v roce 1953.'},
+{s:'A',q:'Ve kterém roce ukázala Motorola první mobilní telefon?',n:1973,y:1,f:'V tom samém roce měla premiéru Popelka.'},
+{s:'A',q:'Ve kterém roce vzlétl balon bratří Montgolfierů?',n:1783,y:1,f:'Na letadlo bratří Wrightů se čekalo dalších 120 let.'},
+{s:'A',q:'Ve kterém roce poprvé letělo letadlo bratří Wrightů?',n:1903,y:1,f:'Bylo to 17. prosince.'},
+{s:'A',q:'Ve kterém roce vznikla sekačka na trávu?',n:1830,y:1,f:'Vymyslel ji Angličan Edwin Budding.'},
+{s:'A',q:'Ve kterém roce vymyslel sir Harington splachovací záchod?',n:1596,y:1,f:'Stalo se to v Anglii.'},
+{s:'A',q:'Ve kterém roce vznikl zavírací špendlík?',n:1849,y:1,f:'Vymyslel ho Američan Walter Hunt.'},
+{s:'P',q:'Kolik korun stála v roce 1989 Škoda Favorit?',n:84600,u:'Kčs',f:'Bylo to skoro 34 průměrných měsíčních výplat.'},
+{s:'P',q:'Kolik korun stála za socialismu Škoda 105?',n:56000,u:'Kčs',f:'Barevná televize stála kolem deseti tisíc.'},
+{s:'P',q:'Kolik korun stálo v roce 1989 deset vajec?',n:14,u:'Kčs',f:'Kilo kuřete bylo za třicet.'},
+{s:'P',q:'Kolik korun stálo v roce 1989 kilo eidamu?',n:23,u:'Kčs',f:'Kilo jablek vyšlo na sedm korun.'},
+{s:'F',q:'Ve kterém roce měla premiéru Popelka s Libuší Šafránkovou?',n:1973,y:1,f:'V Norsku ji vysílají každý Štědrý den.'},
+{s:'F',q:'Ve kterém roce přišel do našich kin Mrazík?',n:1965,y:1,f:'V březnu, takže rovnou na jaře.'},
+{s:'Z',q:'Kolik kilometrů za hodinu umí běžet pštros?',n:70,u:'km/h',f:'Ze všech ptáků běhá nejrychleji.'},
+{s:'Z',q:'Kolik kilogramů váží nejtěžší pštrosí samci?',n:157,u:'kg',f:'A měří až 2,8 metru.'},
+{s:'S',q:'Kolik našich let trvá Jupiteru cesta kolem Slunce?',n:12,u:'let',f:'Přesněji 11,9 roku.'},
+{s:'S',q:'Kolikrát je Jupiter těžší než Země?',n:318,u:'krát',f:'Je těžší než všechny ostatní planety dohromady.'},
+{s:'S',q:'Kolik milionů kilometrů je ze Země ke Slunci?',n:150,u:'milionů km',f:'K Neptunu je to od Slunce třicetkrát dál.'},
+{s:'S',q:'Doma vážíte 80 kilo. Kolik by ukázala váha na Merkuru?',n:32,u:'kg',f:'Je tam jen 40 procent pozemské tíže. Nejrychlejší dieta ve vesmíru.'},
+{s:'S',q:'Kolik pozemských dní trvá jedna otočka Venuše?',n:243,u:'dní',f:'Kolem Slunce oběhne rychleji, za 225 dní.'},
+{s:'O',q:'Ve kterém roce byla první zimní olympiáda?',n:1924,y:1,f:'Konala se ve francouzském Chamonix.'},
+{s:'O',q:'Kolik olympijských medailí získala Martina Sáblíková?',n:7,u:'medailí',f:'Tři z nich jsou zlaté.'},
+{s:'O',q:'Kolik olympijských medailí získala Věra Čáslavská?',n:11,u:'medailí',f:'Sedm z nich je zlatých.'},
+{s:'W',q:'S kolika státy sousedí Německo?',n:9,u:'států',f:'My jsme jedním z nich.'},
+{s:'W',q:'S kolika státy sousedí Rusko?',n:14,u:'států',f:'Je to největší země světa.'},
+{s:'D',q:'Kolik kilometrů měřila Svitákova jízda z Kopřivnice do Vídně?',n:328,u:'km',f:'V roce 1898 trvala přes 14 hodin.'},
+{s:'H',q:'Při kolika stupních Celsia taje zlato?',n:1064,u:'°C',f:'Stříbro taje asi o sto stupňů dřív.'}
+);
+TF.push(
+{s:'M',q:'Na vesmírné stanici není žádná gravitace.',v:0,f:'Je tam asi 90 procent té pozemské. Astronauti se vznášejí, protože stanice kolem Země vlastně pořád padá.'},
+{s:'M',q:'Odvrácená strana Měsíce je pořád ve tmě.',v:0,f:'Slunce na ni svítí stejně, jen ji ze Země nevidíme.'},
+{s:'M',q:'V létě je Země blíž Slunci než v zimě.',v:0,f:'Nejblíž je v lednu. Teplo je kvůli sklonu zemské osy.'},
+{s:'M',q:'Blýskání na časy je bouřka, která je moc daleko, než aby bylo slyšet hrom.',v:1,f:'Jde o úplně obyčejné blesky.'},
+{s:'M',q:'Z chladicích věží elektrárny stoupá kouř.',v:0,f:'Je to vodní pára.'},
+{s:'M',q:'Mys Dobré naděje je nejjižnější bod Afriky.',v:0,f:'Nejjižnější je Střelkový mys.'},
+{s:'M',q:'Většina Sahary je písek.',v:0,f:'Většinu tvoří kámen a skály.'},
+{s:'M',q:'Řeka Nil teče na sever.',v:1,f:'Stejně jako třeba Rýn.'},
+{s:'M',q:'Jeden psí rok je vždycky sedm lidských.',v:0,f:'Psi nestárnou rovnoměrně a záleží i na plemeni.'},
+{s:'M',q:'Hroši mají růžové mléko.',v:0,f:'Mléko mají bílé. Červenavá je jen látka, která jim chrání kůži.'},
+{s:'M',q:'Myši mají ze všeho nejradši sýr.',v:0,f:'Přednost dávají sladkému.'},
+{s:'M',q:'Dikobraz umí vystřelovat bodliny.',v:0,f:'Uvolní se až při dotyku.'},
+{s:'M',q:'Základní potravou divokých králíků je mrkev.',v:0,f:'Žerou hlavně zelené rostliny. Mrkev obsahuje hodně cukru.'},
+{s:'M',q:'Kachní kvákání nemá ozvěnu.',v:0,f:'Má, jen ji není vždy dobře slyšet.'},
+{s:'M',q:'Klíšťata na nás padají ze stromů.',v:0,f:'Číhají na rostlinách a chytí se, když jdeme kolem.'},
+{s:'M',q:'Z každé přeříznuté žížaly vzniknou dvě.',v:0,f:'Dorůst umějí jen některé druhy.'},
+{s:'M',q:'Rozkvetlá slunečnice se celý den otáčí za sluncem.',v:0,f:'Otáčejí se jen mladá poupata. Velký květ už kouká jedním směrem.'},
+{s:'M',q:'Krev v žilách je modrá.',v:0,f:'Je tmavě červená, modře vypadá jen přes kůži.'},
+{s:'M',q:'Muži mají o jedno žebro méně než ženy.',v:0,f:'Všichni jich máme 24.'},
+{s:'M',q:'Svaly bolí druhý den kvůli kyselině mléčné.',v:0,f:'Ta se vrátí do normálu asi za hodinu. Bolest má nejspíš na svědomí drobné poškození svalů.'},
+{s:'M',q:'Vatové tyčinky jsou vhodné na čištění zvukovodu.',v:0,f:'Lékařsky nic nepřinášejí a můžou ucho poranit.'},
+{s:'M',q:'Anonymní okno v prohlížeči skryje, co děláte, i před poskytovatelem internetu.',v:0,f:'Poskytovatel ani zaměstnavatel se tím oklamat nedají.'},
+{s:'M',q:'Mokrý telefon nejlépe vysuší rýže.',v:0,f:'Líp poslouží silikagel, a dokonce i kočkolit.'},
+{s:'M',q:'Počítače od Applu nemůžou chytit virus.',v:0,f:'Virů pro ně je méně, ale imunní nejsou.'},
+{s:'M',q:'Paměťová pěna do matrací vznikla v NASA.',v:1,f:'Suchý zip ani teflon ale NASA nevymyslela.'},
+{s:'M',q:'NASA utratila za vývoj vesmírné propisky miliony.',v:0,f:'Firma ji vyvinula za své. NASA pak koupila 400 kusů po šesti dolarech.'},
+{s:'M',q:'Vnější jádro Země je z tekutého kovu.',v:1,f:'Většina zemského nitra ale tekutá není.'},
+{s:'M',q:'Piraně žerou i rostliny.',v:1,f:'Jsou všežravé a na člověka útočí jen vzácně.'},
+{s:'M',q:'Plechovky se dnes vyrábějí hlavně z cínu.',v:0,f:'Cín už v nich není hlavním kovem, zůstal jen v anglickém názvu.'},
+{s:'M',q:'Křik orla ve filmech často patří úplně jinému ptákovi.',v:1,f:'Za orla bělohlavého prý křičí káně rudoocasá.'},
+{s:'A',q:'Papír vymysleli v Číně.',v:1,f:'Uvádí se rok 105.'},
+{s:'A',q:'Toaletní papír poprvé používali v Číně.',v:1,f:'Už v 6. století.'},
+{s:'C',q:'Nejhlubší zatopená propast světa je v Česku.',v:1,f:'Je to Hranická propast na Přerovsku.'},
+{s:'W',q:'Kanada je větší než USA.',v:1,f:'Je druhá největší na světě, hned po Rusku.'},
+{s:'W',q:'V Norsku se platí eurem.',v:0,f:'Mají norskou korunu.'},
+{s:'W',q:'Vatikán je menší než jeden kilometr čtvereční.',v:1,f:'Má jen 0,44 kilometru čtverečního.'},
+{s:'W',q:'Portugalsko má jen jednoho pozemního souseda.',v:1,f:'Je jím Španělsko.'},
+{s:'W',q:'Rakousko sousedí s více státy než Česko.',v:1,f:'Rakousko má osm sousedů, my čtyři.'},
+{s:'O',q:'Emil a Dana Zátopkovi se narodili ve stejný den.',v:1,f:'Oba 19. září 1922.'},
+{s:'O',q:'Věra Čáslavská má víc olympijských zlat než Emil Zátopek.',v:1,f:'Ona sedm, on čtyři.'},
+{s:'Z',q:'Nejrychlejší vodorovný let zvládne netopýr, ne pták.',v:1,f:'Brazilským netopýrům naměřili přes 160 kilometrů za hodinu.'},
+{s:'S',q:'Na Merkuru je ve dne přes 400 stupňů a v noci mrzne.',v:1,f:'V noci tam klesne teplota až k minus 170 stupňům.'},
+{s:'P',q:'Škoda Favorit stála v roce 1989 skoro tři roky průměrné práce.',v:1,f:'Přesně to vycházelo na 33,8 měsíce.'},
+{s:'P',q:'Desítka stála v roce 1989 v každém obchodě jinak.',v:0,f:'Cena byla pevná, 2,50 od Aše až po Košice.'},
+{s:'R',q:'Leonardo DiCaprio dostal Oscara za Titanic.',v:0,f:'Dočkal se až za Revenanta.'},
+{s:'F',q:'Tři oříšky pro Popelku se točily v zimě i v Německu.',v:1,f:'Zimní záběry vznikly v lednu kolem zámku Moritzburg.'},
+{s:'N',q:'Karel a Martin mají svátek ve stejném měsíci.',v:1,f:'Karel 4. a Martin 11. listopadu.'}
+);
+REACT.push(
+{t:'Klepněte, jen když je to HLAVNÍ MĚSTO.',w:1,y:E('PAŘÍŽ ŘÍM OSLO MADRID VARŠAVA BERLÍN LISABON ATÉNY'),n:E('MILÁNO BARCELONA ISTANBUL SYDNEY MNICHOV KRAKOV BRNO JANOV')},
+{t:'Klepněte, jen když je to MĚSÍC V ROCE.',w:1,y:E('LEDEN ÚNOR BŘEZEN DUBEN KVĚTEN SRPEN ŘÍJEN PROSINEC'),n:E('PONDĚLÍ STŘEDA NEDĚLE PÁTEK JARO ZIMA PODZIM SOBOTA')},
+{t:'Klepněte, jen když uvidíte HUDEBNÍ NÁSTROJ.',y:E('🎸:kytara 🎹:klavír 🎻:housle 🎺:trubka 🥁:buben 🎷:saxofon'),n:E('🔨:kladivo 🚲:kolo ⚽:míč 🧦:ponožky 🍎:jablko 📚:knihy ⏰:budík 🏠:dům')},
+{t:'Klepněte, jen když je to SPORT.',y:E('⚽:fotbal 🎾:tenis 🏀:košíková 🏒:hokej 🏓:pingpong 🥊:box ⛷️:lyžování 🏐:odbíjená'),n:E('🍕:pizza 🎻:housle 🛏️:postel 🌻:slunečnice 📺:televize 🧀:sýr 🐱:kočka 🔑:klíč')},
+{t:'Klepněte, jen když slovo ZAČÍNÁ NA K.',w:1,y:E('KOLO KÁVA KLÍČ KUFR KOČKA KNIHA KOLÁČ KABÁT'),n:E('PES STŮL LAMPA HRNEK BOTA VLAK ŽIDLE MÍSA')},
+{t:'Klepněte, jen když má zvíře ČTYŘI NOHY.',w:1,y:E('PES KŮŇ SLON KOČKA ŽÁBA ZAJÍC LEV KRÁVA'),n:E('SLEPICE HAD PAVOUK KAPR ČÁP MRAVENEC HOLUB MOTÝL')}
+);
 const PICS=(()=>{const w=(alt,b)=>({alt,svg:`<svg viewBox="0 0 240 150" role="img" aria-label="${alt}" fill="none" stroke="#12302F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">${b}</svg>`});
 const waves=[...Array(6)].map((_,i)=>`<path d="M88 ${44+i*11}q8 -7 16 0t16 0t16 0t16 0"/>`).join('');
 const holes=[...Array(10)].map((_,i)=>{const t=(-60+i*30)*Math.PI/180;return`<circle cx="${(120+24*Math.cos(t)).toFixed(1)}" cy="${(92+24*Math.sin(t)).toFixed(1)}" r="4.6" fill="#fff" stroke-width="2.5"/>`}).join('');
@@ -701,12 +983,20 @@ konvice:w('Smaltovaná konvice s puntíky',`<path d="M174 66c34-10 40 44 2 50" s
 zehlicka:w('Stará železná žehlička',`<path d="M78 62V42M168 62V42"/><path d="M66 38h114" stroke="#12302F" stroke-width="18"/><path d="M66 38h114" stroke="#D99A5B" stroke-width="10"/><path d="M28 118c10-36 40-56 78-56h90a10 10 0 0 1 10 10v46z" fill="#6E8583"/><path d="M22 118h190v16H22z" fill="#C9D6D8"/><path d="M96 92h84" stroke="#F5B82E" stroke-width="6"/>`),
 destnik:w('Otevřený pruhovaný deštník',`<path d="M120 20V8M120 72v52c0 20 28 20 28 2" stroke-width="6"/><path d="M36 78c4-36 40-58 84-58s80 22 84 58c-10-10-22-10-30 0-8-10-20-10-28 0-7-10-19-10-26 0-7-10-19-10-26 0-8-10-20-10-28 0-8-10-20-10-30 0z" fill="#0B5A6B"/><path d="M94 78c0-28 10-46 26-58 16 12 26 30 26 58-7-10-19-10-26 0-7-10-19-10-26 0z" fill="#F5B82E"/>`),
 kolo:w('Skládací jízdní kolo',`<circle cx="68" cy="104" r="34" fill="#fff"/><circle cx="174" cy="104" r="34" fill="#fff"/><path d="M68 104h40l58-34M108 104 92 44M174 104l-16-68" stroke="#A12A52" stroke-width="8"/><path d="M78 42h30" stroke-width="10"/><path d="M142 34c10-6 20-4 26 4" stroke-width="7"/><circle cx="108" cy="104" r="9" fill="#F5B82E"/><path d="M108 104l12 16M112 121h16"/>`),
-hodiny:w('Nástěnné hodiny s kyvadlem',`<path d="M84 34 120 8l36 26z" fill="#B5713A"/><rect x="84" y="34" width="72" height="102" rx="4" fill="#D99A5B"/><circle cx="120" cy="64" r="25" fill="#F5E6BE"/><path d="M120 64V48M120 64l10 7"/><circle cx="120" cy="64" r="3" fill="#12302F"/><path d="M100 96h40v32h-40z" fill="#12302F"/><path d="M120 96l6 18" stroke="#F5B82E"/><circle cx="127" cy="117" r="7" fill="#F5B82E" stroke="none"/>`)
+hodiny:w('Nástěnné hodiny s kyvadlem',`<path d="M84 34 120 8l36 26z" fill="#B5713A"/><rect x="84" y="34" width="72" height="102" rx="4" fill="#D99A5B"/><circle cx="120" cy="64" r="25" fill="#F5E6BE"/><path d="M120 64V48M120 64l10 7"/><circle cx="120" cy="64" r="3" fill="#12302F"/><path d="M100 96h40v32h-40z" fill="#12302F"/><path d="M120 96l6 18" stroke="#F5B82E"/><circle cx="127" cy="117" r="7" fill="#F5B82E" stroke="none"/>`),
+mobil:w('Starý mobilní telefon s anténou',`<path d="M98 36V8" stroke-width="9"/><rect x="86" y="30" width="68" height="112" rx="12" fill="#2F4A49"/><rect x="97" y="42" width="46" height="32" rx="4" fill="#BFE0DC"/><g fill="#F5E6BE" stroke-width="2.5"><rect x="97" y="84" width="11" height="9" rx="2"/><rect x="114.500" y="84" width="11" height="9" rx="2"/><rect x="132" y="84" width="11" height="9" rx="2"/><rect x="97" y="100" width="11" height="9" rx="2"/><rect x="114.500" y="100" width="11" height="9" rx="2"/><rect x="132" y="100" width="11" height="9" rx="2"/><rect x="97" y="116" width="11" height="9" rx="2"/><rect x="114.500" y="116" width="11" height="9" rx="2"/><rect x="132" y="116" width="11" height="9" rx="2"/></g>`),
+sluchatka:w('Velká sluchátka',`<path d="M58 96C50 6 190 6 182 96" stroke-width="12"/><path d="M58 96C50 6 190 6 182 96" stroke="#F5B82E" stroke-width="5"/><rect x="42" y="82" width="32" height="54" rx="14" fill="#A12A52"/><rect x="166" y="82" width="32" height="54" rx="14" fill="#A12A52"/><path d="M74 92v34M166 92v34" stroke-width="7"/>`),
+ovladac:w('Herní ovladač s křížem a tlačítky',`<path d="M70 44h100c30 0 42 36 44 66 1 24-24 30-38 10l-10-16H74l-10 16c-14 20-39 14-38-10 2-30 14-66 44-66z" fill="#0B5A6B"/><path d="M76 62v28M62 76h28" stroke="#F5E6BE" stroke-width="10"/><circle cx="162" cy="64" r="7" fill="#F5B82E"/><circle cx="178" cy="78" r="7" fill="#A12A52"/><circle cx="146" cy="78" r="7" fill="#fff"/><circle cx="162" cy="92" r="7" fill="#D99A5B"/><path d="M112 72h16" stroke-width="6"/>`),
+skateboard:w('Skateboard',`<path d="M30 62c14 0 14 18 32 18h116c18 0 18-18 32-18" stroke-width="16"/><path d="M30 62c14 0 14 18 32 18h116c18 0 18-18 32-18" stroke="#A12A52" stroke-width="8"/><path d="M76 88v12M164 88v12" stroke-width="8"/><circle cx="66" cy="110" r="13" fill="#F5B82E"/><circle cx="88" cy="110" r="13" fill="#F5B82E"/><circle cx="154" cy="110" r="13" fill="#F5B82E"/><circle cx="176" cy="110" r="13" fill="#F5B82E"/>`),
+zarovka:w('Žárovka',`<path d="M98 100c0-16-24-24-24-52a46 46 0 0 1 92 0c0 28-24 36-24 52z" fill="#FBE3A0"/><path d="M108 98 102 58l12 8 6-10 6 10 12-8-6 40" stroke="#D07A12"/><path d="M98 100h44v26H98z" fill="#C9D6D8"/><path d="M98 113h44"/><path d="M108 126h24l-6 12h-12z" fill="#12302F"/>`),
+balon:w('Horkovzdušný balon',`<path d="M120 4c34 0 56 22 56 50 0 24-24 40-36 54h-40C88 94 64 78 64 54c0-28 22-50 56-50z" fill="#A12A52"/><path d="M120 4c14 10 22 28 22 50 0 24-8 40-12 54h-20c-4-14-12-30-12-54 0-22 8-40 22-50z" fill="#F5B82E"/><path d="M104 108l4 16M136 108l-4 16"/><path d="M104 124h32l-4 20h-24z" fill="#D99A5B"/>`),
+bryle:w('Brýle',`<circle cx="76" cy="84" r="34" fill="#DDF0F0" stroke-width="8"/><circle cx="164" cy="84" r="34" fill="#DDF0F0" stroke-width="8"/><path d="M110 78c6-8 14-8 20 0M42 76 28 52M198 76l14-24" stroke-width="8"/><path d="M60 78l14-14M148 78l14-14" stroke="#fff"/>`),
+zvon:w('Velký zvon',`<path d="M104 18h32v14h-32z" fill="#9A6432"/><path d="M120 32c30 0 36 26 40 54 2 16 10 24 18 32H62c8-8 16-16 18-32 4-28 10-54 40-54z" fill="#D9A92B"/><path d="M84 88h72" stroke="#9A6432"/><path d="M56 118h128" stroke-width="8"/><circle cx="120" cy="132" r="9" fill="#12302F"/>`)
 }})();
 // pexeso: obrázek, jméno, zajímavost
-const PXS=[['valcha','Valcha','Prádlo se na ní drhlo mýdlem.'],['telefon','Telefon s ciferníkem','Na pevnou linku se kdysi čekalo i roky, a tak se chodilo volat k sousedům.'],['mlynek','Mlýnek na kávu','Semletá káva padala do šuplíčku.'],['petrolejka','Petrolejka','Lidem svítila, než zavedli elektřinu.'],['kazeta','Kazeta','Na jednu se vešla třeba hodina hudby z rádia.'],['gramofon','Gramofon','Desky se dnes zase vracejí do módy.'],['hribek','Hříbek na štupování','Děravé ponožky se kdysi nevyhazovaly.'],['bandaska','Bandaska','Chodilo se s ní pro čerstvé mléko.'],['radio','Rádio','Rodina kolem něj sedávala jako dnes u televize.'],['budik','Budík','Každý večer se musel natáhnout klíčkem.'],['psaci','Psací stroj','Překlepy se opravovaly bílým lakem.'],['televize','Televize','Program se přepínal otočením knoflíku.'],['foto','Fotoaparát','Na film se vešlo 36 fotek a pak se čekalo na vyvolání.'],['kufr','Kufr','Kolečka neměl, musel se poctivě nést.'],['kaca','Káča','Kdo zapumpoval víc, tomu se točila déle.'],['konvice','Konvice','Smaltovaná vydržela celé generace, jen občas oprýskala.'],['zehlicka','Žehlička','Ta železná vážila i několik kilo.'],['destnik','Deštník','Deštníkář ho uměl i opravit.'],['kolo','Skládačka','Skládací kolo se vešlo i do kufru auta.'],['hodiny','Kyvadlové hodiny','V tichém bytě bylo slyšet každé tiknutí.']];
+const PXS=[['valcha','Valcha','Prádlo se na ní drhlo mýdlem.'],['telefon','Telefon s ciferníkem','Na pevnou linku se kdysi čekalo i roky, a tak se chodilo volat k sousedům.'],['mlynek','Mlýnek na kávu','Semletá káva padala do šuplíčku.'],['petrolejka','Petrolejka','Lidem svítila, než zavedli elektřinu.'],['kazeta','Kazeta','Na jednu se vešla třeba hodina hudby z rádia.'],['gramofon','Gramofon','Desky se dnes zase vracejí do módy.'],['hribek','Hříbek na štupování','Děravé ponožky se kdysi nevyhazovaly.'],['bandaska','Bandaska','Chodilo se s ní pro čerstvé mléko.'],['radio','Rádio','Rodina kolem něj sedávala jako dnes u televize.'],['budik','Budík','Každý večer se musel natáhnout klíčkem.'],['psaci','Psací stroj','Překlepy se opravovaly bílým lakem.'],['televize','Televize','Program se přepínal otočením knoflíku.'],['foto','Fotoaparát','Na film se vešlo 36 fotek a pak se čekalo na vyvolání.'],['kufr','Kufr','Kolečka neměl, musel se poctivě nést.'],['kaca','Káča','Kdo zapumpoval víc, tomu se točila déle.'],['konvice','Konvice','Smaltovaná vydržela celé generace, jen občas oprýskala.'],['zehlicka','Žehlička','Ta železná vážila i několik kilo.'],['destnik','Deštník','Deštníkář ho uměl i opravit.'],['kolo','Skládačka','Skládací kolo se vešlo i do kufru auta.'],['hodiny','Kyvadlové hodiny','V tichém bytě bylo slyšet každé tiknutí.'],['mobil','Mobil s anténou','První mobilní telefon ukázala Motorola v roce 1973.'],['sluchatka','Sluchátka','Sousedé je mají nejradši.'],['ovladac','Herní ovladač','Kdo prohrává, tvrdí, že má rozbitý ovladač.'],['skateboard','Skateboard','Prkno na čtyřech kolečkách.'],['zarovka','Žárovka','Edison ji proslavil v roce 1879.'],['balon','Horkovzdušný balon','Bratři Montgolfierové s ním uspěli v roce 1783.'],['bryle','Brýle','První se objevily v Itálii ve 13. století.'],['zvon','Zvon','Největší český zvon se jmenuje Zikmund.']];
 'use strict';
-const app=document.getElementById('app'),VER=6,PRE='pametnici-kviz-cz-';
+const app=document.getElementById('app'),VER=7,PRE='pametnici-kviz-cz-';
 const store={get(k){try{return JSON.parse(localStorage.getItem('pam_'+k))}catch(e){return null}},set(k,v){try{v==null?localStorage.removeItem('pam_'+k):localStorage.setItem('pam_'+k,JSON.stringify(v))}catch(e){}}};
 const NB=t=>t.replace(/(^|[ „(])([kszvouiaKSZVOUIA]) /g,'$1$2\u00a0').replace(/(\d) (\d{3}|bod|Kč)/g,'$1\u00a0$2');
 const h=(tag,p,...kids)=>{const e=document.createElement(tag);for(const k in p||{}){const v=p[k];if(v==null||v===false)continue;if(k.startsWith('on'))e[k]=v;else if(k==='svg')e.innerHTML=v;else e.setAttribute(k,v===true?'':v)}for(const c of kids.flat(3))if(c!=null&&c!==false)e.append(typeof c==='string'?NB(c):c);return e};
@@ -722,7 +1012,7 @@ const MODES={
   tipni:{n:'Tipni si',d:'Všichni tipují číslo. Body bere ten, kdo je blíž.',w:['tip','tipy','tipů'],k:'E',t:[4,8,16]},
   pravda:{n:'Pravda, nebo lež',d:'Rychlá tvrzení. Odpovídá se najednou.',w:['tvrzení','tvrzení','tvrzení'],k:'T',t:[6,12,24],time:1},
   postreh:{n:'Postřeh',d:'Klepněte na správný obrázek dřív než soupeř.',w:['kolo','kola','kol'],k:'R',t:[3,6,10],time:1},
-  pexeso:{n:'Pexeso',d:'Hledejte dvojice starých věcí. Kdo najde, hraje dál.',w:['dvojice','dvojice','dvojic'],t:[6,10,14]},
+  pexeso:{n:'Pexeso',d:'Hledejte dvojice věcí z dřívějška i z dneška. Kdo najde, hraje dál.',w:['dvojice','dvojice','dvojic'],t:[6,10,14]},
 };
 /* nastavení: běžná hra = OPT0 */
 const OPT0={len:1,era:0,ans:4,steal:1,hint:1,speed:1,calm:1,dbl:1,lead:0,mix:'QTER'};
@@ -864,7 +1154,7 @@ function flip(p,a){
 }
 function send(a,p){a.r=S.r;a.id=S.id;if(mode==='guest')tx({t:'act',a});else if(mode==='local')act(p==null?0:p,a);else act(me,a,mem)}
 function changed(){
-  if(mode==='local')store.set('local6',S.phase==='end'?null:S);
+  if(mode==='local')store.set('local7',S.phase==='end'?null:S);
   if(mode==='host'){saveHost();sendState()}
   render();
 }
@@ -920,7 +1210,7 @@ function skipAway(){ // všichni proti všem: kdo se nevrátí, toho tah hra př
 setInterval(skipAway,1000);
 const later=(ms,f)=>{const g=net.gen;setTimeout(()=>{if(g===net.gen)f()},ms)};
 const setMsg=m=>{if(net.msg!==m){net.msg=m;render()}};
-function saveHost(){store.set('host6',{code:net.code,my,cfg,S,slots:net.slots.map(s=>({side:s.side,mem:s.mem,token:s.token,pl:s.pl})),at:Date.now()})}
+function saveHost(){store.set('host7',{code:net.code,my,cfg,S,slots:net.slots.map(s=>({side:s.side,mem:s.mem,token:s.token,pl:s.pl})),at:Date.now()})}
 
 function hostStart(code,resumed){
   const f=cfg.team===2?3:cfg.team?(cfg.phones===4?4:2):1;stopNet();mode='host';me=0;mem=f===4?0:-1;net.code=code||newCode(f);if(!resumed||!net.slots.length)net.slots=newSlots(f);
@@ -966,7 +1256,7 @@ function startOnline(){
 }
 function guestStart(code){
   const fails=net.fails;stopNet();net.fails=fails;mode='guest';net.code=code;if(me==null){me=1;mem=-1}
-  net.token=net.token||rnd();store.set('guest6',{code,my,token:net.token,at:Date.now()});
+  net.token=net.token||rnd();store.set('guest7',{code,my,token:net.token,at:Date.now()});
   const g=net.gen,p=net.peer=new peerjs.Peer(opts()),mine=()=>g===net.gen;
   const retry=(msg,ms=3000)=>{if(!mine())return;net.ok=false;net.fails++;net.gen++;const g2=net.gen;try{p.destroy()}catch(e){}net.msg=msg;render();setTimeout(()=>{if(g2===net.gen)guestStart(code)},ms)};
   const timer=setTimeout(()=>retry(net.fails>=2?'Zařízení se nedaří spojit. Zkuste vypnout nebo zapnout Wi-Fi.':'Spojuji se, chvilku strpení…',500),13000);
@@ -978,7 +1268,7 @@ function guestStart(code){
       if(m.t==='lobby'&&Array.isArray(m.seats)){clearTimeout(timer);net.ok=true;net.fails=0;net.msg='';net.lobby=m.seats.slice(0,2).map(t=>(Array.isArray(t)?t:[]).slice(0,MAXALL).map(x=>typeof x==='string'?x.slice(0,20):''));render()}
       if(m.t==='state'&&validState(m.s)&&Number.isInteger(m.side)&&m.side>=0&&m.side<m.s.names.length&&[-1,0,1,2,3].includes(m.mem)){clearTimeout(timer);me=m.side;mem=m.mem;const was=net.ok;net.ok=true;net.fails=0;net.msg='';S=m.s;screen='game';render(!was)}
       if(m.t==='full'||m.t==='old'){clearTimeout(timer);net.gen++;p.destroy();net.ok=false;net.dead=true;setMsg(m.t==='full'?'Tahle hra už je plná.':'Hra má novější verzi. Obnovte prosím stránku.');}
-      if(m.t==='bye'){clearTimeout(timer);store.set('guest6',null);net.gen++;p.destroy();net.ok=false;net.dead=true;setMsg(four()?'Zakladatel hru ukončil.':'Soupeř hru ukončil.')}
+      if(m.t==='bye'){clearTimeout(timer);store.set('guest7',null);net.gen++;p.destroy();net.ok=false;net.dead=true;setMsg(four()?'Zakladatel hru ukončil.':'Soupeř hru ukončil.')}
     });
     c.on('close',()=>{clearTimeout(timer);retry('Spojení vypadlo. Připojuji se znovu…',1500)});
   });
@@ -1021,7 +1311,7 @@ const pl3=(n,w)=>n+' '+(n===1?w[0]:n>=2&&n<=4?w[1]:w[2]);
 const list2=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' a '+a[a.length-1];
 function leave(){
   if(S&&S.phase!=='end'&&!confirm('Opravdu chcete hru ukončit?'))return;
-  tx({t:'bye'});if(mode==='host')store.set('host6',null);if(mode==='guest')store.set('guest6',null);if(mode==='local')store.set('local6',null);
+  tx({t:'bye'});if(mode==='host')store.set('host7',null);if(mode==='guest')store.set('guest7',null);if(mode==='local')store.set('local7',null);
   const n=net.gen;setTimeout(()=>{if(n===net.gen)stopNet()},150);mode=null;me=null;mem=-1;S=null;net.token=null;net.lobby=null;net.ok=false;clearHash();stopSpeech();go('home');
 }
 function field(id,label,v,x){return h('div',{},h('label',{for:id},label),h('input',Object.assign({id,value:v||'',maxlength:14,autocomplete:'off',autocapitalize:'words',enterkeyhint:'done'},x||{})))}
@@ -1088,7 +1378,7 @@ function tune(again){
 const PRESETS=[['2 starší × 2 mladší',[[0,0],[1,1]]],['1 starší × 3 mladší',[[0],[1,1,1]]],['2 starší × 3 mladší',[[0,0],[1,1,1]]],['Starší s mladším × 2 mladší',[[0,1],[1,1]]],['Smíšené × smíšené',[[0,1],[0,1]]]];
 const V={
 home(){
-  const hs=store.get('host6'),lg=store.get('local6'),fresh=hs&&hs.S&&validState(hs.S)&&hs.S.phase!=='end'&&Date.now()-hs.at<6*36e5;
+  const hs=store.get('host7'),lg=store.get('local7'),fresh=hs&&hs.S&&validState(hs.S)&&hs.S.phase!=='end'&&Date.now()-hs.at<6*36e5;
   return[tools(),
   h('div',{class:'tv'},h('div',{svg:'<svg class="ant" viewBox="0 0 180 66" fill="none" stroke="#12302F" stroke-width="4" stroke-linecap="round"><path d="M88 64 34 10M92 64l54-54"/><circle cx="32" cy="8" r="6" fill="#F5B82E"/><circle cx="148" cy="8" r="6" fill="#F5B82E"/></svg>'}),
     h('div',{class:'screen'},h('h1',{tabindex:-1},'Pamětníci'),h('p',{},'Hra pro dvě generace')),h('div',{class:'knobs','aria-hidden':'true'},h('i'),h('i'),h('b'))),
@@ -1135,7 +1425,7 @@ join(){
   const f=fmtOf(c);let side=1;groups=[f===2?getTeams()[1]:clean([store.get('my')],[{}])];
   const save=()=>{if(f===2)store.set('tms',[getTeams()[0],groups[0]]);else store.set('my',groups[0][0])},again=read=>{if(!read)readNames();save();go('join')};
   return[tools(link('Zpět',()=>{jcode='';clearHash();go('home')})),h('form',{class:'stack',onsubmit(e){e.preventDefault();readNames();save();nameAll(f===1?1:f===2?3:Math.floor(Math.random()*90)+9);
-    my=f===2?groups[0]:groups[0][0];const g=store.get('guest6');net.token=g&&g.code===c?g.token:null;net.side=side;me=null;S=null;net.lobby=null;net.fails=0;screen='wait';guestStart(c);render(true)}},
+    my=f===2?groups[0]:groups[0][0];const g=store.get('guest7');net.token=g&&g.code===c?g.token:null;net.side=side;me=null;S=null;net.lobby=null;net.fails=0;screen='wait';guestStart(c);render(true)}},
   head(f===1?'Soupeř vás zve ke hře':f===3?'Pozvánka do hry všichni proti všem':'Pozvánka do týmové hry'),f===2&&h('p',{},'Na tomhle telefonu hraje celý váš tým.'),
   f===4&&seg('Ke komu se přidáte?',[[TEAMS[0]+' (zakladatel)',0],[TEAMS[1],1]],side,x=>side=x),
   box(0,f===2?TEAMS[1]:'',f>=3?'cx':'c1',f===2,again),h('button',{class:'btn main'},'Připojit se'))]},
@@ -1340,7 +1630,7 @@ function render(focus){
 function hashCode(){const m=/^#hra=(\d{6})$/.exec(location.hash);return m?m[1]:''}
 function boot(){
   root.dataset.size=store.get('size')||0;
-  const c=hashCode(),g=store.get('guest6'),ct=store.get('cats');
+  const c=hashCode(),g=store.get('guest7'),ct=store.get('cats');
   if(Array.isArray(ct)&&ct.length>1&&ct.every(i=>i in CATS))cfg.cats=ct;
   cfg.team=[0,1,2].includes(store.get('team'))?store.get('team'):0;const op=Object.assign({},OPT0,store.get('opt'));if(okOpt(op))cfg.opt=op;
   if(c&&g&&g.my&&g.code===c&&Date.now()-g.at<6*36e5){my=g.my;net.token=g.token;screen='wait';guestStart(c);render(true)}
