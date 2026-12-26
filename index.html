@@ -619,7 +619,7 @@ EST.push(
 {q:'Kolik kilometrů za hodinu zhruba letí zvuk vzduchem?',n:1235,u:'km/h',f:'Proto hrom slyšíme později, než vidíme blesk. Tři sekundy jsou asi kilometr.'},
 {q:'Ve kterém roce začala vysílat televize Nova?',n:1994,y:1,f:'Byla to první soukromá celoplošná televize u nás.'},
 {q:'Ve kterém roce vznikl YouTube?',n:2005,y:1,f:'Dnes na něj lidé nahrají každou minutu stovky hodin videa.'},
-{q:'Ve kterém roce vyšla v Anglii první kniha o Harrym Potterovi?',n:1997,y:1,f:'Rukopis předtím několik nakladatelství odmítlo.'},
+{c:10,q:'Ve kterém roce vyšla v Anglii první kniha o Harrym Potterovi?',n:1997,y:1,f:'Rukopis předtím několik nakladatelství odmítlo.'},
 {q:'Kolik pozemských dní trvá rok na Marsu?',n:687,u:'dní',f:'Narozeniny by tam byly jednou za necelé dva roky.'},
 {q:'Kolik mléčných zubů má dítě?',n:20,u:'zubů',f:'Dospělý jich má i se zuby moudrosti 32.'},
 {q:'Kolik karet se používá na kanastu?',n:108,u:'karet',f:'Jsou to dva balíčky po 52 kartách a čtyři žolíci.'},
@@ -960,6 +960,131 @@ REACT.push(
 {t:'Klepněte, jen když slovo ZAČÍNÁ NA K.',w:1,y:E('KOLO KÁVA KLÍČ KUFR KOČKA KNIHA KOLÁČ KABÁT'),n:E('PES STŮL LAMPA HRNEK BOTA VLAK ŽIDLE MÍSA')},
 {t:'Klepněte, jen když má zvíře ČTYŘI NOHY.',w:1,y:E('PES KŮŇ SLON KOČKA ŽÁBA ZAJÍC LEV KRÁVA'),n:E('SLEPICE HAD PAVOUK KAPR ČÁP MRAVENEC HOLUB MOTÝL')}
 );
+
+CATS.push('Harry Potter','Pán prstenů');
+BANK.push(
+{s:'HC',c:10,q:'Do které koleje patří Harry Potter?',a:['Nebelvír','Zmijozel','Mrzimor','Havraspár'],f:'Moudrý klobouk u něj zvažoval i Zmijozel.'},
+{s:'HC',c:10,q:'Jak se jmenuje Harryho sova?',a:['Hedvika','Prašivka','Křivonožka','Klofan'],f:'Prašivka je Ronova krysa a Křivonožka Hermionin kocour.'},
+{s:'HC',c:10,q:'Jak se jmenuje kouzelnický sport na košťatech?',a:['Famfrpál','Obrtlá','Letax','Mrzimor'],f:'V angličtině se mu říká quidditch.'},
+{s:'HW',c:10,q:'Na jakém postu hraje Harry famfrpál?',a:['Chytač','Brankář','Střelec','Odrážeč'],f:'Honí malou Zlatonku. Když ji chytí, zápas končí.'},
+{s:'HC',c:10,q:'Co je Klofan, kterého má rád Hagrid?',a:['Hipogryf','Drak','Kentaur','Domácí skřítek'],f:'Uletěl na něm Sirius Black.'},
+{s:'HC',c:10,q:'Které zvíře patří Hermioně?',a:['Kocour Křivonožka','Krysa Prašivka','Sova Hedvika','Pes Tesák'],f:'Pes Tesák je Hagridův.'},
+{s:'HC',c:10,q:'Kdo je ředitelem Bradavic, když tam Harry nastoupí?',a:['Brumbál','Snape','Hagrid','Popletal'],f:'V angličtině se jmenuje Dumbledore.'},
+{s:'HW',c:10,q:'Ze kterého nástupiště jezdí vlak do Bradavic?',a:['Devět a tři čtvrtě','Sedm a půl','Deset a čtvrt','Třináct'],f:'Najdete ho na londýnském nádraží King’s Cross.'},
+{s:'HC',c:10,q:'Jak kouzelníci říkají lidem bez kouzel?',a:['Mudlové','Smrtijedi','Bystrozorové','Mozkomoři'],f:'V angličtině je to muggles.'},
+{s:'HW',c:10,q:'Jaké zvíře má ve znaku Zmijozel?',a:['Hada','Lva','Jezevce','Orla'],f:'Lev patří Nebelvíru.'},
+{s:'HW',c:10,q:'Která kolej má ve znaku jezevce?',a:['Mrzimor','Nebelvír','Zmijozel','Havraspár'],f:'Její barvy jsou žlutá a černá.'},
+{s:'HC',c:10,q:'Co hlídal trojhlavý pes Chloupek?',a:['Kámen mudrců','Ohnivý pohár','Moudrý klobouk','Neviditelný plášť'],f:'Dřív patřil Hagridovi.'},
+{s:'HK',c:10,q:'Kdo je Dobby?',a:['Domácí skřítek','Školní duch','Drak','Učitel'],f:'Svobodu mu přinesla obyčejná ponožka.'},
+{s:'HK',c:10,q:'Jaký předmět učí profesorka Prýtová?',a:['Bylinkářství','Jasnovidectví','Přeměňování','Dějiny čar a kouzel'],f:'Vede také kolej Mrzimor.'},
+{s:'HK',c:10,q:'Čím je zvláštní učitel dějin čar a kouzel?',a:['Je to duch','Je to vlkodlak','Je to kentaur','Je to obr'],f:'Jmenuje se profesor Binns.'},
+{s:'HK',c:10,q:'Který učitel je vlkodlak?',a:['Remus Lupin','Severus Snape','Zlatoslav Lockhart','Profesor Kratiknot'],f:'Učil obranu proti černé magii ve třetím ročníku.'},
+{s:'HK',c:10,q:'V jaké zvíře se umí proměnit Sirius Black?',a:['V psa','V jelena','V krysu','V kočku'],f:'Je to Harryho kmotr.'},
+{s:'HA',c:10,q:'Jakou podobu má Harryho Patron?',a:['Jelen','Vydra','Labuť','Fénix'],f:'Vydra patří Hermioně. Ron má teriéra.'},
+{s:'HA',c:10,q:'Čí Patron má podobu laně?',a:['Severuse Snapea','Albuse Brumbála','Hermiony Grangerové','Rona Weasleyho'],f:'Brumbálův Patron je fénix.'},
+{s:'HW',c:10,q:'Co ukazuje zrcadlo z Erisedu?',a:['Největší přání','Budoucnost','Skutečný věk','Nepřátele'],f:'Brumbál do něj ukryl Kámen mudrců.'},
+{s:'HW',c:10,q:'K čemu slouží kouzelný prášek letax?',a:['K cestování krbem','K létání na koštěti','K neviditelnosti','K hojení ran'],f:'Krby musí být navzájem propojené.'},
+{s:'HW',c:10,q:'Kdo vytvořil Pobertův plánek?',a:['Harryho otec s kamarády','Dvojčata Weasleyova','Brumbál','Hagrid'],f:'Byli tehdy ještě studenti Bradavic.'},
+{s:'HW',c:10,q:'Co NEPATŘÍ mezi tři relikvie smrti?',a:['Ohnivý pohár','Bezová hůlka','Kámen vzkříšení','Neviditelný plášť'],f:'Ohnivý pohár vybírá šampiony do turnaje.'},
+{s:'HW',c:10,q:'Kdo zabil Voldemortova hada?',a:['Neville Longbottom','Harry Potter','Ron Weasley','Severus Snape'],f:'Použil k tomu Nebelvírův meč.'},
+{s:'HC',c:10,q:'Jak se jmenuje kouzelnická vesnice u Bradavic?',a:['Prasinky','Hobitín','Kruval','Obrtlá'],f:'Anglicky Hogsmeade. Staví tam Bradavický expres.'},
+{s:'HC',c:10,q:'Jaké je původní jméno lorda Voldemorta?',a:['Tom Raddle','Petr Pettigrew','Lucius Malfoy','Argus Filch'],f:'V angličtině se jmenuje Tom Riddle.'},
+{s:'HA',c:10,q:'Kdo hrál ve filmech Harryho Pottera?',a:['Daniel Radcliffe','Rupert Grint','Tom Felton','Robert Pattinson'],f:'Rupert Grint hrál Rona a Tom Felton Draca Malfoye.'},
+{s:'HA',c:10,q:'Kdo hrál ve filmech Hermionu?',a:['Emma Watson','Bonnie Wright','Keira Knightley','Scarlett Johansson'],f:'Bonnie Wright hrála Ginny Weasleyovou.'},
+{s:'HA',c:10,q:'Kdo hrál profesora Snapea?',a:['Alan Rickman','Gary Oldman','Ralph Fiennes','Jason Isaacs'],f:'Gary Oldman hrál Siriuse Blacka.'},
+{s:'HA',c:10,q:'Která herečka hrála profesorku McGonagallovou?',a:['Maggie Smith','Judi Dench','Helen Mirren','Meryl Streep'],f:'Patron její postavy je mourovatá kočka.'},
+{s:'HW',c:10,q:'Kdo napsal knihy o Harrym Potterovi?',a:['J. K. Rowlingová','Astrid Lindgrenová','Agatha Christie','Enid Blytonová'],f:'Přeložené jsou do více než 80 jazyků.'},
+{s:'HN',c:10,q:'Jak se měl Harry Potter původně jmenovat česky?',a:['Jindra Hrnčíř','Honza Kotlík','Karel Čáry','Petr Kouzelník'],f:'Překladatelé Medkovi nakonec nechali původní jméno.'},
+{s:'HK',c:10,q:'Jaké zvíře má Neville Longbottom?',a:['Ropuchu','Krysu','Papouška','Ještěrku'],f:'Jmenuje se Trevor.'},
+{s:'HC',c:10,q:'Kde Harry spal u tety a strýce Dursleyových?',a:['V přístěnku pod schody','Na půdě','Ve sklepě','V garáži'],f:'Dursleyovi bydlí v Zobí ulici.'},
+{s:'HC',c:10,q:'K čemu je kouzlo Alohomora?',a:['Odemyká','Zhasíná světlo','Nadnáší předměty','Léčí rány'],f:'Předměty nadnáší Wingardium Leviosa.'},
+{s:'HC',c:10,q:'Které kouzlo rozsvítí hůlku?',a:['Lumos','Accio','Alohomora','Expelliarmus'],f:'Expelliarmus naopak soupeře odzbrojí.'},
+{s:'HC',c:10,q:'Čím se platí v kouzelnickém světě?',a:['Galeony, srpce a svrčky','Tolary, groše a halíře','Dukáty, pence a centy','Jantarem a perlami'],f:'Peníze kouzelníkům hlídá banka Gringottových.'},
+{s:'HW',c:10,q:'Co je Azkaban?',a:['Vězení','Škola','Nemocnice','Banka'],f:'Utekl z něj Sirius Black.'},
+{s:'HK',c:10,q:'Co s vámi udělá mnoholičný lektvar?',a:['Změní vás v někoho jiného','Zneviditelní vás','Uspí vás','Omladí vás'],f:'Díky němu se falešný Pošuk Moody vydával za učitele.'},
+{s:'LW',c:11,q:'Kdo nesl Prsten do Mordoru?',a:['Frodo Pytlík','Pipin Bral','Bilbo Pytlík','Smíšek Brandorád'],f:'Prsten zdědil po Bilbovi.'},
+{s:'LW',c:11,q:'Kdo napsal Pána prstenů?',a:['J. R. R. Tolkien','C. S. Lewis','Jules Verne','Karel May'],f:'Byl to jazykovědec a učil na univerzitě.'},
+{s:'LW',c:11,q:'Kdo natočil filmového Pána prstenů?',a:['Peter Jackson','Steven Spielberg','James Cameron','George Lucas'],f:'Za třetí díl dostal Oscara za režii.'},
+{s:'LW',c:11,q:'Ve které zemi se natáčel Pán prstenů?',a:['Na Novém Zélandu','V Irsku','Na Islandu','V Kanadě'],f:'Hlavní natáčení trvalo víc než rok.'},
+{s:'LW',c:11,q:'Čím byl Sam Křepelka, než vyrazil s Frodem?',a:['Zahradník','Kovář','Hostinský','Mlynář'],f:'Froda nakonec nesl do kopce na zádech.'},
+{s:'LW',c:11,q:'Kdo je ve Společenstvu Prstenu trpaslík?',a:['Gimli','Legolas','Pipin','Boromir'],f:'Nejradši bojuje sekerou.'},
+{s:'LT',c:11,q:'Jakou zbraň používá elf Legolas?',a:['Luk','Sekeru','Kladivo','Prak'],f:'Je synem lesního krále Thranduila.'},
+{s:'LC',c:11,q:'Jak se Glum jmenoval, než mu Prsten zničil život?',a:['Sméagol','Gríma','Théoden','Elrond'],f:'Prsten měl u sebe asi 500 let.'},
+{s:'LC',c:11,q:'Jak Glum říká svému Prstenu?',a:['Milášek','Mazlíček','Sluníčko','Zlatíčko'],f:'Hádá se kvůli němu i sám se sebou.'},
+{s:'LW',c:11,q:'Kde jedině se dal Prsten zničit?',a:['V Hoře osudu','V Morii','V Roklince','V Helmově žlebu'],f:'Sauron ho tam kdysi i vykoval.'},
+{s:'LW',c:11,q:'Kdo vyrobil Prsten, který vládne ostatním?',a:['Sauron','Saruman','Gandalf','Elrond'],f:'Saruman je čaroděj, který Prsten jen chtěl.'},
+{s:'LW',c:11,q:'Který čaroděj zradil?',a:['Saruman','Gandalf','Radagast','Merlin'],f:'Jeho pevnost zaplavili enti.'},
+{s:'LC',c:11,q:'Kdo jsou enti?',a:['Pastýři stromů','Obří pavouci','Vodní víly','Lidé z hor'],f:'Myslí i mluví hodně pomalu.'},
+{s:'LW',c:11,q:'Kdo je Odula?',a:['Obří pavoučice','Elfí královna','Frodova teta','Kobyla krále Théodena'],f:'Froda omráčila jedem, Sam ji zranil.'},
+{s:'LC',c:11,q:'Kdo bydlí v Kraji?',a:['Hobiti','Elfové','Trpaslíci','Skřeti'],f:'Je to klidný kraj kopců, luk a polí.'},
+{s:'LC',c:11,q:'Jak se jmenuje dům Bilba Pytlíka?',a:['Dno pytle','Doupě','Zlatá síň','Medový ráj'],f:'Je to pohodlná nora v Hobitíně.'},
+{s:'LC',c:11,q:'V čem hobiti tradičně bydlí?',a:['V norách','Ve věžích','V korunách stromů','Na lodích'],f:'Nejznámější nora je Dno pytle.'},
+{s:'LC',c:11,q:'Jak se jmenuje Frodův meč?',a:['Žihadlo','Excalibur','Andúril','Glamdring'],f:'Dostal ho od Bilba. Andúril patří Aragornovi.'},
+{s:'LC',c:11,q:'Jak se jmenuje Gandalfův kůň?',a:['Stínovlas','Šemík','Bucefalos','Klofan'],f:'Gandalf naopak nosí meč Glamdring.'},
+{s:'LC',c:11,q:'Na koho narazil Gandalf v dolech Morie?',a:['Na balroga','Na draka Šmaka','Na Odulu','Na enty'],f:'Souboj ho stál život, ale vrátil se.'},
+{s:'LC',c:11,q:'Jakou barvu má Gandalf na začátku příběhu?',a:['Šedou','Bílou','Hnědou','Zelenou'],f:'Vrátí se jako Gandalf Bílý.'},
+{s:'LC',c:11,q:'Jakou přezdívku má Aragorn v hostinci v Hůrce?',a:['Chodec','Lovec','Kovář','Vlk'],f:'Ve skutečnosti je dědicem trůnu.'},
+{s:'LC',c:11,q:'Koho si vezme Aragorn?',a:['Arwen','Éowyn','Galadriel','Zlatěnku'],f:'Arwen je dcera Elronda z Roklinky.'},
+{s:'LC',c:11,q:'Kdo je pánem elfí Roklinky?',a:['Elrond','Théoden','Denethor','Boromir'],f:'Právě v Roklince vzniklo Společenstvo Prstenu.'},
+{s:'LW',c:11,q:'Kdo zabil velitele Nazgûlů?',a:['Éowyn','Aragorn','Legolas','Gandalf'],f:'Pomohl jí hobit Smíšek.'},
+{s:'LW',c:11,q:'Kdo ze Společenstva chtěl Frodovi vzít Prsten?',a:['Boromir','Gimli','Sam','Legolas'],f:'Zemřel pak při obraně Smíška a Pipina.'},
+{s:'LC',c:11,q:'Které zemi vládne král Théoden?',a:['Rohanu','Gondoru','Mordoru','Kraji'],f:'Sídlí v Edorasu ve Zlaté síni.'},
+{s:'LC',c:11,q:'Kdo se po válce stane králem Gondoru?',a:['Aragorn','Faramir','Frodo','Éomer'],f:'Éomer se stane králem Rohanu.'},
+{s:'LW',c:11,q:'Jak se jmenuje drak z knihy Hobit?',a:['Šmak','Norbert','Mrak','Balrog'],f:'Hlídá poklad v Osamělé hoře.'},
+{s:'LW',c:11,q:'Kdo zabil draka Šmaka?',a:['Lučištník Bard','Bilbo Pytlík','Trpaslík Thorin','Čaroděj Gandalf'],f:'Trefil šípem slabé místo v jeho krunýři.'},
+{s:'LW',c:11,q:'Kdo hrál ve filmu Gandalfa?',a:['Ian McKellen','Christopher Lee','Sean Connery','Anthony Hopkins'],f:'Christopher Lee hrál Sarumana.'},
+{s:'LW',c:11,q:'Kdo hrál ve filmu Froda?',a:['Elijah Wood','Sean Astin','Billy Boyd','Leonardo DiCaprio'],f:'Sean Astin hrál Sama.'},
+{s:'LW',c:11,q:'Kdo hrál ve filmu Legolase?',a:['Orlando Bloom','Brad Pitt','Karl Urban','Johnny Depp'],f:'Karl Urban hrál Éomera.'},
+{s:'LW',c:11,q:'Kdo hrál ve filmu Aragorna?',a:['Viggo Mortensen','Sean Bean','Russell Crowe','Mel Gibson'],f:'Sean Bean hrál Boromira.'},
+{s:'R',c:11,q:'Kdo složil hudbu k filmům Pán prstenů?',a:['Howard Shore','John Williams','Hans Zimmer','Ennio Morricone'],f:'Oscara za ni dostal u prvního i třetího dílu.'},
+{s:'LW',c:11,q:'Jak se jmenuje první díl Pána prstenů?',a:['Společenstvo Prstenu','Dvě věže','Návrat krále','Šmakova dračí poušť'],f:'Po něm přijdou Dvě věže a Návrat krále.'},
+{s:'LW',c:11,q:'Co se stane hobitovi, který si navlékne Prsten?',a:['Zmizí ostatním z očí','Vyroste','Začne létat','Usne'],f:'Bilbovi to pomohlo utéct Glumovi.'},
+{s:'LW',c:11,q:'Z čeho je košile, která zachránila Frodovi život?',a:['Z mithrilu','Z dračí kůže','Ze zlata','Z pavučin'],f:'Dostal ji od Bilba v Roklince.'},
+{s:'LW',c:11,q:'Jak přišel Frodo o prst?',a:['Ukousl mu ho Glum','Usekl mu ho Sauron','Omrzl mu na hoře','Popálil si ho o Prsten'],f:'Glum pak i s Prstenem spadl do ohně.'}
+);
+EST.push(
+{s:'HW',c:10,q:'Kolik hlavních knih má řada o Harrym Potterovi?',n:7,f:'První vyšla v roce 1997, poslední v roce 2007.'},
+{s:'HW',c:10,q:'Kolik filmů o Harrym Potterovi se natočilo?',n:8,f:'Poslední kniha se rozdělila na dva filmy.'},
+{s:'HW',c:10,q:'Ve kterém roce přišel do kin první film o Harrym Potterovi?',n:2001,y:1,f:'Byl to Kámen mudrců, poslední film je z roku 2011.'},
+{s:'HW',c:10,q:'Kolik bodů má ve famfrpálu chycení Zlatonky?',n:150,f:'Obyčejný gól je jen za deset.'},
+{s:'HW',c:10,q:'Kolik nakladatelství odmítlo prvního Harryho Pottera?',n:12,f:'Nakonec ho vzalo londýnské Bloomsbury.'},
+{s:'HW',c:10,q:'V kolika letech nastupují děti do Bradavic?',n:11,f:'Školu dokončí v osmnácti.'},
+{s:'HK',c:10,q:'Kolik dětí mají Weasleyovi?',n:7,f:'Ron je šestý, nejmladší je Ginny.'},
+{s:'LW',c:11,q:'Ve kterém roce vyšel první díl knihy Pán prstenů?',n:1954,y:1,f:'Třetí díl vyšel o rok později.'},
+{s:'LW',c:11,q:'Ve kterém roce vyšel Tolkienův Hobit?',n:1937,y:1,f:'Pán prstenů přišel až za 17 let.'},
+{s:'LW',c:11,q:'Kolik Prstenů moci bylo celkem i s tím Sauronovým?',n:20,f:'Tři elfské, sedm trpasličích, devět lidských a jeden Sauronův.'},
+{s:'LW',c:11,q:'Kolik trpaslíků vyrazilo s Bilbem za drakem?',n:13,f:'Vedl je Thorin Pavéza.'},
+{s:'LT',c:11,q:'Kolik let je v knize Frodovi, když odchází z Kraje?',n:50,f:'Na hobita je to nejlepší věk.'},
+{s:'LT',c:11,q:'Kolik let je v knize Aragornovi, když doprovází Froda?',n:87,f:'Trpaslíkovi Gimlimu je dokonce 140.'},
+{s:'R',c:11,q:'Kolik Oscarů získaly všechny tři filmy Pán prstenů dohromady?',n:17,f:'Jedenáct z nich posbíral Návrat krále.'},
+{s:'LW',c:11,q:'Kolik minut trvá v kině film Návrat krále?',n:200,f:'Prodloužená verze má dokonce 251 minut.'}
+);
+TF.push(
+{s:'HA',c:10,q:'Harry Potter má narozeniny v létě.',v:1,f:'Narodil se 31. července.'},
+{s:'HW',c:10,q:'Škola v Bradavicích leží ve Skotsku.',v:1,f:'Hrad najdete někde ve skotské vysočině.'},
+{s:'HW',c:10,q:'Ve famfrpálu hraje za tým jedenáct hráčů.',v:0,f:'Je jich sedm.'},
+{s:'HW',c:10,q:'Bradavice mají čtyři koleje.',v:1,f:'Nebelvír, Zmijozel, Mrzimor a Havraspár.'},
+{s:'HA',c:10,q:'Severus Snape je z koleje Nebelvír.',v:0,f:'Patří do Zmijozelu.'},
+{s:'HA',c:10,q:'Hermionini rodiče jsou slavní kouzelníci.',v:0,f:'Jsou to mudlové, tedy lidé bez kouzel.'},
+{s:'HA',c:10,q:'Harryho hůlka má uvnitř pero fénixe.',v:1,f:'Voldemortova také.'},
+{s:'HC',c:10,q:'Prašivka je Hermionin kocour.',v:0,f:'Je to Ronova krysa.'},
+{s:'HW',c:10,q:'Všechny filmy o Harrym Potterovi natočil stejný režisér.',v:0,f:'Vystřídali se čtyři.'},
+{s:'R',c:10,q:'Filmy o Harrym Potterovi nedostaly ani jednoho Oscara.',v:1,f:'Nominace ano, ale žádná se neproměnila.'},
+{s:'HC',c:10,q:'Paní Norrisová je v Bradavicích kuchařka.',v:0,f:'Je to kočka školníka Filche.'},
+{s:'HW',c:10,q:'Ron zničil jeden viteál mečem.',v:1,f:'Byl to Zmijozelův medailonek.'},
+{s:'LW',c:11,q:'Bilbo a Frodo mají narozeniny ve stejný den.',v:1,f:'Oba slaví 22. září.'},
+{s:'LW',c:11,q:'Společenstvo Prstenu má sedm členů.',v:0,f:'Je jich devět, z toho čtyři hobiti.'},
+{s:'LW',c:11,q:'Frodo hodil Prsten do ohně sám a dobrovolně.',v:0,f:'Nechal si ho. Do ohně s ním spadl až Glum.'},
+{s:'LT',c:11,q:'Legolas je elf.',v:1,f:'A jeho nejlepším přítelem se stane trpaslík Gimli.'},
+{s:'LC',c:11,q:'Sauron a Saruman jsou jedna a tatáž postava.',v:0,f:'Sauron je Temný pán, Saruman zrádný čaroděj.'},
+{s:'R',c:11,q:'Návrat krále proměnil v Oscara každou svou nominaci.',v:1,f:'Měl jich jedenáct.'},
+{s:'LC',c:11,q:'Boromir a Faramir jsou bratři.',v:1,f:'Jejich otec Denethor spravuje Gondor.'},
+{s:'LW',c:11,q:'Prsten kdysi usekl Sauronovi Isildur.',v:1,f:'Místo aby ho zničil, nechal si ho.'},
+{s:'LW',c:11,q:'Galadriel si od Froda Prsten vzala.',v:0,f:'Nabídl jí ho, ale odmítla.'},
+{s:'LW',c:11,q:'Hobit vyšel až po Pánovi prstenů.',v:0,f:'Vyšel o 17 let dřív.'},
+{s:'LC',c:11,q:'Žihadlo je jméno Frodova koně.',v:0,f:'Je to jeho meč.'},
+{s:'LC',c:11,q:'Aragorn je skřet v přestrojení.',v:0,f:'Je to člověk a dědic gondorského trůnu.'}
+);
 const PICS=(()=>{const w=(alt,b)=>({alt,svg:`<svg viewBox="0 0 240 150" role="img" aria-label="${alt}" fill="none" stroke="#12302F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">${b}</svg>`});
 const waves=[...Array(6)].map((_,i)=>`<path d="M88 ${44+i*11}q8 -7 16 0t16 0t16 0t16 0"/>`).join('');
 const holes=[...Array(10)].map((_,i)=>{const t=(-60+i*30)*Math.PI/180;return`<circle cx="${(120+24*Math.cos(t)).toFixed(1)}" cy="${(92+24*Math.sin(t)).toFixed(1)}" r="4.6" fill="#fff" stroke-width="2.5"/>`}).join('');
@@ -996,7 +1121,7 @@ zvon:w('Velký zvon',`<path d="M104 18h32v14h-32z" fill="#9A6432"/><path d="M120
 // pexeso: obrázek, jméno, zajímavost
 const PXS=[['valcha','Valcha','Prádlo se na ní drhlo mýdlem.'],['telefon','Telefon s ciferníkem','Na pevnou linku se kdysi čekalo i roky, a tak se chodilo volat k sousedům.'],['mlynek','Mlýnek na kávu','Semletá káva padala do šuplíčku.'],['petrolejka','Petrolejka','Lidem svítila, než zavedli elektřinu.'],['kazeta','Kazeta','Na jednu se vešla třeba hodina hudby z rádia.'],['gramofon','Gramofon','Desky se dnes zase vracejí do módy.'],['hribek','Hříbek na štupování','Děravé ponožky se kdysi nevyhazovaly.'],['bandaska','Bandaska','Chodilo se s ní pro čerstvé mléko.'],['radio','Rádio','Rodina kolem něj sedávala jako dnes u televize.'],['budik','Budík','Každý večer se musel natáhnout klíčkem.'],['psaci','Psací stroj','Překlepy se opravovaly bílým lakem.'],['televize','Televize','Program se přepínal otočením knoflíku.'],['foto','Fotoaparát','Na film se vešlo 36 fotek a pak se čekalo na vyvolání.'],['kufr','Kufr','Kolečka neměl, musel se poctivě nést.'],['kaca','Káča','Kdo zapumpoval víc, tomu se točila déle.'],['konvice','Konvice','Smaltovaná vydržela celé generace, jen občas oprýskala.'],['zehlicka','Žehlička','Ta železná vážila i několik kilo.'],['destnik','Deštník','Deštníkář ho uměl i opravit.'],['kolo','Skládačka','Skládací kolo se vešlo i do kufru auta.'],['hodiny','Kyvadlové hodiny','V tichém bytě bylo slyšet každé tiknutí.'],['mobil','Mobil s anténou','První mobilní telefon ukázala Motorola v roce 1973.'],['sluchatka','Sluchátka','Sousedé je mají nejradši.'],['ovladac','Herní ovladač','Kdo prohrává, tvrdí, že má rozbitý ovladač.'],['skateboard','Skateboard','Prkno na čtyřech kolečkách.'],['zarovka','Žárovka','Edison ji proslavil v roce 1879.'],['balon','Horkovzdušný balon','Bratři Montgolfierové s ním uspěli v roce 1783.'],['bryle','Brýle','První se objevily v Itálii ve 13. století.'],['zvon','Zvon','Největší český zvon se jmenuje Zikmund.']];
 'use strict';
-const app=document.getElementById('app'),VER=7,PRE='pametnici-kviz-cz-';
+const app=document.getElementById('app'),VER=8,PRE='pametnici-kviz-cz-';
 const store={get(k){try{return JSON.parse(localStorage.getItem('pam_'+k))}catch(e){return null}},set(k,v){try{v==null?localStorage.removeItem('pam_'+k):localStorage.setItem('pam_'+k,JSON.stringify(v))}catch(e){}}};
 const NB=t=>t.replace(/(^|[ „(])([kszvouiaKSZVOUIA]) /g,'$1$2\u00a0').replace(/(\d) (\d{3}|bod|Kč)/g,'$1\u00a0$2');
 const h=(tag,p,...kids)=>{const e=document.createElement(tag);for(const k in p||{}){const v=p[k];if(v==null||v===false)continue;if(k.startsWith('on'))e[k]=v;else if(k==='svg')e.innerHTML=v;else e.setAttribute(k,v===true?'':v)}for(const c of kids.flat(3))if(c!=null&&c!==false)e.append(typeof c==='string'?NB(c):c);return e};
@@ -1048,6 +1173,8 @@ function newGame(c,sd,starter){ // sd = [hráč, hráč, …] každý sám za se
   const s={v:VER,id:Math.floor(Math.random()*1e9),mode:c.mode,cats:c.cats,opt:o,team,away:[],names:team?teamNames(team):sd.map(p=>p.name),gen:sd.map(p=>team?0:bit(p.gen)),tempo:sd.map(p=>team?0:tmp(p.gen)),starter,r:0,phase:'',out:[],cut:[],help:0,sp:-1,ans:sz.map(()=>null),score:sz.map((_,i)=>N===2&&o.lead===i+1?LEAD:0),hist:[],dbl:-1,det:null,rounds:[],px:null};
   if(c.mode==='pexeso'){const n=MODES.pexeso.t[o.len],d=shuffle(allIds(PXS)).slice(0,n);s.phase='px';s.px={deck:shuffle([...d,...d]),own:Array(n*2).fill(-1),open:[],turn:starter,m:sz.map(()=>0)};return s}
   const used=new Set(),ue=new Set(),ut=new Set(),cats=shuffle(c.cats&&c.cats.length>1?c.cats:allIds(CATS)),rules=shuffle(allIds(REACT)),cnt={};let nq=0,nr=0;
+  // tipy a tvrzení z tématu jen se zapnutým tématem; hraje-li se jen o tématech, mají přednost
+  const on=x=>x.c==null||!c.cats||c.cats.includes(x.c),only=!!c.cats&&c.cats.length>1&&c.cats.every(x=>x>9),th=(a,i)=>!only||a[i].c!=null;
   // v rychlých hrách proti sobě co nejčastěji nastupuje stejná generace
   let off=0,best=-1;if(team)for(let x=0;x<sz[1];x++){let k=0;for(let n=0;n<sz[0]*sz[1];n++)if(team[0][n%sz[0]].gen===team[1][(n+x)%sz[1]].gen)k++;if(k>best){best=k;off=x}}
   for(const k of buildSeq(c.mode,o,sz)){
@@ -1057,8 +1184,8 @@ function newGame(c,sd,starter){ // sd = [hráč, hráč, …] každý sám za se
       const inC=i=>BANK[i].c===cat,own=i=>BANK[i].g==null||BANK[i].g===g;
       const q=choose('sq',allIds(BANK),used,k==='G'?[i=>BANK[i].g===1-g,()=>true]:o.era===2?[i=>inC(i)&&BANK[i].g===1-g,inC,()=>true]:o.era===1?[inC,()=>true]:[i=>inC(i)&&own(i),inC,()=>true]);
       s.rounds.push({k,q,p,m,o:shuffle([0,...shuffle([1,2,3]).slice(0,o.ans-1)])});
-    }else if(k==='E')s.rounds.push({k,m,q:choose('se',allIds(EST),ue,[()=>true])});
-    else if(k==='T'){const want=Math.random()<.5?1:0;s.rounds.push({k,m,q:choose('st',allIds(TF),ut,[i=>TF[i].v===want,()=>true])})}
+    }else if(k==='E')s.rounds.push({k,m,q:choose('se',allIds(EST).filter(i=>on(EST[i])),ue,[i=>th(EST,i),()=>true])});
+    else if(k==='T'){const want=Math.random()<.5?1:0;s.rounds.push({k,m,q:choose('st',allIds(TF).filter(i=>on(TF[i])),ut,[i=>TF[i].v===want&&th(TF,i),i=>TF[i].v===want,()=>true])})}
     else{const q=rules[nr++%rules.length],R=REACT[q],y=4+Math.floor(Math.random()*3);
       s.rounds.push({k,m,q,seq:shuffle([...shuffle(allIds(R.y)).slice(0,y),...shuffle([...allIds(R.n),...allIds(R.n)]).slice(0,ITEMS-y).map(i=>100+i)])})}
   }
@@ -1154,7 +1281,7 @@ function flip(p,a){
 }
 function send(a,p){a.r=S.r;a.id=S.id;if(mode==='guest')tx({t:'act',a});else if(mode==='local')act(p==null?0:p,a);else act(me,a,mem)}
 function changed(){
-  if(mode==='local')store.set('local7',S.phase==='end'?null:S);
+  if(mode==='local')store.set('local8',S.phase==='end'?null:S);
   if(mode==='host'){saveHost();sendState()}
   render();
 }
@@ -1210,7 +1337,7 @@ function skipAway(){ // všichni proti všem: kdo se nevrátí, toho tah hra př
 setInterval(skipAway,1000);
 const later=(ms,f)=>{const g=net.gen;setTimeout(()=>{if(g===net.gen)f()},ms)};
 const setMsg=m=>{if(net.msg!==m){net.msg=m;render()}};
-function saveHost(){store.set('host7',{code:net.code,my,cfg,S,slots:net.slots.map(s=>({side:s.side,mem:s.mem,token:s.token,pl:s.pl})),at:Date.now()})}
+function saveHost(){store.set('host8',{code:net.code,my,cfg,S,slots:net.slots.map(s=>({side:s.side,mem:s.mem,token:s.token,pl:s.pl})),at:Date.now()})}
 
 function hostStart(code,resumed){
   const f=cfg.team===2?3:cfg.team?(cfg.phones===4?4:2):1;stopNet();mode='host';me=0;mem=f===4?0:-1;net.code=code||newCode(f);if(!resumed||!net.slots.length)net.slots=newSlots(f);
@@ -1256,7 +1383,7 @@ function startOnline(){
 }
 function guestStart(code){
   const fails=net.fails;stopNet();net.fails=fails;mode='guest';net.code=code;if(me==null){me=1;mem=-1}
-  net.token=net.token||rnd();store.set('guest7',{code,my,token:net.token,at:Date.now()});
+  net.token=net.token||rnd();store.set('guest8',{code,my,token:net.token,at:Date.now()});
   const g=net.gen,p=net.peer=new peerjs.Peer(opts()),mine=()=>g===net.gen;
   const retry=(msg,ms=3000)=>{if(!mine())return;net.ok=false;net.fails++;net.gen++;const g2=net.gen;try{p.destroy()}catch(e){}net.msg=msg;render();setTimeout(()=>{if(g2===net.gen)guestStart(code)},ms)};
   const timer=setTimeout(()=>retry(net.fails>=2?'Zařízení se nedaří spojit. Zkuste vypnout nebo zapnout Wi-Fi.':'Spojuji se, chvilku strpení…',500),13000);
@@ -1268,7 +1395,7 @@ function guestStart(code){
       if(m.t==='lobby'&&Array.isArray(m.seats)){clearTimeout(timer);net.ok=true;net.fails=0;net.msg='';net.lobby=m.seats.slice(0,2).map(t=>(Array.isArray(t)?t:[]).slice(0,MAXALL).map(x=>typeof x==='string'?x.slice(0,20):''));render()}
       if(m.t==='state'&&validState(m.s)&&Number.isInteger(m.side)&&m.side>=0&&m.side<m.s.names.length&&[-1,0,1,2,3].includes(m.mem)){clearTimeout(timer);me=m.side;mem=m.mem;const was=net.ok;net.ok=true;net.fails=0;net.msg='';S=m.s;screen='game';render(!was)}
       if(m.t==='full'||m.t==='old'){clearTimeout(timer);net.gen++;p.destroy();net.ok=false;net.dead=true;setMsg(m.t==='full'?'Tahle hra už je plná.':'Hra má novější verzi. Obnovte prosím stránku.');}
-      if(m.t==='bye'){clearTimeout(timer);store.set('guest7',null);net.gen++;p.destroy();net.ok=false;net.dead=true;setMsg(four()?'Zakladatel hru ukončil.':'Soupeř hru ukončil.')}
+      if(m.t==='bye'){clearTimeout(timer);store.set('guest8',null);net.gen++;p.destroy();net.ok=false;net.dead=true;setMsg(four()?'Zakladatel hru ukončil.':'Soupeř hru ukončil.')}
     });
     c.on('close',()=>{clearTimeout(timer);retry('Spojení vypadlo. Připojuji se znovu…',1500)});
   });
@@ -1311,7 +1438,7 @@ const pl3=(n,w)=>n+' '+(n===1?w[0]:n>=2&&n<=4?w[1]:w[2]);
 const list2=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' a '+a[a.length-1];
 function leave(){
   if(S&&S.phase!=='end'&&!confirm('Opravdu chcete hru ukončit?'))return;
-  tx({t:'bye'});if(mode==='host')store.set('host7',null);if(mode==='guest')store.set('guest7',null);if(mode==='local')store.set('local7',null);
+  tx({t:'bye'});if(mode==='host')store.set('host8',null);if(mode==='guest')store.set('guest8',null);if(mode==='local')store.set('local8',null);
   const n=net.gen;setTimeout(()=>{if(n===net.gen)stopNet()},150);mode=null;me=null;mem=-1;S=null;net.token=null;net.lobby=null;net.ok=false;clearHash();stopSpeech();go('home');
 }
 function field(id,label,v,x){return h('div',{},h('label',{for:id},label),h('input',Object.assign({id,value:v||'',maxlength:14,autocomplete:'off',autocapitalize:'words',enterkeyhint:'done'},x||{})))}
@@ -1378,7 +1505,7 @@ function tune(again){
 const PRESETS=[['2 starší × 2 mladší',[[0,0],[1,1]]],['1 starší × 3 mladší',[[0],[1,1,1]]],['2 starší × 3 mladší',[[0,0],[1,1,1]]],['Starší s mladším × 2 mladší',[[0,1],[1,1]]],['Smíšené × smíšené',[[0,1],[0,1]]]];
 const V={
 home(){
-  const hs=store.get('host7'),lg=store.get('local7'),fresh=hs&&hs.S&&validState(hs.S)&&hs.S.phase!=='end'&&Date.now()-hs.at<6*36e5;
+  const hs=store.get('host8'),lg=store.get('local8'),fresh=hs&&hs.S&&validState(hs.S)&&hs.S.phase!=='end'&&Date.now()-hs.at<6*36e5;
   return[tools(),
   h('div',{class:'tv'},h('div',{svg:'<svg class="ant" viewBox="0 0 180 66" fill="none" stroke="#12302F" stroke-width="4" stroke-linecap="round"><path d="M88 64 34 10M92 64l54-54"/><circle cx="32" cy="8" r="6" fill="#F5B82E"/><circle cx="148" cy="8" r="6" fill="#F5B82E"/></svg>'}),
     h('div',{class:'screen'},h('h1',{tabindex:-1},'Pamětníci'),h('p',{},'Hra pro dvě generace')),h('div',{class:'knobs','aria-hidden':'true'},h('i'),h('i'),h('b'))),
@@ -1425,7 +1552,7 @@ join(){
   const f=fmtOf(c);let side=1;groups=[f===2?getTeams()[1]:clean([store.get('my')],[{}])];
   const save=()=>{if(f===2)store.set('tms',[getTeams()[0],groups[0]]);else store.set('my',groups[0][0])},again=read=>{if(!read)readNames();save();go('join')};
   return[tools(link('Zpět',()=>{jcode='';clearHash();go('home')})),h('form',{class:'stack',onsubmit(e){e.preventDefault();readNames();save();nameAll(f===1?1:f===2?3:Math.floor(Math.random()*90)+9);
-    my=f===2?groups[0]:groups[0][0];const g=store.get('guest7');net.token=g&&g.code===c?g.token:null;net.side=side;me=null;S=null;net.lobby=null;net.fails=0;screen='wait';guestStart(c);render(true)}},
+    my=f===2?groups[0]:groups[0][0];const g=store.get('guest8');net.token=g&&g.code===c?g.token:null;net.side=side;me=null;S=null;net.lobby=null;net.fails=0;screen='wait';guestStart(c);render(true)}},
   head(f===1?'Soupeř vás zve ke hře':f===3?'Pozvánka do hry všichni proti všem':'Pozvánka do týmové hry'),f===2&&h('p',{},'Na tomhle telefonu hraje celý váš tým.'),
   f===4&&seg('Ke komu se přidáte?',[[TEAMS[0]+' (zakladatel)',0],[TEAMS[1],1]],side,x=>side=x),
   box(0,f===2?TEAMS[1]:'',f>=3?'cx':'c1',f===2,again),h('button',{class:'btn main'},'Připojit se'))]},
@@ -1630,7 +1757,7 @@ function render(focus){
 function hashCode(){const m=/^#hra=(\d{6})$/.exec(location.hash);return m?m[1]:''}
 function boot(){
   root.dataset.size=store.get('size')||0;
-  const c=hashCode(),g=store.get('guest7'),ct=store.get('cats');
+  const c=hashCode(),g=store.get('guest8'),ct=store.get('cats');
   if(Array.isArray(ct)&&ct.length>1&&ct.every(i=>i in CATS))cfg.cats=ct;
   cfg.team=[0,1,2].includes(store.get('team'))?store.get('team'):0;const op=Object.assign({},OPT0,store.get('opt'));if(okOpt(op))cfg.opt=op;
   if(c&&g&&g.my&&g.code===c&&Date.now()-g.at<6*36e5){my=g.my;net.token=g.token;screen='wait';guestStart(c);render(true)}
